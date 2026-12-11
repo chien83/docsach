@@ -922,8 +922,7 @@ window.LESSONS = {
                 "min": 20,
                 "s": [
                     "Câu chuyện Thi nhạc của nhà văn Nguyễn Phan Hách cuốn tôi vào một thế giới đầy thú vị.",
-                    "Những con vật quen thuộc như ve sầu, gà trống, dế mèn, chim hoạ mi,...",
-                    "hoá thành những nghệ sĩ tài năng.",
+                    "Những con vật quen thuộc như ve sầu, gà trống, dế mèn, chim hoạ mi,... hoá thành những nghệ sĩ tài năng.",
                     "Tiếng kêu, tiếng gáy, tiếng hót của chúng gợi lên trong tâm trí người nghe những cảnh vật có âm thanh, ánh sáng, sắc màu, hương vị,...",
                     "Nhân vật thầy giáo vàng anh cũng để lại ấn tượng khó quên.",
                     "Việc làm và lời nói của thầy thể hiện tình yêu thương, sự trân trọng đối với học trò.",
@@ -954,8 +953,7 @@ window.LESSONS = {
                 "min": 20,
                 "s": [
                     "Câu chuyện Thi nhạc của nhà văn Nguyễn Phan Hách cuốn tôi vào một thế giới đầy thú vị.",
-                    "Những con vật quen thuộc như ve sầu, gà trống, dế mèn, chim hoạ mi,...",
-                    "hoá thành những nghệ sĩ tài năng.",
+                    "Những con vật quen thuộc như ve sầu, gà trống, dế mèn, chim hoạ mi,... hoá thành những nghệ sĩ tài năng.",
                     "Tiếng kêu, tiếng gáy, tiếng hót của chúng gợi lên trong tâm trí người nghe những cảnh vật có âm thanh, ánh sáng, sắc màu, hương vị,...",
                     "Nhân vật thầy giáo vàng anh cũng để lại ấn tượng khó quên.",
                     "Việc làm và lời nói của thầy thể hiện tình yêu thương, sự trân trọng đối với học trò.",
@@ -998,8 +996,7 @@ window.LESSONS = {
                     "Hai anh em giống nhau như đúc.",
                     "Hồi nhỏ, thấy mọi người không nhận ra ai là anh, ai là em, Long khoái chí lắm.",
                     "Nhưng dần dần, Long không còn thấy thú vị nữa.",
-                    "Mỗi khi bị gọi nhầm tên, Long lại muốn kêu lên: \"Tôi là Long, tôi chẳng giống ai hết.",
-                    "\".",
+                    "Mỗi khi bị gọi nhầm tên, Long lại muốn kêu lên: \"Tôi là Long, tôi chẳng giống ai hết.\".",
                     "Long cố gắng làm mọi thứ khác anh, từ cách nói, dáng đi đến trang phục, kiểu tóc.",
                     "Còn anh cậu chẳng bận tâm đến chuyện đó.",
                     "Một lần, hai anh em tham gia hội thao của trường.",
@@ -1073,9 +1070,9 @@ window.LESSONS = {
             {
                 "k": "gold",
                 "min": 25,
-                "t": "Khánh hay *cười, còn Long lúc nào cũng *nghiêm_túc. Long thì *chậm_rãi, Khánh thì *nhanh_nhảu, sao nhầm được.",
-                "q": "BƯỚC 5: THU HOẠCH TỪ VỰNG. Hai anh em tuy giống nhau về ngoại hình nhưng tính cách lại trái ngược. Em hãy hái các TỪ CHỈ ĐẶC ĐIỂM, TÍNH CÁCH trong câu nói của các bạn nhé!",
-                "h": "Tìm các từ miêu tả tính cách: cười, nghiêm túc, chậm rãi, nhanh nhảu."
+                "t": "Khánh *hay_cười, còn Long lúc nào cũng *nghiêm_túc. Long thì *chậm_rãi, Khánh thì *nhanh_nhảu, sao nhầm được.",
+                "q": "BƯỚC 5: THU HOẠCH TỪ VỰNG. Hai anh em tuy giống nhau về ngoại hình nhưng tính cách lại trái ngược. Em hãy hái các TỪ NGỮ CHỈ ĐẶC ĐIỂM, TÍNH CÁCH trong câu nói của các bạn nhé!",
+                "h": "Tìm các từ ngữ miêu tả tính cách: hay cười, nghiêm túc, chậm rãi, nhanh nhảu."
             },
             {
                 "k": "fill",
@@ -1326,7 +1323,7 @@ window.LESSONS = {
             {
                 "k": "fill",
                 "min": 25,
-                "t": "TỔNG KẾT TỪ VỰNG - MỞ RỘNG (Bài tập 2)\n+ Nhạc sĩ: Công việc là {sáng_tác} nhạc, Sản phẩm là {bản_nhạc}.\n+ Nhà văn: Công việc là {viết} văn, Sản phẩm là {tác_phẩm} văn học.\n+ Kiến trúc sư: Công việc là {thiết_kế}, Sản phẩm là bản {bản_vẽ} công trình.",
+                "t": "TỔNG KẾT TỪ VỰNG - MỞ RỘNG (Bài tập 2)\n+ Nhạc sĩ: Công việc là {sáng_tác} nhạc, Sản phẩm là {bản_nhạc}.\n+ Nhà văn: Công việc là {viết} văn, Sản phẩm là {tác_phẩm} văn học.\n+ Kiến trúc sư: Công việc là {thiết_kế}, Sản phẩm là {bản_vẽ} công trình.",
                 "q": "BƯỚC 6: TÍCH HỢP TỪ VÀ CÂU. Em hãy điền các từ khóa thích hợp để hoàn thiện bảng từ vựng về Nghề nghiệp - Công việc - Sản phẩm nhé!"
             }
         ],
@@ -2046,8 +2043,7 @@ window.LESSONS = {
                     "Gai hồng không nhể được ốc luộc như gai bưởi.",
                     "Gai hồng giữ cho bông hồng thoả sức đẹp...",
                     "Tới đây có thể kết luận được rồi.",
-                    "Tôi đọc gợi ý cuối cùng trong sách: “Em đã chăm sóc, bảo vệ cây hoa đó như thế nào?",
-                    "”.",
+                    "Tôi đọc gợi ý cuối cùng trong sách: “Em đã chăm sóc, bảo vệ cây hoa đó như thế nào?”.",
                     "Khó ghê!",
                     "Ông bà trồng và chăm sóc đấy chứ!",
                     "Nhưng vẫn còn kịp.",
@@ -2506,15 +2502,13 @@ window.LESSONS = {
                 "k": "tap",
                 "min": 20,
                 "s": [
-                    "Nằm cuộn tròn trên chiếc chổi rơm đầu hè, cún nghĩ: “Ở cuối dãy phố có gì nhỉ?",
-                    "”.",
+                    "Nằm cuộn tròn trên chiếc chổi rơm đầu hè, cún nghĩ: “Ở cuối dãy phố có gì nhỉ?”.",
                     "Đầu tiên vì tò mò.",
                     "Rồi tò mò chuyển thành bực mình.",
-                    "Bực đến nỗi, đang nằm yên cún bỗng ngẩng cổ lên sủa: – Ẳng!",
-                    "Ẳng!..."
+                    "Bực đến nỗi, đang nằm yên cún bỗng ngẩng cổ lên sủa: – Ẳng! Ẳng!..."
                 ],
                 "q": "BƯỚC 3: TÌM HIỂU CHI TIẾT (Câu 2 SGK). Chi tiết nào cho thấy cún rất tò mò, thậm chí là \"bực mình\" vì khát khao muốn biết về dãy phố bên ngoài? (Em hãy bấm chọn CÂU VĂN đó nhé)",
-                "a": 3
+                "a": 2
             },
             {
                 "k": "multi",
@@ -3020,7 +3014,8 @@ window.LESSONS = {
                 "k": "tap",
                 "min": 25,
                 "s": [
-                    "Đồng làng vương chút heo may\nMầm cây tỉnh giấc, vườn đầy tiếng chim\nHạt mưa mải miết trốn tìm // Cây đào trước cửa lim dim mắt cười\nQuất gom từng giọt nắng rơi\nLàm thành quả trăm mặt trời vàng mơ."
+                    "Đồng làng vương chút heo may\nMầm cây tỉnh giấc, vườn đầy tiếng chim\nHạt mưa mải miết trốn tìm\n",
+                    "\nCây đào trước cửa lim dim mắt cười\nQuất gom từng giọt nắng rơi\nLàm thành quả trăm mặt trời vàng mơ."
                 ],
                 "q": "BƯỚC 4: TÌM HÌNH ẢNH NHÂN HOÁ (Bài tập 3). KHỔ THƠ NÀO nhắc đến một hiện tượng tự nhiên đang chơi trò chơi của trẻ em? (Em hãy bấm chọn khổ thơ đó nhé)",
                 "a": 0
@@ -3071,15 +3066,12 @@ window.LESSONS = {
                 "s": [
                     "Ngày xưa, muôn loài sống trong rừng già tối tăm, ẩm ướt.",
                     "Gõ kiến được giao nhiệm vụ đến các nhà hỏi xem ai có thể đi tìm mặt trời.",
-                    "Gõ kiến gõ cửa nhà công, công mải múa, chỉ trả lời: \"Tớ còn bận tập múa.",
-                    "\".",
+                    "Gõ kiến gõ cửa nhà công, công mải múa, chỉ trả lời: \"Tớ còn bận tập múa.\".",
                     "Gõ kiến đến nhà liếu điếu, liếu điếu bận cãi nhau.",
-                    "Gõ kiến gõ cửa nhà chích choè, chích choè liến thoắng: \"Tớ còn bận luyện giọng.",
-                    "Với lại, đường xa vạn dặm, tớ thì bé nhỏ, chân yếu cánh mềm, làm sao đi được!",
-                    "\".",
+                    "Gõ kiến gõ cửa nhà chích choè, chích choè liến thoắng: \"Tớ còn bận luyện giọng. Với lại, đường xa vạn dặm, tớ thì bé nhỏ, chân yếu cánh mềm, làm sao đi được!\".",
                     "Chỉ có gà trống nhận lời đi tìm mặt trời."
                 ],
-                "q": "BƯỚC 2: PHÁT HIỆN CHI TIẾT SÁNG TẠO (Câu 1a SGK). So với bản gốc chỉ kể lại sự việc, đoạn văn này đã viết thêm điều gì để câu chuyện sinh động hơn? (Em hãy bấm chọn một câu văn chứa lời thoại nhé)",
+                "q": "BƯỚC 2: PHÁT HIỆN CHI TIẾT SÁNG TẠO (Câu 1a SGK). So với bản gốc chỉ kể lại sự việc, đoạn văn này đã viết thêm điều gì để câu chuyện sinh động hơn? (Em hãy bấm chọn câu văn chứa lời thoại từ chối của công nhé)",
                 "a": 2
             },
             {
@@ -3148,12 +3140,8 @@ window.LESSONS = {
                     "Bố Lít nó ra bố Lít.",
                     "Mẹ Phít nó cũng chẳng lẫn được với ai, cái mặt tròn như đồng xu với hai con mắt lá răm.",
                     "Bác Lan đưa tranh của Bống cho ông hoạ sĩ Phan xem để hỏi ý kiến.",
-                    "Ông hoạ sĩ xem cả xấp tranh vẽ con chó, con mèo, cây cau, chân dung bố và mẹ Bống thì tặc tặc lưỡi trầm trồ: “Chà chà!",
-                    "Vẽ như đồng cỏ đến kì nở hoa!",
-                    "Vẽ được lắm, được lắm!",
-                    "”.",
-                    "Đoạn, ông nói: “Còn những bức nào nữa, cho ông xem với nào!",
-                    "”.",
+                    "Ông hoạ sĩ xem cả xấp tranh vẽ con chó, con mèo, cây cau, chân dung bố và mẹ Bống thì tặc tặc lưỡi trầm trồ: “Chà chà! Vẽ như đồng cỏ đến kì nở hoa! Vẽ được lắm, được lắm!”.",
+                    "Đoạn, ông nói: “Còn những bức nào nữa, cho ông xem với nào!”.",
                     "Bống đưa cho ông cả tập tranh giấu trong cặp.",
                     "Ông trố mắt, chỉ từng bức:\n– Sao dưới bụng con gà mái mẹ lại có một hàng chấm chấm?",
                     "– Đó là tí của nó ạ.",
@@ -3733,7 +3721,7 @@ window.LESSONS = {
                     "Qua nhiều lần thí nghiệm, ông đã tìm ra cách chế tạo khí cầu bay bằng kim loại.",
                     "Không nản chí, ông tiếp tục đi sâu vào lí thuyết bay trong không gian.",
                     "Được gợi ý từ chiếc pháo thăng thiên, sau này, ông đã đề xuất mô hình tên lửa nhiều tầng trở thành một phương tiện bay tới các vì sao.",
-                    "Hơn bốn mươi năm khổ công nghiên cứu, tìm tòi, Xi-ôn-cốp-xki đã thực hiện được điều ông hằng tâm niệm: “Các vì sao không phải để tôn thờ mà là để chinh phục."
+                    "Hơn bốn mươi năm khổ công nghiên cứu, tìm tòi, Xi-ôn-cốp-xki đã thực hiện được điều ông hằng tâm niệm: “Các vì sao không phải để tôn thờ mà là để chinh phục.”"
                 ],
                 "q": "BƯỚC 4: LỜI TÂM NIỆM CỦA NHÀ KHOA HỌC (Câu 3 & 4 SGK). CÂU VĂN NÀO nêu lên lời tâm niệm nổi tiếng khẳng định quyết tâm chinh phục vũ trụ của Xi-ôn-cốp-xki? (Em hãy bấm chọn câu văn đó)",
                 "a": 3
@@ -4745,8 +4733,9 @@ window.LESSONS = {
             {
                 "k": "group",
                 "min": 0,
-                "t": "*1:Quê *1:em ở *2:Nghệ_An, bên *1:dòng_sông *2:Lam hiền hòa. Mỗi *1:dịp *1:hè, em lại cùng *1:bố_mẹ về thăm *1:ông_bà.",
-                "q": "Câu 10. Tìm các danh từ chung và danh từ riêng trong đoạn văn trên bằng cách xếp vào đúng 2 giỏ:",
+                "inText": true,
+                "t": "“*1:Quê em ở *2:Nghệ_An, bên ?1:dòng *2:sông_Lam hiền_hòa. Mỗi *1:dịp_hè, em lại cùng *1:bố_mẹ về thăm *1:ông_bà.”",
+                "q": "Câu 10. Tìm các danh từ chung và danh từ riêng trong đoạn văn trên bằng cách chọn giỏ rồi bấm vào từ đúng:",
                 "cats": ["Danh từ chung", "Danh từ riêng"]
             },
             {
@@ -4767,10 +4756,10 @@ window.LESSONS = {
                 "mode": "rules",
                 "minSentences": 2,
                 "minWords": 10,
-                "requireProperNounInMiddle": true,
+                "requireProperNounPerSentence": true,
                 "q": "Câu 12. Đặt 2 câu, mỗi câu có ít nhất một danh từ riêng (tên trường em, tên một địa danh ở quê em...).",
                 "placeholder": "Ví dụ: Trường em là Trường Tiểu học Sông Đà. Quê ngoại em ở tỉnh Nghệ An.",
-                "h": "Nhớ viết hoa chữ cái đầu mỗi tiếng của danh từ riêng và đặt dấu chấm cuối mỗi câu.",
+                "h": "Mỗi câu đều cần có ít nhất 1 danh từ riêng viết hoa và dấu chấm cuối câu.",
                 "sample": "1. Em đang học tại Trường Tiểu học Sông Đà.\n2. Mùa hè năm ngoái, gia đình em đi tham quan Vịnh Hạ Long."
             }
         ]
@@ -4857,9 +4846,9 @@ window.LESSONS = {
             {
                 "k": "gold",
                 "min": 0,
-                "t": "Sáng nào em cũng *dậy sớm. Em *đánh_răng, *rửa_mặt rồi *ăn_sáng. Sau đó, em *đeo cặp *đến trường.",
-                "q": "Câu 10. Em hãy bấm thu hoạch tất cả các động từ trong đoạn văn trên vào giỏ nhé!",
-                "h": "Tìm 6 từ chỉ hoạt động của bạn nhỏ từ lúc ngủ dậy đến lúc tới trường."
+                "t": "“Sáng_nào em cũng *dậy sớm. Em *đánh răng, *rửa mặt rồi *ăn sáng. Sau_đó, em *đeo cặp *đến trường.”",
+                "q": "Câu 10. Em hãy bấm thu hoạch tất cả 6 động từ chỉ hoạt động của bạn nhỏ trong đoạn văn trên vào giỏ nhé!",
+                "h": "Chỉ bấm vào 6 động từ (dậy, đánh, rửa, ăn, đeo, đến), không chọn các danh từ chỉ sự vật đi kèm như răng, mặt, cặp, trường."
             },
             {
                 "k": "fill",
@@ -4964,7 +4953,7 @@ window.LESSONS = {
             {
                 "k": "gold",
                 "min": 0,
-                "t": "Chú mèo nhà em có bộ lông *trắng_muốt, đôi mắt *tròn_xoe và cái đuôi *dài *mềm_mại. Chú rất *hiền và *nhanh_nhẹn.",
+                "t": "“Chú_mèo nhà em có bộ_lông *trắng_muốt, đôi_mắt *tròn_xoe và cái_đuôi *dài *mềm_mại. Chú rất *hiền và *nhanh_nhẹn.”",
                 "q": "Câu 10. Em hãy thu hoạch tất cả 6 tính từ có trong đoạn văn trên vào giỏ:",
                 "h": "Tìm các từ tả màu sắc, hình dáng, kích thước, tính chất và tính tình của chú mèo."
             },
@@ -5085,7 +5074,8 @@ window.LESSONS = {
             {
                 "k": "group",
                 "min": 0,
-                "t": "Những *1:bông_hoa_cúc *3:vàng_tươi *2:nở_rộ trong *1:vườn. *1:Đàn_ong *3:chăm_chỉ *2:hút *1:mật.",
+                "inText": true,
+                "t": "“Những ?1:bông *1:hoa_cúc *3:vàng_tươi *2:nở_rộ trong *1:vườn. *1:Đàn_ong *3:chăm_chỉ *2:hút *1:mật.”",
                 "q": "Câu 12. Tìm và xếp các danh từ, động từ, tính từ trong đoạn văn trên vào đúng giỏ:",
                 "cats": ["Danh từ", "Động từ", "Tính từ"]
             },
@@ -5529,8 +5519,9 @@ window.LESSONS = {
             {
                 "k": "group",
                 "min": 0,
-                "t": "Sáng sớm, *2:chị *1:gà_mái *2:dẫn đàn con đi kiếm mồi. *2:Anh *1:gà_trống đứng trên đống rơm, vươn cổ *2:gọi mọi người thức dậy.",
-                "q": "Câu 10. Tìm và xếp các sự vật được nhân hóa cùng những từ ngữ dùng để nhân hóa vào đúng giỏ:",
+                "inText": true,
+                "t": "“Sáng_sớm, *2:chị *1:gà_mái ?2:dẫn đàn_con đi kiếm_mồi. *2:Anh *1:gà_trống đứng trên đống_rơm, vươn_cổ *2:gọi mọi_người thức_dậy.”",
+                "q": "Câu 10. Tìm và xếp các sự vật được nhân hóa cùng những từ ngữ dùng để nhân hóa trong đoạn văn trên vào đúng giỏ:",
                 "cats": ["Sự vật được nhân hóa", "Từ ngữ dùng để nhân hóa"]
             },
             {
@@ -5931,11 +5922,14 @@ window.LESSONS = {
                 ]
             },
             {
-                "k": "gold",
+                "k": "write",
                 "min": 0,
-                "t": "Một hôm, tôi bắt gặp nó nhào một thứ bột gì đó đen sì, trông rất sợ, thỉnh thoảng lại bôi bôi ra cổ tay. Trời ạ, thì ra nó *chế_thuốc_vẽ. Thảo nào các đít xoong chảo bị nó *cạo_trắng cả. Nó lôi trong túi ra ba bốn lọ nhỏ, cái màu đỏ, cái màu vàng, cái màu xanh lục,… đều do nó *tự_chế.",
-                "q": "Câu 3. Những chi tiết nào cho thấy Kiều Phương rất say mê vẽ? Em hãy thu hoạch 3 cụm từ thể hiện điều đó:",
-                "h": "Tìm các chi tiết: chế thuốc vẽ, cạo trắng (đít xoong chảo), tự chế (các lọ màu)."
+                "t": "Một hôm, tôi bắt gặp nó nhào một thứ bột gì đó đen sì, trông rất sợ, thỉnh thoảng lại bôi bôi ra cổ tay. Trời ạ, thì ra nó chế thuốc vẽ. Thảo nào các đít xoong chảo bị nó cạo trắng cả. Nó lôi trong túi ra ba bốn lọ nhỏ, cái màu đỏ, cái màu vàng, cái màu xanh lục,… đều do nó tự chế.\nHôm đó, chú Tiến Lê, một hoạ sĩ, bạn thân của bố tôi, đưa theo bé Quỳnh đến chơi. Mèo đưa toàn bộ những bức tranh nó vẽ giấu ra cho bé Quỳnh xem.",
+                "mode": "open",
+                "minWords": 7,
+                "q": "Câu 3. Những chi tiết nào cho thấy Kiều Phương rất say mê vẽ?",
+                "placeholder": "Em hãy nêu các chi tiết trong bài đọc cho thấy Kiều Phương rất say mê vẽ...",
+                "sample": "Kiều Phương rất say mê vẽ: em cạo trắng cả đít xoong chảo để nhào bột tự chế thuốc vẽ, pha nhiều lọ màu (đỏ, vàng, xanh lục) và âm thầm vẽ giấu sáu bức tranh về mọi vật thân thuộc trong nhà."
             },
             {
                 "k": "choice",

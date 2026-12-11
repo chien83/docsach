@@ -2278,16 +2278,23 @@ function station() {
         });
     }
     else if (st.k === 'gold') {
-        const got = new Set();
-        let tot = 0;
-        const tokenizeLine = line => line.split(/\s+/).filter(Boolean).map(tk => {
-            const m = tk.match(/^([*~]?)([^.,!?;:"“”()]+)([.,!?;:"“”()]*)$/);
+        let tot = 0, gotCount = 0;
+        const parseGoldToken = tk => {
+            const leadM = tk.match(/^([“"'(]+)?([\s\S]*)$/);
+            const lead = (leadM && leadM[1]) || '';
+            const rest = (leadM && leadM[2]) || tk;
+            const trailM = rest.match(/^([\s\S]*?)([.,!?;:"”')…]+)?$/);
+            const core = (trailM && trailM[1]) || '';
+            const trail = (trailM && trailM[2]) || '';
+            if (!core || !/[\p{L}\p{N}]/u.test(core)) return esc(tk);
+            const m = core.match(/^([*~?]?)([\s\S]+)$/);
             if (!m) return esc(tk);
-            const g = m[1] === '*' ? 1 : m[1] === '~' ? 2 : 0;
+            const g = m[1] === '*' ? 1 : m[1] === '~' ? 2 : m[1] === '?' ? 3 : 0;
             if (g === 1) tot++;
             const w = m[2].replace(/_/g, ' ');
-            return '<span class="w" data-g="' + g + '" data-w="' + esc(w) + '">' + esc(w) + '</span>' + esc(m[3]);
-        }).join(' ');
+            return esc(lead) + '<span class="w" data-g="' + g + '" data-w="' + esc(w) + '">' + esc(w) + '</span>' + esc(trail);
+        };
+        const tokenizeLine = line => line.split(/\s+/).filter(Boolean).map(parseGoldToken).join(' ');
 
         if (isPoem) {
             rd.innerHTML = formatPoemStanzasHTML(st.t, line => '<span class="verse-line">' + tokenizeLine(line) + '</span>');
@@ -2304,14 +2311,14 @@ function station() {
                 if (sp.dataset.g === '2') {
                     wrong++; S.rush++;
                     triggerCooldown(sp, 4, 'Từ "' + sp.dataset.w + '" cũng hay, nhưng em hãy tìm đúng từ theo câu hỏi nhé!');
-                } else if (sp.dataset.g === '1') {
+                } else if (sp.dataset.g === '1' || sp.dataset.g === '3') {
                     sp.classList.add('got');
-                    got.add(sp.dataset.w);
+                    if (sp.dataset.g === '1') gotCount++;
                     if (!S.words.includes(sp.dataset.w)) S.words.push(sp.dataset.w);
                     playSound('success');
                     $('#bk').insertAdjacentHTML('beforeend', '<span class="chip">' + esc(sp.dataset.w) + '</span>');
-                    $('#bk').querySelector('.sm').textContent = 'Giỏ từ vựng của em (' + got.size + '/' + tot + ')';
-                    if (got.size === tot) {
+                    $('#bk').querySelector('.sm').textContent = 'Giỏ từ vựng của em (' + gotCount + '/' + tot + ')';
+                    if (gotCount === tot) {
                         rd.querySelectorAll('.w').forEach(x => x.onclick = null);
                         setTimeout(() => finishStation(wrong === 0), 600);
                     }
@@ -2422,17 +2429,34 @@ function station() {
     }
     else if (st.k === 'group') {
         const cats = st.cats || ['Nhóm 1', 'Nhóm 2'];
+        const inText = !!st.inText;
         let currentCat = 1;
         let tot = 0, gotCount = 0;
 
-        const tokenizeGroupLine = line => line.split(/\s+/).filter(Boolean).map(tk => {
-            const m = tk.match(/^\*(\d+):([^.,!?;:"“”()]+)([.,!?;:"“”()]*)$/);
-            if (!m) return esc(tk.replace(/_/g, ' '));
-            tot++;
-            const catIdx = m[1];
-            const w = m[2].replace(/_/g, ' ');
-            return '<span class="w" data-cat="' + catIdx + '" data-w="' + esc(w) + '">' + esc(w) + '</span>' + esc(m[3]);
-        }).join(' ');
+        const parseGroupToken = tk => {
+            const leadM = tk.match(/^([“"'(]+)?([\s\S]*)$/);
+            const lead = (leadM && leadM[1]) || '';
+            const rest = (leadM && leadM[2]) || tk;
+            const trailM = rest.match(/^([\s\S]*?)([.,!?;:"”')…]+)?$/);
+            const core = (trailM && trailM[1]) || '';
+            const trail = (trailM && trailM[2]) || '';
+            if (!core || !/[\p{L}\p{N}]/u.test(core)) return esc(tk);
+
+            const m = core.match(/^([*?])(\d+):([\s\S]+)$/);
+            if (m) {
+                const isOpt = m[1] === '?';
+                const catIdx = +m[2];
+                if (!isOpt && catIdx > 0) tot++;
+                const w = m[3].replace(/_/g, ' ');
+                return esc(lead) + '<span class="w" data-cat="' + catIdx + '" data-opt="' + (isOpt ? '1' : '0') + '" data-w="' + esc(w) + '">' + esc(w) + '</span>' + esc(trail);
+            }
+            if (inText) {
+                const w = core.replace(/_/g, ' ');
+                return esc(lead) + '<span class="w" data-cat="0" data-opt="0" data-w="' + esc(w) + '">' + esc(w) + '</span>' + esc(trail);
+            }
+            return esc(tk.replace(/_/g, ' '));
+        };
+        const tokenizeGroupLine = line => line.split(/\s+/).filter(Boolean).map(parseGroupToken).join(' ');
 
         if (isPoem && (st.t.includes('\n') || st.t.includes('//'))) {
             rd.innerHTML = formatPoemStanzasHTML(st.t, line => '<span class="verse-line">' + tokenizeGroupLine(line) + '</span>');
@@ -2460,18 +2484,24 @@ function station() {
         rd.querySelectorAll('.w').forEach(sp => {
             sp.onclick = () => {
                 if ($('#cooldown-screen').style.display === 'flex' || sp.classList.contains('got')) return;
-                if (+sp.dataset.cat === currentCat) {
+                const targetCat = +sp.dataset.cat;
+                const isOpt = sp.dataset.opt === '1';
+                if (targetCat === 0) {
+                    wrong++; S.rush++;
+                    triggerCooldown(sp, 4, 'Từ "' + sp.dataset.w + '" không thuộc nhóm từ cần tìm trong câu hỏi này. Em đọc kỹ lại nhé!');
+                } else if (targetCat === currentCat) {
                     sp.classList.add('got');
-                    gotCount++;
+                    if (!isOpt) gotCount++;
                     if (!S.words.includes(sp.dataset.w)) S.words.push(sp.dataset.w);
                     playSound('success');
                     $('#gbox-' + currentCat + ' .g-items').insertAdjacentHTML('beforeend', '<span class="chip">' + esc(sp.dataset.w) + '</span>');
                     if (gotCount === tot) {
+                        rd.querySelectorAll('.w').forEach(x => x.onclick = null);
                         setTimeout(() => finishStation(wrong === 0), 600);
                     }
                 } else {
                     wrong++; S.rush++;
-                    triggerCooldown(sp, 5, 'Từ "' + sp.dataset.w + '" không thuộc giỏ "' + cats[currentCat - 1] + '" rồi! Em hãy chọn đúng giỏ nhé.');
+                    triggerCooldown(sp, 5, 'Từ "' + sp.dataset.w + '" không thuộc giỏ "' + cats[currentCat - 1] + '" rồi! Em hãy chuyển sang đúng giỏ nhé.');
                 }
             };
         });
@@ -2719,13 +2749,31 @@ function station() {
 
                 if (mode === 'exact') {
                     const targets = Array.isArray(st.answers) ? st.answers : [st.answer];
-                    const cleanTarget = s => String(s || '').trim().replace(/\s+/g, ' ').replace(/\s+([.,!?;:])/g, '$1');
-                    const matched = targets.some(ans => cleanTarget(ans) === normSpaces);
+                    const cleanExact = s => String(s || '')
+                        .normalize('NFC')
+                        .trim()
+                        .replace(/^[“"']+|[”"'.!]+$/g, '')
+                        .replace(/[–—−]/g, '-')
+                        .replace(/\s+([.,!?;:])/g, '$1')
+                        .replace(/oá/g, 'óa').replace(/Oá/g, 'Óa')
+                        .replace(/oà/g, 'òa').replace(/Oà/g, 'Òa')
+                        .replace(/oả/g, 'ỏa').replace(/Oả/g, 'Ỏa')
+                        .replace(/oã/g, 'õa').replace(/Oã/g, 'Õa')
+                        .replace(/oạ/g, 'ọa').replace(/Oạ/g, 'Ọa')
+                        .replace(/uý/g, 'úy').replace(/Uý/g, 'Úy')
+                        .replace(/uỳ/g, 'ùy').replace(/Uỳ/g, 'Ùy')
+                        .replace(/uỷ/g, 'ủy').replace(/Uỷ/g, 'Ủy')
+                        .replace(/uỹ/g, 'ũy').replace(/Uỹ/g, 'Ũy')
+                        .replace(/uỵ/g, 'ụy').replace(/Uỵ/g, 'Ụy')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+                    const userClean = cleanExact(normSpaces);
+                    const matched = targets.some(ans => cleanExact(ans) === userClean);
                     if (matched) {
                         saveEssayAndProceed(normSpaces);
                     } else {
                         wrong++; S.rush++;
-                        triggerCooldown(ta, 4, 'Chữ viết hoa hoặc dấu câu chưa chính xác hoàn toàn. Em kiểm tra kỹ lại từng tiếng nhé!');
+                        triggerCooldown(ta, 4, 'Chữ viết hoa hoặc từ ngữ chưa chính xác hoàn toàn. Em kiểm tra kỹ quy tắc viết hoa chữ cái đầu mỗi bộ phận nhé!');
                     }
                     return;
                 }
@@ -2779,15 +2827,22 @@ function station() {
                     }
                 }
 
-                if (st.requireProperNounInMiddle) {
-                    const sents = rawVal.split(/[.!?…\n]+/).map(s => s.trim()).filter(Boolean);
-                    const hasMiddleCap = sents.some(s => {
-                        const words = s.split(/\s+/);
-                        return words.slice(1).some(w => /^[A-ZĐÀÁẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ]/.test(w));
-                    });
-                    if (!hasMiddleCap) {
+                if (st.requireProperNounInMiddle || st.requireProperNounPerSentence) {
+                    const sents = rawVal.split(/[.!?…\n]+/).map(s => s.trim()).filter(s => /\p{L}/u.test(s));
+                    const sentHasProper = s => {
+                        const cleaned = s.replace(/^\s*(?:\d+[.)]|[a-dA-D][.)]|[-–—])\s*/, '').trim();
+                        if (/\p{Lu}\p{Ll}*\s+\p{Lu}\p{Ll}*/u.test(cleaned)) return true;
+                        const words = cleaned.split(/\s+/).map(w => w.replace(/^[“"'(\[]+|[”"')\].,!?;:]+$/g, '')).filter(Boolean);
+                        return words.slice(1).some(w => /^\p{Lu}/u.test(w));
+                    };
+                    const okProper = st.requireProperNounPerSentence
+                        ? (sents.length >= (minSentences || 1) && sents.every(sentHasProper))
+                        : sents.some(sentHasProper);
+                    if (!okProper) {
                         wrong++; S.rush++;
-                        errEl.textContent = '⚠️ Em nhớ dùng ít nhất 1 danh từ riêng (tên người, tên trường, tên địa danh được viết hoa) trong câu nhé!';
+                        errEl.textContent = st.requireProperNounPerSentence
+                            ? '⚠️ Mỗi câu đều cần có ít nhất 1 danh từ riêng được viết hoa (ví dụ: Trường Tiểu học Sông Đà, Hà Nội, Nghệ An...). Nếu tên riêng chỉ có 1 tiếng (như Huế, Lan), em hãy đặt ở giữa hoặc cuối câu nhé!'
+                            : '⚠️ Em nhớ dùng ít nhất 1 danh từ riêng (tên người, tên trường, tên địa danh được viết hoa) nhé!';
                         errEl.style.display = 'block';
                         shake(ta); playSound('error');
                         return;
