@@ -4657,5 +4657,1559 @@ window.LESSONS = {
         ],
         "glossary": "- Mạo hiểm: liều lĩnh làm một việc dù biết là nguy hiểm, có thể gây ra hậu quả tai hại.\n- Đô hộ: thống trị, cai quản một nước phụ thuộc.\n- Nhiệt huyết: lòng hăng hái, say mê đầy sức sống và sẵn sàng cống hiến.",
         "mic": "Hồi ấy, ở Sài Gòn, anh Ba được một người bạn đưa đến một tiệm cà phê của Pháp để xem đèn điện, xem chiếu bóng và máy nước... Những cái đó, trước kia, anh chưa hề thấy bao giờ. Anh thấy rất lạ.\nÍt hôm sau, anh đột nhiên hỏi người bạn rằng:\n– Anh Lê, anh có yêu nước không?\nNgười bạn đáp:\n– Tất nhiên là có chứ!\nAnh Ba hỏi tiếp:\n– Anh có thể giữ bí mật không?\nNgười bạn đáp:\n– Có.\nAnh Ba nói tiếp:\n– Tôi muốn đi ra nước ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta. Nhưng nếu đi một mình, thật ra cũng có nhiều mạo hiểm... Anh muốn đi với tôi không?\nAnh Lê đáp:\n– Nhưng bạn ơi! Chúng ta lấy đâu ra tiền mà đi?\n– Đây, tiền đây! – anh Ba vừa nói vừa giơ hai bàn tay. – Chúng ta sẽ làm việc, chúng ta sẽ làm bất cứ việc gì để sống và để đi. Anh cùng đi với tôi chứ?\nBị lôi cuốn vì lòng hăng hái của anh Ba, người bạn đồng ý. Nhưng sau khi suy nghĩ kĩ, thấy cuộc đi có vẻ phiêu lưu, anh Lê không đủ can đảm để giữ lời hứa.\nSau này, anh Lê mới biết người thanh niên yêu nước đầy nhiệt huyết ấy đã đi khắp năm châu bốn biển để tìm ra con đường cứu dân cứu nước. Người thanh niên ấy chính là Bác Hồ của chúng ta."
+    },
+    "L4_OT1_Danh_tu": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Danh từ, danh từ chung, danh từ riêng",
+        "isPoem": false,
+        "note": "Danh từ là từ chỉ sự vật (người, vật, hiện tượng tự nhiên, thời gian,...).\n- Danh từ chung là danh từ gọi tên một loại sự vật.\n- Danh từ riêng là danh từ gọi tên một sự vật cụ thể, riêng biệt. Danh từ riêng được viết hoa.",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Từ nào là danh từ chỉ hiện tượng tự nhiên?",
+                "o": ["chạy", "cái bàn", "mưa", "học sinh"],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 2. Từ nào là danh từ chỉ thời gian?",
+                "o": ["xinh đẹp", "cây bút", "bác sĩ", "buổi sáng"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 3. Từ nào là danh từ riêng?",
+                "o": ["Hà Nội", "thành phố", "ngọn núi", "dòng sông"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Từ nào là danh từ chung?",
+                "o": ["sông Hồng", "con sông", "Hồ Gươm", "Đà Lạt"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Danh từ riêng chỉ tên người, tên địa danh phải:",
+                "o": ["viết hoa", "viết in nghiêng", "gạch chân", "viết thường"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Dòng nào gồm toàn danh từ chung?",
+                "o": [
+                    "thầy giáo, quyển vở, ngôi trường",
+                    "Lan, Huế, Cửu Long",
+                    "Lan, quyển vở, ngôi trường",
+                    "thầy giáo, Huế, ngôi trường"
+                ],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 7. Các danh từ trong câu “Mặt trời lên cao, sương tan dần.” là:",
+                "o": ["cao, dần", "mặt trời, sương", "mặt trời, lên", "lên, tan"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 8. Cách viết nào đúng?",
+                "o": ["đảo phú quốc", "đảo Phú quốc", "đảo Phú Quốc", "đảo phú Quốc"],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 9. Từ nào là danh từ chỉ con vật?",
+                "o": ["hót", "bay lượn", "líu lo", "chim sẻ"],
+                "a": 3
+            },
+            {
+                "k": "group",
+                "min": 0,
+                "t": "*1:Quê *1:em ở *2:Nghệ_An, bên *1:dòng_sông *2:Lam hiền hòa. Mỗi *1:dịp *1:hè, em lại cùng *1:bố_mẹ về thăm *1:ông_bà.",
+                "q": "Câu 10. Tìm các danh từ chung và danh từ riêng trong đoạn văn trên bằng cách xếp vào đúng 2 giỏ:",
+                "cats": ["Danh từ chung", "Danh từ riêng"]
+            },
+            {
+                "k": "match",
+                "min": 3,
+                "t": "Mẫu: sông – sông Hồng",
+                "q": "Câu 11. Nối mỗi danh từ chung với một danh từ riêng tương ứng:",
+                "p": [
+                    ["sông", "sông Hồng"],
+                    ["thành phố", "Hà Nội"],
+                    ["núi", "Phan-xi-păng"]
+                ]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "rules",
+                "minSentences": 2,
+                "minWords": 10,
+                "requireProperNounInMiddle": true,
+                "q": "Câu 12. Đặt 2 câu, mỗi câu có ít nhất một danh từ riêng (tên trường em, tên một địa danh ở quê em...).",
+                "placeholder": "Ví dụ: Trường em là Trường Tiểu học Sông Đà. Quê ngoại em ở tỉnh Nghệ An.",
+                "h": "Nhớ viết hoa chữ cái đầu mỗi tiếng của danh từ riêng và đặt dấu chấm cuối mỗi câu.",
+                "sample": "1. Em đang học tại Trường Tiểu học Sông Đà.\n2. Mùa hè năm ngoái, gia đình em đi tham quan Vịnh Hạ Long."
+            }
+        ]
+    },
+    "L4_OT1_Dong_tu": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Động từ",
+        "isPoem": false,
+        "note": "Động từ là từ chỉ hoạt động, trạng thái của sự vật.",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Từ nào là động từ?",
+                "o": ["sân", "nhảy", "tròn", "quả bóng"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 2. Dòng nào gồm toàn động từ?",
+                "o": ["đi, chạy, nhảy", "chạy, nhanh, sân", "nhảy, dây, cao", "đi, con đường, xa"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 3. Từ nào là động từ chỉ trạng thái?",
+                "o": ["chạy", "hát", "ngủ", "viết"],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Trong câu “Em đang làm bài tập.”, từ “đang” cho biết hoạt động “làm”:",
+                "o": ["đã xảy ra rồi", "sắp xảy ra", "đang diễn ra ở hiện tại", "không xảy ra"],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Từ thích hợp điền vào chỗ trống trong câu: “Ngày mai, lớp em ...... đi tham quan bảo tàng.” là:",
+                "o": ["vừa", "đang", "đã", "sẽ"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Từ thích hợp điền vào chỗ trống: “Hôm qua, em ...... đọc xong cuốn truyện.”",
+                "o": ["đang", "đã", "sẽ", "sắp"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 7. Các động từ trong câu “Chú mèo nằm ngủ trên thềm nắng.” là:",
+                "o": ["nằm, thềm", "trên, nắng", "chú mèo, thềm", "nằm, ngủ"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 8. Từ nào không phải là động từ?",
+                "o": ["suy nghĩ", "xinh xắn", "yêu thương", "học"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 9. Từ nào là động từ chỉ hoạt động của con gà trống?",
+                "o": ["gáy", "lông", "mào", "đỏ chót"],
+                "a": 0
+            },
+            {
+                "k": "gold",
+                "min": 0,
+                "t": "Sáng nào em cũng *dậy sớm. Em *đánh_răng, *rửa_mặt rồi *ăn_sáng. Sau đó, em *đeo cặp *đến trường.",
+                "q": "Câu 10. Em hãy bấm thu hoạch tất cả các động từ trong đoạn văn trên vào giỏ nhé!",
+                "h": "Tìm 6 từ chỉ hoạt động của bạn nhỏ từ lúc ngủ dậy đến lúc tới trường."
+            },
+            {
+                "k": "fill",
+                "min": 0,
+                "t": "a) Mẹ {đang} nấu cơm trong bếp, mùi thơm bay khắp nhà.\nb) Năm sau, em {sẽ} lên lớp Năm.\nc) Cây hoa hồng em trồng tuần trước {đã} nở hoa.",
+                "q": "Câu 11. Điền từ đã, đang hoặc sẽ vào chỗ trống cho phù hợp:"
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "underline",
+                "minSentences": 3,
+                "minWords": 18,
+                "pickCount": 3,
+                "pickPrompt": "Em hãy bấm chọn để gạch dưới ít nhất 3 động từ trong đoạn văn em vừa viết:",
+                "q": "Câu 12. Viết 3 – 4 câu kể về một việc em đã làm để giúp đỡ bố mẹ. Gạch dưới các động từ có trong đoạn văn.",
+                "placeholder": "Ví dụ: Chiều qua, em quét nhà giúp mẹ. Em còn nhặt rau và gấp quần áo gọn gàng...",
+                "sample": "Chủ nhật vừa qua, em đã giúp bố mẹ dọn dẹp nhà cửa. Em cầm chổi quét sạch phòng khách rồi lau bàn ghế thật bóng. Sau đó, em còn nhặt rau giúp mẹ nấu bữa trưa. Bố mẹ rất vui và khen em chăm chỉ."
+            }
+        ]
+    },
+    "L4_OT1_Tinh_tu": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Tính từ",
+        "isPoem": false,
+        "note": "Tính từ là từ chỉ đặc điểm của sự vật, hoạt động, trạng thái (màu sắc, hình dáng, kích thước, mùi vị, tính tình...). Có thể thêm các từ rất, quá, lắm, hơi, nhất... để chỉ mức độ của đặc điểm.",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Từ nào là tính từ chỉ màu sắc?",
+                "o": ["tròn trịa", "chăm chỉ", "cao lớn", "đỏ thắm"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 2. Từ nào là tính từ chỉ hình dáng?",
+                "o": ["tròn xoe", "ngọt lịm", "hiền lành", "xanh lam"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 3. Từ nào là tính từ chỉ tính tình?",
+                "o": ["hiền lành", "mềm mại", "vàng óng", "to lớn"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Dòng nào gồm toàn tính từ?",
+                "o": ["cao, thấp, gầy, béo", "cao, cây, gầy, ăn", "gầy, mèo, béo, ngủ", "thấp, nhà, béo, chạy"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Tính từ trong câu “Bạn Lan hát rất hay.” là:",
+                "o": ["rất", "Lan", "hay", "hát"],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Các tính từ trong câu “Ngọn núi cao sừng sững giữa trời xanh.” là:",
+                "o": ["ngọn núi, trời", "núi, cao, trời", "giữa, trời", "cao, sừng sững, xanh"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 7. Từ nào không phải là tính từ?",
+                "o": ["nhanh nhẹn", "bơi", "dịu dàng", "thông minh"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 8. Từ ngữ nào thể hiện mức độ cao nhất của đặc điểm?",
+                "o": ["khá đẹp", "đẹp nhất", "hơi đẹp", "đẹp"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 9. Từ thích hợp điền vào chỗ trống: “Hoa hồng tỏa hương thơm ......”",
+                "o": ["ngủ", "ngào ngạt", "chạy", "bông hoa"],
+                "a": 1
+            },
+            {
+                "k": "gold",
+                "min": 0,
+                "t": "Chú mèo nhà em có bộ lông *trắng_muốt, đôi mắt *tròn_xoe và cái đuôi *dài *mềm_mại. Chú rất *hiền và *nhanh_nhẹn.",
+                "q": "Câu 10. Em hãy thu hoạch tất cả 6 tính từ có trong đoạn văn trên vào giỏ:",
+                "h": "Tìm các từ tả màu sắc, hình dáng, kích thước, tính chất và tính tình của chú mèo."
+            },
+            {
+                "k": "group",
+                "min": 0,
+                "t": "Hãy xếp 6 tính từ sau vào 3 nhóm cho đúng: *1:đỏ_thắm, *2:tròn_trịa, *3:hiền_lành, *1:xanh_biếc, *2:thon_thả, *3:chăm_chỉ.",
+                "q": "Câu 11. Phân loại các tính từ vào đúng nhóm chỉ màu sắc, hình dáng và tính tình:",
+                "cats": ["Chỉ màu sắc", "Chỉ hình dáng", "Chỉ tính tình"]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "rules",
+                "minSentences": 2,
+                "minWords": 12,
+                "q": "Câu 12. Đặt 2 câu có sử dụng tính từ để miêu tả con vật mà em yêu thích.",
+                "placeholder": "Ví dụ: Chú chó Bông nhà em có bộ lông trắng muốt. Đôi tai chú dài và rất thính.",
+                "sample": "Chú mèo mướp nhà em có bộ lông vàng óng và mềm mượt. Chú rất hiền lành và bắt chuột cực kì nhanh nhẹn."
+            }
+        ]
+    },
+    "L4_OT1_Luyen_tap_DT_DT_TT": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Luyện tập về danh từ, động từ, tính từ",
+        "isPoem": false,
+        "note": "Phân biệt nhanh 3 từ loại:\n- Danh từ: chỉ sự vật (người, vật, hiện tượng tự nhiên, thời gian).\n- Động từ: chỉ hoạt động, trạng thái.\n- Tính từ: chỉ đặc điểm (màu sắc, hình dáng, tính tình, âm thanh...).",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Từ “học sinh” là:",
+                "o": ["danh từ riêng", "danh từ", "tính từ", "động từ"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 2. Từ “suy nghĩ” là:",
+                "o": ["danh từ riêng", "tính từ", "danh từ", "động từ"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 3. Từ “chăm chỉ” là:",
+                "o": ["động từ", "danh từ", "tính từ", "danh từ riêng"],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Dòng nào sắp xếp đúng theo thứ tự: danh từ – động từ – tính từ?",
+                "o": ["bàn ghế, viết, xinh xắn", "xinh xắn, viết, bàn ghế", "bàn ghế, xinh xắn, viết", "viết, bàn ghế, xinh xắn"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Trong câu “Đàn cò trắng bay lượn trên cánh đồng.”, từ “trắng” là:",
+                "o": ["tính từ", "động từ", "danh từ", "danh từ riêng"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Trong câu “Đàn cò trắng bay lượn trên cánh đồng.”, từ “bay lượn” là:",
+                "o": ["danh từ riêng", "danh từ", "tính từ", "động từ"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 7. Trong câu “Đàn cò trắng bay lượn trên cánh đồng.”, các danh từ là:",
+                "o": ["đàn cò, cánh đồng", "đàn cò, trắng", "bay lượn, cánh đồng", "trắng, bay lượn"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 8. Câu nào có đủ danh từ, động từ và tính từ?",
+                "o": ["Chạy nhanh lên!", "Chú chó nhỏ chạy rất nhanh.", "Chú chó của em.", "Rất nhanh."],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 9. Từ nào là danh từ chỉ người?",
+                "o": ["bục giảng", "giảng bài", "tận tụy", "cô giáo"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 10. Trong câu “Mùa thu, bầu trời trong xanh.”, từ “trong xanh” là:",
+                "o": ["danh từ riêng", "động từ", "tính từ", "danh từ"],
+                "a": 2
+            },
+            {
+                "k": "group",
+                "min": 0,
+                "t": "*1:bút_chì, *2:viết, *3:đỏ_thắm, *1:cánh_diều, *2:bay, *3:cao_vút, *2:ca_hát, *3:vui_vẻ, *1:bác_nông_dân.",
+                "q": "Câu 11. Xếp các từ trên vào ba nhóm cho thích hợp:",
+                "cats": ["Danh từ", "Động từ", "Tính từ"]
+            },
+            {
+                "k": "group",
+                "min": 0,
+                "t": "Những *1:bông_hoa_cúc *3:vàng_tươi *2:nở_rộ trong *1:vườn. *1:Đàn_ong *3:chăm_chỉ *2:hút *1:mật.",
+                "q": "Câu 12. Tìm và xếp các danh từ, động từ, tính từ trong đoạn văn trên vào đúng giỏ:",
+                "cats": ["Danh từ", "Động từ", "Tính từ"]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "underline",
+                "minSentences": 4,
+                "minWords": 25,
+                "pickCount": 3,
+                "pickPrompt": "Em hãy bấm gạch dưới ít nhất 1 danh từ, 1 động từ và 1 tính từ trong đoạn văn vừa viết:",
+                "q": "Câu 13. Viết đoạn văn ngắn (4 – 5 câu) tả một đồ dùng học tập của em. Gạch chân một danh từ, một động từ, một tính từ có trong đoạn văn.",
+                "placeholder": "Ví dụ: Đầu năm học, mẹ mua cho em một chiếc cặp sách mới...",
+                "sample": "Đầu năm học mới, mẹ mua cho em một chiếc bút máy rất đẹp. Thân bút màu xanh dương và sáng bóng. Ngòi bút nhỏ nhắn giúp em viết chữ ngay ngắn, rõ ràng. Em luôn giữ gìn chiếc bút cẩn thận sau mỗi giờ học."
+            }
+        ]
+    },
+    "L4_OT1_Viet_ten_co_quan": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Quy tắc viết tên cơ quan, tổ chức",
+        "isPoem": false,
+        "note": "Quy tắc viết hoa tên cơ quan, tổ chức: Viết hoa chữ cái đầu của từng bộ phận tạo thành tên.",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Cách viết nào đúng?",
+                "o": ["bộ Giáo dục và Đào tạo", "Bộ giáo dục và đào tạo", "Bộ Giáo Dục Và Đào Tạo", "Bộ Giáo dục và Đào tạo"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 2. Cách viết nào đúng?",
+                "o": ["trường tiểu học Lê Quý Đôn", "Trường Tiểu học Lê Quý Đôn", "Trường tiểu học lê quý đôn", "Trường Tiểu Học Lê Quý Đôn"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 3. Cách viết nào đúng?",
+                "o": ["Nhà xuất bản Giáo dục Việt Nam", "Nhà xuất bản giáo dục việt nam", "nhà xuất bản giáo dục Việt Nam", "Nhà Xuất Bản Giáo Dục Việt Nam"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Cách viết nào đúng?",
+                "o": [
+                    "Đội thiếu niên tiên phong Hồ Chí Minh",
+                    "đội Thiếu niên Tiền phong Hồ Chí Minh",
+                    "Đội Thiếu niên Tiền phong Hồ Chí Minh",
+                    "Đội Thiếu Niên Tiền Phong Hồ Chí Minh"
+                ],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Cách viết nào đúng?",
+                "o": [
+                    "Hội Chữ thập đỏ Việt Nam",
+                    "Hội Chữ Thập Đỏ Việt Nam",
+                    "hội chữ thập đỏ Việt Nam",
+                    "Hội chữ thập đỏ việt nam"
+                ],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Khi viết tên cơ quan, tổ chức, ta viết hoa:",
+                "o": [
+                    "chỉ chữ cái đầu tiên của tên",
+                    "chữ cái đầu của tất cả các tiếng",
+                    "chữ cái đầu của mỗi bộ phận tạo thành tên đó",
+                    "tất cả các chữ cái"
+                ],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 7. Cách viết nào đúng?",
+                "o": [
+                    "Bệnh Viện Nhi Trung Ương",
+                    "bệnh viện nhi trung ương",
+                    "Bệnh viện nhi trung ương",
+                    "Bệnh viện Nhi Trung ương"
+                ],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 8. Cách viết nào đúng?",
+                "o": [
+                    "Thư viện Quốc gia Việt Nam",
+                    "Thư Viện Quốc Gia Việt Nam",
+                    "thư viện quốc gia Việt Nam",
+                    "Thư viện quốc gia việt nam"
+                ],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 9. Cách viết nào đúng?",
+                "o": [
+                    "sở giáo dục và đào tạo tỉnh Bắc Ninh",
+                    "Sở Giáo dục và Đào tạo tỉnh Bắc Ninh",
+                    "Sở Giáo Dục Và Đào Tạo Tỉnh Bắc Ninh",
+                    "Sở giáo dục và đào tạo tỉnh bắc ninh"
+                ],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 10. Cách viết nào đúng?",
+                "o": ["bộ y tế", "Bộ y tế", "Bộ Y Tế", "Bộ Y tế"],
+                "a": 3
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "trường tiểu học nguyễn trãi",
+                "mode": "exact",
+                "answer": "Trường Tiểu học Nguyễn Trãi",
+                "q": "Câu 11a. Viết lại cho đúng tên cơ quan, tổ chức trên:",
+                "placeholder": "Gõ lại tên trường đúng quy tắc viết hoa...",
+                "h": "Các bộ phận: Trường / Tiểu học / Nguyễn Trãi"
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "bộ văn hóa, thể thao và du lịch",
+                "mode": "exact",
+                "answer": "Bộ Văn hóa, Thể thao và Du lịch",
+                "q": "Câu 11b. Viết lại cho đúng tên cơ quan, tổ chức trên:",
+                "placeholder": "Gõ lại tên bộ đúng quy tắc viết hoa...",
+                "h": "Các bộ phận: Bộ / Văn hóa, Thể thao và Du lịch"
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "nhà thiếu nhi thành phố đà nẵng",
+                "mode": "exact",
+                "answers": ["Nhà thiếu nhi thành phố Đà Nẵng", "Nhà Thiếu nhi thành phố Đà Nẵng"],
+                "q": "Câu 11c. Viết lại cho đúng tên cơ quan, tổ chức trên:",
+                "placeholder": "Gõ lại tên cơ quan đúng quy tắc viết hoa...",
+                "h": "Viết hoa chữ cái đầu từng bộ phận và tên riêng Đà Nẵng."
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "rules",
+                "minWords": 5,
+                "requireProperNounInMiddle": true,
+                "q": "Câu 12. Viết đúng tên trường em và tên một cơ quan, tổ chức ở địa phương em (ủy ban, bệnh viện, nhà văn hóa...).",
+                "placeholder": "Ví dụ: Trường Tiểu học Sông Đà; Ủy ban nhân dân phường...",
+                "sample": "Trường Tiểu học Sông Đà; Nhà văn hóa thiếu nhi tỉnh Hòa Bình."
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "“Em là đội viên đội thiếu niên tiền phong hồ chí minh, đang học tại trường tiểu học kim đồng.”",
+                "mode": "exact",
+                "answers": [
+                    "Em là đội viên Đội Thiếu niên Tiền phong Hồ Chí Minh, đang học tại Trường Tiểu học Kim Đồng.",
+                    "“Em là đội viên Đội Thiếu niên Tiền phong Hồ Chí Minh, đang học tại Trường Tiểu học Kim Đồng.”"
+                ],
+                "q": "Câu 13. Tìm và sửa lỗi viết sai trong câu trên bằng cách viết lại câu đúng:",
+                "placeholder": "Em là đội viên ...",
+                "h": "Chú ý sửa 2 tên tổ chức/cơ quan: Đội Thiếu niên Tiền phong Hồ Chí Minh và Trường Tiểu học Kim Đồng."
+            }
+        ]
+    },
+    "L4_OT1_Tu_dien": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Cách dùng và công dụng của từ điển",
+        "isPoem": false,
+        "note": "Từ điển giúp em hiểu nghĩa của từ, viết đúng chính tả và dùng từ đúng.\nCác từ trong từ điển được xếp theo thứ tự bảng chữ cái tiếng Việt (a, ă, â, b, c, d, đ, e, ê, g, h, i, k, l, m, n, o, ô, ơ, p, q, r, s, t, u, ư, v, x, y). Mỗi mục từ thường có: từ, từ loại, nghĩa và ví dụ.",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Từ điển tiếng Việt giúp em:",
+                "o": [
+                    "biết thời tiết hằng ngày",
+                    "vẽ tranh đẹp hơn",
+                    "tính toán nhanh hơn",
+                    "hiểu nghĩa của từ, viết đúng chính tả và dùng từ đúng"
+                ],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 2. Muốn tìm nghĩa của từ “dũng cảm”, em tìm ở phần có chữ cái đầu là:",
+                "o": ["Đ", "C", "U", "D"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 3. Muốn tìm nghĩa của từ “đoàn kết”, em tìm ở phần có chữ cái đầu là:",
+                "o": ["O", "Đ", "D", "K"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Dòng nào sắp xếp các từ đúng theo thứ tự trong từ điển?",
+                "o": ["cò, cá, cừu, cú", "cú, cừu, cá, cò", "cừu, cú, cò, cá", "cá, cò, cú, cừu"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Trong bảng chữ cái tiếng Việt, chữ “đ” đứng:",
+                "o": ["ngay sau chữ “e”", "ngay trước chữ “c”", "ngay sau chữ “d”", "ngay trước chữ “d”"],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Trong các từ sau, từ nào đứng trước nhất trong từ điển?",
+                "o": ["an", "anh", "ăn", "ân"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 7. Một mục từ trong từ điển thường gồm:",
+                "o": [
+                    "từ và tranh minh họa",
+                    "chỉ có từ cần tra",
+                    "từ, từ loại, nghĩa của từ và ví dụ",
+                    "từ và số trang"
+                ],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 8. Trong từ điển, kí hiệu “đgt.” là viết tắt của:",
+                "o": ["động từ", "danh từ", "tính từ", "đại từ"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 9. Khi gặp một từ không hiểu nghĩa trong bài đọc, em nên:",
+                "o": [
+                    "chép lại từ đó nhiều lần",
+                    "tra từ điển để hiểu nghĩa của từ",
+                    "đoán nghĩa một cách tùy ý",
+                    "bỏ qua từ đó"
+                ],
+                "a": 1
+            },
+            {
+                "k": "order",
+                "min": 3,
+                "t": "Các từ cần sắp xếp: mèo, chó, gà, bò, vịt, lợn.",
+                "q": "Câu 10. Sắp xếp các từ trên theo đúng thứ tự xuất hiện trong từ điển (bấm lần lượt từ đầu đến cuối):",
+                "items": ["bò", "chó", "gà", "lợn", "mèo", "vịt"]
+            },
+            {
+                "k": "match",
+                "min": 3,
+                "t": "Tra từ điển nghĩa của các từ “dũng cảm” và “nhân hậu”.",
+                "q": "Câu 11a. Nối mỗi từ với nghĩa đúng trong từ điển:",
+                "p": [
+                    ["dũng cảm", "Có dũng khí dám đương đầu với khó khăn, nguy hiểm."],
+                    ["nhân hậu", "Có lòng thương người và ăn ở hiền lành, tốt bụng."]
+                ]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "rules",
+                "mustContain": ["dũng cảm", "nhân hậu"],
+                "minSentences": 2,
+                "minWords": 12,
+                "q": "Câu 11b. Đặt một câu với từ “dũng cảm” và một câu với từ “nhân hậu”.",
+                "placeholder": "Câu 1 có từ dũng cảm. Câu 2 có từ nhân hậu.",
+                "sample": "1. Chú bộ đội rất dũng cảm bảo vệ biên cương Tổ quốc.\n2. Bà ngoại em là người rất hiền lành và nhân hậu."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 12a. Theo từ điển, từ “chăm chỉ” thuộc từ loại nào?",
+                "o": ["Danh từ", "Động từ", "Tính từ"],
+                "a": 2
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "rules",
+                "mustContain": ["chăm chỉ"],
+                "minSentences": 1,
+                "minWords": 5,
+                "q": "Câu 12b. Đặt một câu với từ “chăm chỉ”.",
+                "placeholder": "Ví dụ: Bạn Lan học tập rất chăm chỉ.",
+                "sample": "Bạn Minh luôn chăm chỉ làm bài tập trước khi đến lớp."
+            }
+        ]
+    },
+    "L4_OT1_Nhan_hoa": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Biện pháp nhân hóa",
+        "isPoem": false,
+        "note": "Nhân hóa là cách gọi, tả con vật, cây cối, đồ vật, hiện tượng tự nhiên... bằng những từ ngữ vốn dùng cho con người, hoặc trò chuyện với chúng như với con người. Nhân hóa làm cho sự vật trở nên gần gũi, sinh động.",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Câu nào có sử dụng biện pháp nhân hóa?",
+                "o": [
+                    "Gió thổi rất mạnh.",
+                    "Gió mùa đông bắc tràn về.",
+                    "Chị gió nhẹ nhàng vuốt tóc em.",
+                    "Hôm nay trời nhiều gió."
+                ],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Bác mặt trời thức dậy, vươn vai chào ngày mới.”",
+                "q": "Câu 2. Tìm các từ ngữ nhân hóa trong câu trên:",
+                "o": ["ngày, mới", "bác, thức dậy, vươn vai", "mặt trời, ngày mới", "chào, mới"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Cô chim sẻ nhảy nhót trên cành, ríu rít gọi bạn.”",
+                "q": "Câu 3. Sự vật được nhân hóa trong câu trên là:",
+                "o": ["chim sẻ", "nhảy nhót", "bạn", "cành cây"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Ông trăng tròn mỉm cười nhìn xuống sân.”",
+                "q": "Câu 4. Trong câu trên, sự vật được nhân hóa bằng cách:",
+                "o": [
+                    "liệt kê các sự vật",
+                    "gọi bằng từ chỉ người và tả bằng từ chỉ hoạt động của người",
+                    "lặp lại từ ngữ",
+                    "so sánh với một sự vật khác"
+                ],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Câu nào trò chuyện với sự vật như với con người?",
+                "o": [
+                    "Mèo ơi, đừng trèo cao kẻo ngã!",
+                    "Lông mèo rất mượt.",
+                    "Mèo rình bắt chuột.",
+                    "Con mèo trèo lên cây cau."
+                ],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Từ nào thường được dùng để gọi sự vật như gọi người?",
+                "o": ["đỏ", "bác", "mây", "bay"],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 7. Biện pháp nhân hóa có tác dụng:",
+                "o": [
+                    "làm cho sự vật trở nên gần gũi, sinh động như con người",
+                    "làm câu văn khó hiểu hơn",
+                    "làm câu văn ngắn hơn",
+                    "giải thích nghĩa của từ"
+                ],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Những anh tre đứng thẳng hàng như đoàn quân canh gác.”",
+                "q": "Câu 8. Từ dùng để gọi cây tre như gọi người trong câu trên là:",
+                "o": ["đứng", "thẳng hàng", "đoàn quân", "anh"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 9. Câu nào không sử dụng biện pháp nhân hóa?",
+                "o": [
+                    "Cây bàng thì thầm cùng gió.",
+                    "Bác bàng già đứng trầm ngâm.",
+                    "Cây bàng trước sân đã rụng hết lá.",
+                    "Cây bàng vẫy tay chào em."
+                ],
+                "a": 2
+            },
+            {
+                "k": "group",
+                "min": 0,
+                "t": "Sáng sớm, *2:chị *1:gà_mái *2:dẫn đàn con đi kiếm mồi. *2:Anh *1:gà_trống đứng trên đống rơm, vươn cổ *2:gọi mọi người thức dậy.",
+                "q": "Câu 10. Tìm và xếp các sự vật được nhân hóa cùng những từ ngữ dùng để nhân hóa vào đúng giỏ:",
+                "cats": ["Sự vật được nhân hóa", "Từ ngữ dùng để nhân hóa"]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "a) Mặt trời mọc.\nb) Cơn gió thổi qua vườn.",
+                "mode": "open",
+                "minSentences": 2,
+                "minWords": 12,
+                "q": "Câu 11. Viết lại mỗi câu trên, có sử dụng biện pháp nhân hóa:",
+                "placeholder": "a) Ông mặt trời ...\nb) Chị gió ...",
+                "sample": "a) Ông mặt trời thức dậy, vươn vai tỏa nắng ấm áp.\nb) Cô gió nhẹ nhàng dạo chơi qua khu vườn, thì thầm trò chuyện cùng hoa lá."
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minSentences": 3,
+                "minWords": 20,
+                "rubric": [
+                    "Đoạn văn dài 3–4 câu, tả một cây hoặc một con vật.",
+                    "Có sử dụng ít nhất 1 từ ngữ nhân hóa (gọi tên hoặc tả hoạt động như người)."
+                ],
+                "q": "Câu 12. Viết đoạn văn ngắn (3 – 4 câu) tả một cây hoặc một con vật, trong đó có sử dụng biện pháp nhân hóa.",
+                "placeholder": "Ví dụ: Cây phượng già đứng giữa sân trường em như một người bạn thân thiết...",
+                "sample": "Bác bàng già đứng lặng lẽ giữa sân trường như người bảo vệ hiền từ. Mỗi sáng, bác xòe rộng tán lá xanh mát đón chúng em tới lớp. Khi gió thổi qua, bác khẽ vẫy tay chào và rì rào kể những câu chuyện thú vị."
+            }
+        ]
+    },
+    "L4_OT1_Dau_gach_ngang": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1: Dấu gạch ngang",
+        "isPoem": false,
+        "note": "Dấu gạch ngang (–) dùng để:\n- Đánh dấu chỗ bắt đầu lời nói của nhân vật trong đối thoại.\n- Đánh dấu phần chú thích trong câu.\n- Đánh dấu các ý được liệt kê.",
+        "stations": [
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 1. Dấu gạch ngang KHÔNG dùng để:",
+                "o": [
+                    "đánh dấu lời nói của nhân vật trong đối thoại",
+                    "đánh dấu các ý được liệt kê",
+                    "kết thúc câu kể",
+                    "đánh dấu phần chú thích trong câu"
+                ],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Mai – bạn thân của em – học rất giỏi.”",
+                "q": "Câu 2. Trong câu trên, dấu gạch ngang dùng để:",
+                "o": [
+                    "đánh dấu phần chú thích",
+                    "kết thúc câu",
+                    "đánh dấu lời nói của nhân vật",
+                    "đánh dấu các ý liệt kê"
+                ],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 3. Câu nào dùng dấu gạch ngang để đánh dấu lời nói của nhân vật?",
+                "o": [
+                    "Em thích ba loài hoa: hồng, cúc, lan.",
+                    "Bạn Hùng – lớp trưởng lớp em – rất vui tính.",
+                    "– Con chào bố ạ!",
+                    "Trường em có nhiều cây xanh."
+                ],
+                "a": 2
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Khi dùng để đánh dấu các ý được liệt kê, dấu gạch ngang được đặt ở:",
+                "o": [
+                    "đầu mỗi ý liệt kê",
+                    "giữa hai tiếng trong một từ",
+                    "sau dấu chấm cuối đoạn",
+                    "cuối mỗi ý liệt kê"
+                ],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 5. Trong đoạn đối thoại, dấu gạch ngang được đặt ở:",
+                "o": [
+                    "cuối lời nói của nhân vật",
+                    "đầu lời nói của mỗi nhân vật",
+                    "giữa hai tiếng trong một từ",
+                    "sau tên tác giả"
+                ],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Cô giáo ...... người mẹ thứ hai của em ...... luôn dịu dàng với chúng em.”",
+                "q": "Câu 6. Dấu câu thích hợp điền vào hai chỗ trống trên là:",
+                "o": ["dấu chấm hỏi", "dấu chấm than", "dấu chấm", "dấu gạch ngang"],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Hoa phượng – loài hoa học trò – nở đỏ rực sân trường.”",
+                "q": "Câu 7. Câu trên có phần chú thích là:",
+                "o": ["loài hoa học trò", "sân trường", "hoa phượng", "nở đỏ rực"],
+                "a": 0
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Bà tôi – người kể chuyện cổ tích hay nhất nhà – năm nay đã bảy mươi tuổi.”",
+                "q": "Câu 8. Dấu gạch ngang trong câu trên dùng để:",
+                "o": [
+                    "đánh dấu các ý liệt kê",
+                    "đánh dấu phần chú thích về “bà tôi”",
+                    "đánh dấu lời nói của bà",
+                    "kết thúc câu"
+                ],
+                "a": 1
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Để giữ gìn sức khỏe, em cần: – ăn uống đủ chất; – tập thể dục đều đặn; – ngủ đủ giấc.”",
+                "q": "Câu 9. Dấu gạch ngang ở đây dùng để:",
+                "o": [
+                    "nối hai câu",
+                    "đánh dấu lời nói của nhân vật",
+                    "đánh dấu phần chú thích",
+                    "đánh dấu các ý được liệt kê"
+                ],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Mẹ hỏi: – Con đã học bài chưa?”",
+                "q": "Câu 10. Dấu gạch ngang ở đây dùng để:",
+                "o": [
+                    "đánh dấu chỗ bắt đầu lời nói của nhân vật",
+                    "đánh dấu các ý liệt kê",
+                    "đánh dấu phần chú thích",
+                    "kết thúc câu hỏi"
+                ],
+                "a": 0
+            },
+            {
+                "k": "match",
+                "min": 3,
+                "t": "Nối mỗi câu ví dụ với đúng tác dụng của dấu gạch ngang:",
+                "q": "Câu 11. Nêu tác dụng của dấu gạch ngang trong mỗi trường hợp sau:",
+                "p": [
+                    ["a) – Em chào cô ạ!", "Đánh dấu chỗ bắt đầu lời nói của nhân vật trong đối thoại"],
+                    ["b) Chú Tư – người hàng xóm nhà em – là một bác sĩ giỏi.", "Đánh dấu phần chú thích trong câu"],
+                    ["c) Lớp em có ba tổ: – Tổ Một; – Tổ Hai; – Tổ Ba.", "Đánh dấu các ý được liệt kê"]
+                ]
+            },
+            {
+                "k": "fill",
+                "min": 0,
+                "t": "“Ông nội {–} người em kính yêu nhất {–} năm nay đã bảy mươi tuổi.”",
+                "q": "Câu 12. Đặt dấu gạch ngang vào chỗ thích hợp để đánh dấu phần chú thích trong câu:"
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "rules",
+                "dialogueLines": 3,
+                "minWords": 15,
+                "q": "Câu 13. Viết một đoạn hội thoại (3 – 4 lượt lời) giữa em và mẹ về việc chuẩn bị đi học, trong đó có dùng dấu gạch ngang.",
+                "placeholder": "Mỗi lượt lời xuống dòng và bắt đầu bằng dấu gạch ngang (–), ví dụ:\n– Mẹ ơi, con đã xếp xong sách vở rồi ạ!\n– Con nhớ mang theo áo mưa nhé...",
+                "sample": "Sáng sớm, em chuẩn bị cặp sách đi học rồi gọi mẹ:\n– Mẹ ơi, con đã soạn đủ sách vở rồi ạ!\nMẹ bước tới kiểm tra lại giúp em và nhắc:\n– Con nhớ mang theo bình nước và mũ nhé!\n– Vâng ạ, con cảm ơn mẹ! Con chào mẹ con đi học ạ!"
+            }
+        ]
+    },
+    "L4_OT1_Viet_Doan_tuong_tuong": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1 (Viết): Đoạn văn tưởng tượng",
+        "isPoem": false,
+        "note": "Đề 1: Viết đoạn văn tưởng tượng dựa vào một câu chuyện đã đọc hoặc đã nghe.\n- Mở đầu: Giới thiệu tên câu chuyện đã gợi cho em những liên tưởng, tưởng tượng.\n- Triển khai: Kể, tả lại những gì em đã tưởng tượng về câu chuyện theo phương án đã lựa chọn (tạo sự bất ngờ, thú vị; dùng nhân hóa, so sánh).\n- Kết thúc: Nêu cảm nghĩ hoặc gợi ra những điều tưởng tượng tiếp theo.",
+        "stations": [
+            {
+                "k": "match",
+                "min": 3,
+                "t": "Cấu trúc một đoạn văn tưởng tượng dựa vào câu chuyện đã đọc hoặc đã nghe.",
+                "q": "Bước 1: Nối từng phần của đoạn văn tưởng tượng với nhiệm vụ đúng:",
+                "p": [
+                    ["Mở đầu", "Giới thiệu tên câu chuyện đã gợi cho em những liên tưởng, tưởng tượng."],
+                    ["Triển khai", "Kể, tả lại những gì em đã tưởng tượng về câu chuyện theo phương án đã chọn."],
+                    ["Kết thúc", "Nêu cảm nghĩ hoặc gợi ra những điều tưởng tượng tiếp theo."]
+                ]
+            },
+            {
+                "k": "order",
+                "min": 3,
+                "t": "Khi viết đoạn văn tưởng tượng, em cần triển khai theo trình tự hợp lý để câu chuyện mạch lạc.",
+                "q": "Bước 2: Sắp xếp các bước viết đoạn văn tưởng tượng cho đúng thứ tự:",
+                "items": [
+                    "Giới thiệu tên câu chuyện và điều gợi cho em sự tưởng tượng.",
+                    "Kể, tả lại tình huống hoặc cái kết mới đầy bất ngờ, thú vị bằng nhân hóa, so sánh.",
+                    "Nêu cảm nghĩ của em hoặc mở ra điều tưởng tượng tiếp theo."
+                ]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minSentences": 4,
+                "minWords": 30,
+                "outline": "1. Mở đầu: Giới thiệu tên câu chuyện (ví dụ: Tích Chu, Rùa và Thỏ, Cô bé Lọ Lem...).\n2. Triển khai: Tưởng tượng thêm lời thoại, hành động hoặc một kết thúc mới bất ngờ, thú vị (kết hợp nhân hóa, so sánh).\n3. Kết thúc: Nêu cảm nghĩ hoặc gợi mở tưởng tượng tiếp theo.",
+                "rubric": [
+                    "Đã giới thiệu rõ tên câu chuyện đã đọc hoặc đã nghe.",
+                    "Có chi tiết tưởng tượng bất ngờ, thú vị (có nhân hóa hoặc so sánh).",
+                    "Có câu kết nêu cảm nghĩ hoặc điều tưởng tượng tiếp theo."
+                ],
+                "q": "Đề 1: Viết đoạn văn tưởng tượng dựa vào một câu chuyện đã đọc hoặc đã nghe.",
+                "placeholder": "Em hãy viết đoạn văn tưởng tượng của mình vào đây...",
+                "sample": "Sau khi đọc xong câu chuyện “Rùa và Thỏ”, em bỗng tưởng tượng ra một cuộc thi chạy tái đấu thật thú vị. Lần này, bác Thỏ không còn kiêu ngạo nữa mà rất nghiêm túc khởi động từ sáng sớm. Trên đường chạy, khi thấy bạn Rùa bị vấp vào một hòn đá nhỏ, Thỏ liền dừng lại dìu Rùa đứng dậy rồi cả hai cùng nắm tay nhau chạy về đích. Khán giả muôn loài reo hò vang dội cả khu rừng. Em cảm thấy rất vui vì nhờ biết đoàn kết và yêu thương, cả hai bạn đều trở thành người chiến thắng."
+            }
+        ]
+    },
+    "L4_OT1_Viet_Mieu_ta_con_vat": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Ôn tập HK1 (Viết): Bài văn miêu tả con vật",
+        "isPoem": false,
+        "note": "Dàn ý bài văn miêu tả con vật:\n1. Mở bài: Giới thiệu về con vật.\n2. Thân bài: Đặc điểm ngoại hình (Tả bao quát – Tả chi tiết) và Hoạt động, thói quen.\n3. Kết bài: Nêu tình cảm của em với con vật (hoặc cảm xúc, suy nghĩ, điều mong muốn...).",
+        "stations": [
+            {
+                "k": "match",
+                "min": 3,
+                "t": "Dựa vào sơ đồ Dàn ý bài văn miêu tả con vật:",
+                "q": "Bước 1: Nối mỗi phần trong dàn ý bài văn miêu tả con vật với nội dung tương ứng:",
+                "p": [
+                    ["1. Mở bài", "Giới thiệu về con vật"],
+                    ["2. Thân bài", "Đặc điểm ngoại hình (bao quát, chi tiết) và hoạt động, thói quen"],
+                    ["3. Kết bài", "Nêu tình cảm, cảm xúc, suy nghĩ, điều mong muốn đối với con vật"]
+                ]
+            },
+            {
+                "k": "order",
+                "min": 3,
+                "t": "Phần Thân bài của bài văn miêu tả con vật cần đi từ cái nhìn tổng thể đến chi tiết và thói quen sinh hoạt.",
+                "q": "Bước 2: Sắp xếp các ý trong phần Thân bài theo đúng trình tự:",
+                "items": [
+                    "Tả bao quát hình dáng, kích thước, màu lông của con vật.",
+                    "Tả chi tiết từng bộ phận (đầu, mắt, tai, chân, đuôi...).",
+                    "Kể lại các hoạt động và thói quen hằng ngày của con vật."
+                ]
+            },
+            {
+                "k": "gold",
+                "min": 0,
+                "t": "Chú mèo Mướp nhà em có bộ lông *vàng_óng mượt như nhung. Đôi mắt chú *tròn_xoe, sáng long lanh như hai hòn bi ve. Mỗi khi có tiếng động, đôi tai nhỏ lại *vểnh_lên nghe ngóng rất *nhanh_nhẹn.",
+                "q": "Bước 3: Thu hoạch 4 từ ngữ gợi tả đặc điểm nổi bật của con vật trong đoạn văn mẫu trên:",
+                "h": "Tìm các tính từ và từ miêu tả hành động: vàng óng, tròn xoe, vểnh lên, nhanh nhẹn."
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minSentences": 5,
+                "minWords": 45,
+                "outline": "1. Mở bài: Giới thiệu con vật em yêu thích (hoặc quan sát trên tivi/phim ảnh).\n2. Thân bài:\n   - Tả bao quát (vóc dáng, bộ lông/da...).\n   - Tả chi tiết (mắt, mũi, tai, chân, đuôi...).\n   - Hoạt động, thói quen của con vật.\n3. Kết bài: Tình cảm, suy nghĩ hoặc mong muốn của em đối với con vật đó.",
+                "rubric": [
+                    "Bài viết có đủ 3 phần: Mở bài, Thân bài, Kết bài.",
+                    "Có tả đặc điểm ngoại hình (bao quát + chi tiết) và hoạt động của con vật.",
+                    "Có câu nêu tình cảm của em với con vật ở phần Kết bài."
+                ],
+                "q": "Đề 2 & 3: Viết bài văn miêu tả một con vật mà em yêu thích (hoặc con vật em đã quan sát trên tivi, phim ảnh).",
+                "placeholder": "Em hãy viết bài văn gồm Mở bài, Thân bài và Kết bài vào đây...",
+                "sample": "Trong nhà em, chú chó Bông là người bạn nhỏ mà em yêu quý nhất.\nBông thuộc giống chó ta, thân hình cân đối với bộ lông trắng muốt mềm mại như bông. Chiếc đầu tròn, đôi tai cụp xuống nhưng rất thính. Đôi mắt chú đen láy, lúc nào cũng ánh lên vẻ tinh anh. Bốn chân nhỏ nhắn giúp chú chạy nhảy thoăn thoắt khắp sân. Hằng ngày, mỗi khi em đi học về, Bông lại chạy ùa ra cổng, vẫy cái đuôi xù rối rít mừng rỡ. Buổi tối, chú nằm canh giữ trước hiên nhà rất chăm chỉ.\nEm rất yêu quý chú chó Bông. Em sẽ luôn chăm sóc và tắm rửa sạch sẽ để Bông mãi khỏe mạnh bên gia đình em."
+            }
+        ]
+    },
+    "L4_OT1_Doc_Chiec_binh_nut": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Đọc hiểu HK1 (Bài 1): Chiếc bình nứt",
+        "isPoem": false,
+        "stations": [
+            {
+                "k": "choice",
+                "min": 20,
+                "t": "CHIẾC BÌNH NỨT\nMột người gùi nước ở Ấn Độ có hai cái bình gốm lớn, mỗi cái được cột vào đầu một đòn gánh để anh ta gánh về nhà. Một trong hai cái bình còn rất tốt và không bị rò rỉ chỗ nào cả. Cái còn lại có một vết nứt nên sau quãng đường dài đi bộ về nhà, nước bên trong chỉ còn lại một nửa.\nSuốt hai năm trời, anh ta vẫn dùng hai cái bình ấy để gùi nước. Cái bình tốt tỏ vẻ hãnh diện về sự hoàn hảo của mình, trong khi cái bình nứt vô cùng xấu hổ và có cảm giác thất bại.\nMột ngày nọ, bên dòng suối, cái bình nứt thưa chuyện với người gùi nước: “Tôi rất xấu hổ về bản thân và muốn nói lời xin lỗi ông. Vì vết nứt của tôi mà nước đã bị rò rỉ trên đường về nhà. Ông làm việc chăm chỉ nhưng kết quả không được như ông mong đợi.”\nNgười gùi nước nói: “Trên đường về nhà, ta muốn ngươi chú ý đến những bông hoa tươi đẹp mọc bên vệ đường.”\nQuả thật, cái bình nứt đã nhìn thấy những bông hoa tươi đẹp dưới nắng ấm. Nhưng khi đến cuối đường mòn, nó vẫn cảm thấy rất buồn vì nước đã chảy ra rất nhiều. Một lần nữa, nó lại xin lỗi người gùi nước.\nNgười gùi nước liền nói: “Ngươi có thấy những bông hoa kia chỉ nở ở phía bên ngươi không? Ta đã biết về vết nứt của ngươi nên đã gieo hạt hoa ở vệ đường phía bên ấy. Mỗi ngày khi ta gùi nước về nhà, ngươi đã tưới cho chúng. Không có vết nứt của ngươi, ta đã không có những bông hoa để làm đẹp cho ngôi nhà của mình.”\nNghe vậy, cái bình nứt không còn buồn nữa. Nó hiểu rằng ai cũng có giá trị riêng của mình.\n(Theo Quà tặng cuộc sống)",
+                "q": "Câu 1. Người gùi nước dùng hai cái bình gốm để làm gì?",
+                "o": [
+                    "Đựng thóc mang ra chợ bán",
+                    "Gánh nước từ suối về nhà",
+                    "Cắm hoa trong nhà mình",
+                    "Đựng hạt giống để gieo"
+                ],
+                "a": 1
+            },
+            {
+                "k": "multi",
+                "min": 3,
+                "t": "Suốt hai năm trời, anh ta vẫn dùng hai cái bình ấy để gùi nước. Cái bình tốt tỏ vẻ hãnh diện về sự hoàn hảo của mình, trong khi cái bình nứt vô cùng xấu hổ và có cảm giác thất bại.",
+                "q": "Câu 2. Chọn những ý nói đúng về cái bình nứt:",
+                "o": [
+                    "Về đến nhà chỉ còn một nửa bình nước",
+                    "Luôn hãnh diện vì mình hoàn hảo",
+                    "Cảm thấy xấu hổ, thất bại",
+                    "Bị người gùi nước bỏ đi"
+                ],
+                "a": [0, 2]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "“Tôi rất xấu hổ về bản thân và muốn nói lời xin lỗi ông. Vì vết nứt của tôi mà nước đã bị rò rỉ trên đường về nhà. Ông làm việc chăm chỉ nhưng kết quả không được như ông mong đợi.”",
+                "mode": "open",
+                "minWords": 6,
+                "q": "Câu 3. Vì sao cái bình nứt xin lỗi người gùi nước?",
+                "placeholder": "Em hãy viết câu trả lời dựa vào đoạn văn trên...",
+                "sample": "Cái bình nứt xin lỗi người gùi nước vì nó có vết nứt làm nước bị rò rỉ trên đường về nhà, khiến kết quả công việc của ông không được như mong đợi."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Ta đã biết về vết nứt của ngươi nên đã gieo hạt hoa ở vệ đường phía bên ấy. Mỗi ngày khi ta gùi nước về nhà, ngươi đã tưới cho chúng.”",
+                "q": "Câu 4. Những bông hoa bên vệ đường mọc lên nhờ đâu?",
+                "o": [
+                    "Nhờ những trận mưa rào đầu mùa hạ.",
+                    "Nhờ hàng xóm trồng hoa dọc đường đi.",
+                    "Nhờ cái bình tốt tưới nước mỗi sáng.",
+                    "Nhờ hạt gieo sẵn, nước bình nứt tưới."
+                ],
+                "a": 3
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minWords": 6,
+                "q": "Câu 5. Nếu được nói với cái bình nứt một câu khi nó buồn bã xin lỗi người gùi nước, em sẽ nói gì?",
+                "placeholder": "Em muốn an ủi cái bình nứt điều gì?",
+                "sample": "Bạn đừng buồn nữa nhé! Tuy bạn có vết nứt nhưng chính bạn đã giúp tưới mát để những bông hoa bên đường nở rộ thật đẹp."
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minWords": 5,
+                "q": "Câu 6. Qua câu chuyện, em thấy người gùi nước là người như thế nào?",
+                "placeholder": "Em nhận xét gì về tính cách của người gùi nước?",
+                "sample": "Người gùi nước là một người rất thông minh, tinh tế, biết trân trọng và phát huy giá trị riêng của từng chiếc bình."
+            }
+        ],
+        "mic": "Nghe vậy, cái bình nứt không còn buồn nữa. Nó hiểu rằng ai cũng có giá trị riêng của mình."
+    },
+    "L4_OT1_Doc_Buc_tranh_em_gai": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Đọc hiểu HK1 (Bài 2): Bức tranh của em gái tôi",
+        "isPoem": false,
+        "stations": [
+            {
+                "k": "choice",
+                "min": 20,
+                "t": "BỨC TRANH CỦA EM GÁI TÔI\nEm gái tôi tên là Kiều Phương, nhưng tôi quen gọi nó là Mèo bởi vì mặt nó luôn bị chính nó bôi bẩn. Nó vui vẻ chấp nhận cái tên tôi tặng cho và hơn thế, còn dùng để xưng hô với bạn bè. Mèo rất hay lục lọi các đồ vật với một sự thích thú đến khó chịu.\nMột hôm, tôi bắt gặp nó nhào một thứ bột gì đó đen sì, trông rất sợ, thỉnh thoảng lại bôi bôi ra cổ tay. Trời ạ, thì ra nó chế thuốc vẽ. Thảo nào các đít xoong chảo bị nó cạo trắng cả. Nó lôi trong túi ra ba bốn lọ nhỏ, cái màu đỏ, cái màu vàng, cái màu xanh lục,… đều do nó tự chế. Xong, nó vui vẻ chạy đi làm những việc bố mẹ tôi phân công, vừa làm vừa hát, có vẻ vui lắm.\nHôm đó, chú Tiến Lê, một hoạ sĩ, bạn thân của bố tôi, đưa theo bé Quỳnh đến chơi. Mèo đưa toàn bộ những bức tranh nó vẽ giấu ra cho bé Quỳnh xem. Lát sau, từ ngoài vườn trở vào, mặt chú Tiến Lê rạng rỡ lắm:\n– Anh chị có phúc lớn rồi. Anh có biết con gái anh là một thiên tài hội hoạ không?\nChú trải sáu bức tranh do Mèo vẽ ra trước mặt bố tôi. Đến lượt bố tôi ngây người ra như không tin vào mắt mình. Dường như mọi thứ có trong ngôi nhà của chúng tôi đều được nó đưa vào tranh. Mặc dù nó vẽ bằng những nét to tướng, nhưng ngay cả cái bát múc cám lợn, sứt một miếng cũng trở nên ngộ nghĩnh. Con mèo vằn vào tranh, to hơn cả con hổ nhưng nét mặt lại vô cùng dễ mến. Có cảm tưởng nó biết mọi việc chúng tôi làm và lơ đi vì không chấp trẻ con.\n(Theo Tạ Duy Anh)",
+                "q": "Câu 1. Vì sao người anh gọi Kiều Phương là Mèo?",
+                "o": [
+                    "Vì mặt em luôn bị bôi bẩn",
+                    "Vì em rất thích nuôi mèo",
+                    "Vì em vẽ rất nhiều con mèo",
+                    "Vì em hay leo trèo như mèo"
+                ],
+                "a": 0
+            },
+            {
+                "k": "tf",
+                "min": 3,
+                "t": "Dựa vào nội dung bài đọc “Bức tranh của em gái tôi”:",
+                "q": "Câu 2. Đúng ghi Đ, sai ghi S vào ô trống:",
+                "rows": [
+                    { "text": "a) Kiều Phương tự chế lấy màu để vẽ.", "a": "Đ" },
+                    { "text": "b) Mèo đưa tranh cho bố mẹ xem đầu tiên.", "a": "S" },
+                    { "text": "c) Chú Tiến Lê là bạn thân của bố.", "a": "Đ" },
+                    { "text": "d) Mèo vẽ bằng những nét rất nhỏ.", "a": "S" }
+                ]
+            },
+            {
+                "k": "gold",
+                "min": 0,
+                "t": "Một hôm, tôi bắt gặp nó nhào một thứ bột gì đó đen sì, trông rất sợ, thỉnh thoảng lại bôi bôi ra cổ tay. Trời ạ, thì ra nó *chế_thuốc_vẽ. Thảo nào các đít xoong chảo bị nó *cạo_trắng cả. Nó lôi trong túi ra ba bốn lọ nhỏ, cái màu đỏ, cái màu vàng, cái màu xanh lục,… đều do nó *tự_chế.",
+                "q": "Câu 3. Những chi tiết nào cho thấy Kiều Phương rất say mê vẽ? Em hãy thu hoạch 3 cụm từ thể hiện điều đó:",
+                "h": "Tìm các chi tiết: chế thuốc vẽ, cạo trắng (đít xoong chảo), tự chế (các lọ màu)."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Vì sao chú Tiến Lê khen Kiều Phương là “thiên tài hội hoạ”?",
+                "o": [
+                    "Vì Mèo tự chế được rất nhiều lọ màu đẹp.",
+                    "Vì Mèo là bạn rất thân của bé Quỳnh.",
+                    "Vì Mèo chỉ thích vẽ những con vật thật to.",
+                    "Vì tranh của Mèo rất ngộ nghĩnh, độc đáo."
+                ],
+                "a": 3
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "“Con mèo vằn vào tranh, to hơn cả con hổ nhưng nét mặt lại vô cùng dễ mến. Có cảm tưởng nó biết mọi việc chúng tôi làm và lơ đi vì không chấp trẻ con.”",
+                "q": "Câu 5. Câu văn cuối bài cho thấy con mèo vằn trong tranh được vẽ như thế nào?",
+                "o": [
+                    "Sống động, như biết suy nghĩ giống người.",
+                    "Dữ tợn, trông rất đáng sợ như một con hổ.",
+                    "Nhỏ xíu, nằm khuất ở một góc của bức tranh.",
+                    "Mờ nhạt, nhìn không rõ được nét mặt."
+                ],
+                "a": 0
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minWords": 8,
+                "q": "Câu 6. Nếu được vẽ một bức tranh, em sẽ vẽ gì? Vì sao?",
+                "placeholder": "Em hãy chia sẻ ý tưởng bức tranh của mình và lý do nhé!",
+                "sample": "Nếu được vẽ một bức tranh, em sẽ vẽ gia đình em đang quây quần bên mâm cơm tối. Vì em rất yêu gia đình và luôn cảm thấy ấm áp mỗi khi cả nhà ở bên nhau."
+            }
+        ],
+        "mic": "Mặc dù nó vẽ bằng những nét to tướng, nhưng ngay cả cái bát múc cám lợn, sứt một miếng cũng trở nên ngộ nghĩnh. Con mèo vằn vào tranh, to hơn cả con hổ nhưng nét mặt lại vô cùng dễ mến."
+    },
+    "L4_OT1_Doc_Rung_tram_buoi_sang": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Đọc hiểu HK1 (Bài 3): Rừng tràm buổi sáng",
+        "isPoem": false,
+        "stations": [
+            {
+                "k": "choice",
+                "min": 20,
+                "t": "RỪNG TRÀM BUỔI SÁNG\nBuổi sáng, đất rừng thật là yên tĩnh. Trời không gió, nhưng không khí vẫn mát lạnh. Cái lành lạnh của hơi nước sông ngòi, mương rạch, của đất ẩm và dưỡng khí thảo mộc thở ra từ bình minh. Ánh sáng trong vắt, hơi gợn một chút óng ánh trên những đầu hoa tràm rung rung, khiến ta nhìn cái gì cũng có cảm giác như là nó bao qua một lớp thuỷ tinh.\nCon Luốc chạy tung tăng sục sạo trong các bụi cây. Một lúc sau, bóng nắng mới bắt đầu lên. Gió cũng bắt đầu thổi rao rao theo với khối mặt trời tròn đang tuôn ánh sáng vàng rực xuống mặt đất. Một làn hơi đất nhè nhẹ toả lên, phủ mờ những bụi cây cúc áo, rồi nhè nhẹ tan dần theo hơi ấm mặt trời.\nChim hót líu lo. Nắng bốc hương hoa tràm thơm ngây ngất. Mấy con kì nhông nằm vươn mình phơi lưng trên gốc cây mục, sắc da lưng luôn luôn biến đổi từ xanh hoá vàng, từ vàng hoá đỏ, từ đỏ hoá tím xanh… Con Luốc động đậy cánh mũi, rón rén mò tới. Nghe động tiếng chân con chó săn, những con kì nhông liền quật chiếc đuôi dài chạy tứ tán. Con núp chỗ gốc cây thì biến thành màu xám vỏ cây. Con đeo trên tấm lá ngái thì biến ra màu xanh lá ngái.\n(Theo Đoàn Giỏi, Đất rừng phương Nam)",
+                "q": "Câu 1. Buổi sáng sớm, đất rừng như thế nào?",
+                "o": ["Ồn ào, nhộn nhịp", "Thật là yên tĩnh", "Mưa rơi lất phất", "Gió thổi ào ào"],
+                "a": 1
+            },
+            {
+                "k": "multi",
+                "min": 3,
+                "t": "Dựa vào nội dung bài văn “Rừng tràm buổi sáng”:",
+                "q": "Câu 2. Chọn những sự vật được tả trong bài văn:",
+                "o": [
+                    "Hoa tràm rung rung trong nắng",
+                    "Đàn khỉ chuyền cành ríu rít",
+                    "Những con kì nhông đổi màu da",
+                    "Dòng thác đổ trắng xoá"
+                ],
+                "a": [0, 2]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "Nghe động tiếng chân con chó săn, những con kì nhông liền quật chiếc đuôi dài chạy tứ tán. Con núp chỗ gốc cây thì biến thành màu xám vỏ cây. Con đeo trên tấm lá ngái thì biến ra màu xanh lá ngái.",
+                "mode": "open",
+                "minWords": 6,
+                "q": "Câu 3. Vì sao khi trốn, những con kì nhông lại đổi màu da?",
+                "placeholder": "Em hãy giải thích lý do kì nhông đổi màu da...",
+                "sample": "Khi trốn, những con kì nhông đổi màu da giống với màu gốc cây hoặc lá cây để ngụy trang, tránh bị con chó săn phát hiện."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "Ánh sáng trong vắt, hơi gợn một chút óng ánh trên những đầu hoa tràm rung rung, khiến ta nhìn cái gì cũng có cảm giác như là nó bao qua một lớp thuỷ tinh.",
+                "q": "Câu 4. Ở đoạn 1, ánh sáng buổi sáng trong rừng tràm được tả như thế nào?",
+                "o": [
+                    "Tối tăm vì cây cối quá rậm.",
+                    "Mờ mịt như có sương mù.",
+                    "Gay gắt, chói chang, rất nóng.",
+                    "Trong vắt, lấp lánh, rất dịu."
+                ],
+                "a": 3
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minWords": 7,
+                "q": "Câu 5. Để giữ cho những khu rừng luôn xanh tươi, em có thể làm những việc gì?",
+                "placeholder": "Em hãy nêu những việc làm thiết thực để bảo vệ rừng...",
+                "sample": "Để giữ cho rừng luôn xanh tươi, em có thể tham gia trồng và chăm sóc cây xanh, không xả rác bừa bãi, không bẻ cành và tuyên truyền mọi người cùng bảo vệ rừng."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Tác giả đã quan sát cảnh rừng tràm buổi sáng bằng những giác quan nào?",
+                "o": [
+                    "Chỉ bằng đôi mắt quan sát kĩ.",
+                    "Bằng mắt nhìn và bàn tay sờ.",
+                    "Bằng mắt nhìn, tai nghe, mũi ngửi.",
+                    "Bằng tai nghe và lưỡi nếm thử."
+                ],
+                "a": 2
+            }
+        ],
+        "mic": "Chim hót líu lo. Nắng bốc hương hoa tràm thơm ngây ngất. Mấy con kì nhông nằm vươn mình phơi lưng trên gốc cây mục, sắc da lưng luôn luôn biến đổi từ xanh hoá vàng, từ vàng hoá đỏ, từ đỏ hoá tím xanh."
+    },
+    "L4_OT1_Doc_Vuon_nha": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Đọc hiểu HK1 (Bài 4): Vườn nhà",
+        "isPoem": false,
+        "stations": [
+            {
+                "k": "choice",
+                "min": 20,
+                "t": "VƯỜN NHÀ\nCây mít sum suê bụ bẫm, đầy cành và lá, ở ngay cạnh vại nước. Bóng nó soi xuống làm cho vại nước suốt ngày thêm trong mát lừ. Khi mưa, hứng cái mo cau vào, nó cho đầy nước mưa. Chúng tôi ai cũng yêu nó. Nhưng mỗi một tội: cái việc chính của nó, nó không làm. Ấy là ra quả. Phải ra quả!\nCó mùa, nó ra được mấy quả. Cả nhà mừng. Nhưng rồi rụng, chỉ còn một quả. Quả rất chóng lớn. Nó chín thơm. Cả nhà được bữa thòm thèm! Mùa sau nó lại tịt ngóp.\nThầy nghĩ ra cách: Hễ sinh mỗi người con, thầy trồng một cây na. Thấm thoắt đã được bốn cây. Cây anh Thư đứng chính giữa, cao nhất, tốt nhất. Rồi cứ lần lượt: cây anh Thả, cây Khán, cây Bảng… Bốn cây cùng tốt. Hè về, hoa thơm lừng rụng xuống sân. Ong, bướm, cánh quít về bay rợp đầu sân.\nNhững quả na nhắm nghiền mắt rồi mở mắt dần. Đêm thì dơi. Ngày thì chào mào tìm đến. Nếu không tinh thì nó ăn hớt trước. Anh em chúng tôi thay nhau canh, ngày nào cũng ngước nhìn từng quả na, chờ đến ngày quả mở mắt thật to.\n(Theo Duy Khán, Tuổi thơ im lặng)",
+                "q": "Câu 1. Cây mít trong vườn nhà bạn nhỏ mọc ở đâu?",
+                "o": [
+                    "Ở ngay cạnh vại nước",
+                    "Ở góc sân đầu ngõ",
+                    "Ở bên bờ ao nhỏ",
+                    "Ở sau bếp nhà bà"
+                ],
+                "a": 0
+            },
+            {
+                "k": "tf",
+                "min": 3,
+                "t": "Dựa vào nội dung bài đọc “Vườn nhà”:",
+                "q": "Câu 2. Đúng ghi Đ, sai ghi S vào ô trống:",
+                "rows": [
+                    { "text": "a) Năm nào cây mít cũng ra rất nhiều quả.", "a": "S" },
+                    { "text": "b) Bóng cây mít làm vại nước thêm trong mát.", "a": "Đ" },
+                    { "text": "c) Hễ sinh một người con, thầy trồng một cây na.", "a": "Đ" },
+                    { "text": "d) Cây na của anh Thư thấp nhất vườn.", "a": "S" }
+                ]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "Cây mít sum suê bụ bẫm, đầy cành và lá, ở ngay cạnh vại nước. Bóng nó soi xuống làm cho vại nước suốt ngày thêm trong mát lừ. Khi mưa, hứng cái mo cau vào, nó cho đầy nước mưa.",
+                "mode": "open",
+                "minWords": 6,
+                "q": "Câu 3. Vì sao dù ít quả, cây mít vẫn được cả nhà yêu quý?",
+                "placeholder": "Em hãy dựa vào đoạn 1 để trả lời nhé...",
+                "sample": "Dù ít quả nhưng cây mít rất sum suê, bóng mát soi xuống làm vại nước suốt ngày trong mát và khi trời mưa còn giúp hứng đầy nước mưa cho cả nhà."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 4. Câu văn “Những quả na nhắm nghiền mắt rồi mở mắt dần.” tả điều gì?",
+                "o": [
+                    "Quả na bị chim chào mào ăn mất.",
+                    "Quả na lớn dần, mắt nở dần ra.",
+                    "Quả na còn non, chưa có mắt nào.",
+                    "Quả na bị sâu đục, chảy nhựa ra."
+                ],
+                "a": 1
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minWords": 7,
+                "q": "Câu 5. Nếu được trồng một cây trong vườn nhà, em muốn trồng cây gì? Vì sao?",
+                "placeholder": "Em thích trồng cây gì và lý do vì sao?",
+                "sample": "Nếu được trồng một cây trong vườn, em muốn trồng cây xoài vì cây vừa cho bóng mát lại vừa cho những quả xoài chín ngọt thơm cho cả nhà thưởng thức."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "",
+                "q": "Câu 6. Việc thầy trồng cho mỗi người con một cây na cho thấy điều gì?",
+                "o": [
+                    "Thầy muốn bán thật nhiều quả na.",
+                    "Thầy không thích trồng cây mít nữa.",
+                    "Thầy muốn các con tự hái na ăn.",
+                    "Thầy rất yêu thương các con của mình."
+                ],
+                "a": 3
+            }
+        ],
+        "mic": "Thầy nghĩ ra cách: Hễ sinh mỗi người con, thầy trồng một cây na. Thấm thoắt đã được bốn cây. Hè về, hoa thơm lừng rụng xuống sân. Ong, bướm, cánh quít về bay rợp đầu sân."
+    },
+    "L4_OT1_Doc_Buoi_cam_trai": {
+        "grade": 4,
+        "book": "ot1",
+        "title": "Đọc hiểu HK1 (Bài 5): Buổi cắm trại dưới mưa",
+        "isPoem": false,
+        "stations": [
+            {
+                "k": "choice",
+                "min": 20,
+                "t": "BUỔI CẮM TRẠI DƯỚI MƯA\nCuối tuần, lớp 4A đi cắm trại ở đồi thông ngoại thành. Vừa đến nơi, các bạn đã háo hức dựng lều, trải bạt, treo cờ. Bạn thì nhặt cành khô, bạn thì chuẩn bị đồ ăn trưa. Chiếc lều của lớp được dựng ngay dưới tán thông, trông thật đẹp.\nĐang giữa buổi trưa, trời bỗng tối sầm. Gió thổi mạnh, rồi mưa ào ào đổ xuống. Một góc lều bị gió giật tung, cọc lều đổ nghiêng. Mấy bạn nữ sợ quá, đứng co ro một chỗ. Lớp trưởng Hưng vội nói to:\n– Các bạn đừng sợ! Tổ Một giữ chặt cọc lều, tổ Hai buộc lại dây, tổ Ba gom đồ đạc vào trong nhé!\nNghe Hưng nói, cả lớp bình tĩnh trở lại. Mỗi người một việc, chẳng mấy chốc chiếc lều đã đứng vững. Hưng còn đi kiểm tra từng chiếc cọc, buộc thêm dây cho chắc chắn. Nước mưa vẫn tạt vào nhưng không ai kêu ca nửa lời. Bạn Lan bị lạnh, ngồi run run. Minh liền cởi áo mưa của mình khoác cho bạn. Ai mang theo bánh mì, sữa đều góp lại chia cho cả lớp.\nCô giáo đi kiểm tra từng góc lều, rồi mỉm cười:\n– Cô rất vui vì các con biết đoàn kết, giúp đỡ nhau. Đó mới là món quà quý nhất của buổi cắm trại hôm nay.\nChiều hôm ấy, trời tạnh mưa, ông Mặt Trời ló ra sau những đám mây. Những giọt nước còn đọng trên lá thông lấp lánh dưới nắng. Cả lớp ngồi quây quần bên nhau, cùng hát vang những bài ca quen thuộc. Ai cũng thấy buổi cắm trại dưới mưa thật đáng nhớ. Các bạn hiểu rằng khi biết đồng lòng, việc khó mấy cũng làm được.\n(Theo Nguyễn Thu Trang)",
+                "q": "Câu 1. Lớp 4A đi cắm trại ở đâu?",
+                "o": [
+                    "Ở công viên gần trường",
+                    "Ở đồi thông ngoại thành",
+                    "Ở bãi biển quê ngoại",
+                    "Ở sân vận động thành phố"
+                ],
+                "a": 1
+            },
+            {
+                "k": "order",
+                "min": 3,
+                "t": "Hãy nhớ lại diễn biến buổi cắm trại dưới mưa của lớp 4A.",
+                "q": "Câu 2. Sắp xếp các sự việc sau theo đúng trình tự câu chuyện (bấm từ 1 đến 4):",
+                "items": [
+                    "Các bạn háo hức dựng lều, trải bạt, treo cờ.",
+                    "Trời bỗng tối sầm, mưa ào ào đổ xuống.",
+                    "Lớp trưởng Hưng phân công các tổ dựng lại lều.",
+                    "Cả lớp ngồi quây quần, cùng hát vang."
+                ]
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minWords": 6,
+                "q": "Câu 3. Qua lời nói và việc làm khi trời đổ mưa, em thấy bạn Hưng là người như thế nào?",
+                "placeholder": "Em hãy nhận xét về bạn lớp trưởng Hưng...",
+                "sample": "Bạn Hưng là một lớp trưởng rất bình tĩnh, nhanh nhẹn, có tinh thần trách nhiệm và biết cách chỉ huy, động viên các bạn cùng nhau vượt qua khó khăn."
+            },
+            {
+                "k": "choice",
+                "min": 3,
+                "t": "– Cô rất vui vì các con biết đoàn kết, giúp đỡ nhau. Đó mới là món quà quý nhất của buổi cắm trại hôm nay.",
+                "q": "Câu 4. Cô giáo xưng là “cô”, gọi học sinh là “các con”. Cách xưng hô đó cho thấy điều gì?",
+                "o": [
+                    "Cô giáo rất nghiêm khắc với lớp.",
+                    "Cô là mẹ của bạn lớp trưởng.",
+                    "Cô yêu thương học trò như con.",
+                    "Cô chưa quen các bạn trong lớp."
+                ],
+                "a": 2
+            },
+            {
+                "k": "write",
+                "min": 0,
+                "t": "",
+                "mode": "open",
+                "minWords": 7,
+                "q": "Câu 5. Nếu là một thành viên của lớp 4A trong buổi cắm trại ấy, em sẽ làm gì để giúp đỡ các bạn khi trời đổ mưa?",
+                "placeholder": "Em sẽ làm việc gì để chung sức cùng cả lớp?",
+                "sample": "Em sẽ giữ bình tĩnh, nhanh chóng gom đồ đạc vào chỗ khô ráo, giữ chặt cọc lều cùng các bạn và sẵn sàng chia sẻ áo mưa, đồ ăn với những bạn bị lạnh."
+            },
+            {
+                "k": "multi",
+                "min": 3,
+                "t": "Dựa vào nội dung câu chuyện “Buổi cắm trại dưới mưa”:",
+                "q": "Câu 6. Chọn những việc các bạn lớp 4A đã làm khi trời đổ mưa:",
+                "o": [
+                    "Cùng nhau dựng lại chiếc lều bị đổ.",
+                    "Rủ nhau chạy ra xe ô tô trú mưa.",
+                    "Góp bánh mì, sữa chia cho cả lớp.",
+                    "Ngồi khóc vì sợ tiếng sấm."
+                ],
+                "a": [0, 2]
+            }
+        ],
+        "mic": "Cả lớp ngồi quây quần bên nhau, cùng hát vang những bài ca quen thuộc. Ai cũng thấy buổi cắm trại dưới mưa thật đáng nhớ. Các bạn hiểu rằng khi biết đồng lòng, việc khó mấy cũng làm được."
     }
 };
