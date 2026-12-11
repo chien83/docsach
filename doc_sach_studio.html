@@ -681,8 +681,19 @@ document.addEventListener("DOMContentLoaded", function() {
                         const pp = card.querySelector('.st-pickp').value.trim();
                         if (pp) base.pickPrompt = pp;
                     }
-                    // Giữ lại rubric cũ nếu có
+                    const ideaRaw = card.querySelector('.st-ideas') ? card.querySelector('.st-ideas').value.trim() : '';
+                    if (ideaRaw) {
+                        const igs = ideaRaw.split(/\r?\n/).map(line => {
+                            const p = parseMatchPair(line);
+                            if (!p || !p[0] || !p[1]) return null;
+                            const kws = p[1].split(',').map(x => x.trim()).filter(Boolean);
+                            return kws.length ? { label: p[0], kws: kws } : null;
+                        }).filter(Boolean);
+                        if (igs.length) base.ideaGroups = igs;
+                    }
+                    // Giữ lại rubric và posType nếu có
                     if (Array.isArray(st.rubric) && st.rubric.length) base.rubric = st.rubric;
+                    if (st.posType) base.posType = st.posType;
                 }
             }
             draftStations[idx] = base;
@@ -794,7 +805,9 @@ document.addEventListener("DOMContentLoaded", function() {
                     '</div>' +
                     '<label class="field-lbl">Gợi ý dàn ý hiển thị phía trên ô viết (Tùy chọn)</label>' +
                     '<textarea class="st-outline" rows="2">' + escHtml(st.outline || '') + '</textarea>' +
-                    '<label class="field-lbl">🌟 Bài mẫu / Đáp án tham khảo hiển thị sau khi học sinh nộp bài</label>' +
+                    '<label class="field-lbl">🎯 Nhóm từ khóa chấm ý chính thang điểm 10 (Tùy chọn — mỗi dòng 1 ý: Tên ý =&gt; từ khóa 1, từ khóa 2...)</label>' +
+                    '<textarea class="st-ideas" rows="2" placeholder="VD: ý bình nứt làm rò rỉ nước => nứt, rò rỉ, chảy, một nửa">' + escHtml((st.ideaGroups || []).map(g => g.label + ' => ' + (g.kws || []).join(', ')).join('\n')) + '</textarea>' +
+                    '<label class="field-lbl">🌟 Bài mẫu / Đáp án tham khảo hiển thị sau khi học sinh chấm đạt từ 5/10</label>' +
                     '<textarea class="st-sample" rows="2">' + escHtml(st.sample || '') + '</textarea>';
                 }
             }

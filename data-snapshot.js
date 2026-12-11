@@ -4861,9 +4861,13 @@ window.LESSONS = {
                 "min": 0,
                 "t": "",
                 "mode": "underline",
+                "posType": "verb",
                 "minSentences": 3,
                 "minWords": 18,
                 "pickCount": 3,
+                "ideaGroups": [
+                    { "label": "kể về việc làm giúp đỡ bố mẹ (quét nhà, lau bàn, nhặt rau, rửa bát, gấp quần áo...)", "kws": ["quét", "lau", "rửa", "nhặt", "nấu", "gấp", "dọn", "tưới", "trông", "giúp", "phụ", "cất", "phơi", "xếp", "bố", "mẹ", "ba", "má"] }
+                ],
                 "pickPrompt": "Em hãy bấm chọn để gạch dưới ít nhất 3 động từ trong đoạn văn em vừa viết:",
                 "q": "Câu 12. Viết 3 – 4 câu kể về một việc em đã làm để giúp đỡ bố mẹ. Gạch dưới các động từ có trong đoạn văn.",
                 "placeholder": "Ví dụ: Chiều qua, em quét nhà giúp mẹ. Em còn nhặt rau và gấp quần áo gọn gàng...",
@@ -4971,6 +4975,10 @@ window.LESSONS = {
                 "mode": "rules",
                 "minSentences": 2,
                 "minWords": 12,
+                "ideaGroups": [
+                    { "label": "nhắc đến con vật em yêu thích", "kws": ["mèo", "chó", "cún", "gà", "chim", "thỏ", "cá", "vịt", "trâu", "bò", "voi", "hổ", "sư tử", "rùa", "vẹt", "heo", "lợn", "ngựa", "khỉ", "gấu", "sóc", "bồ câu", "ngỗng", "dê"] },
+                    { "label": "sử dụng tính từ miêu tả đặc điểm (màu sắc, hình dáng, tính tình...)", "kws": ["trắng", "đen", "vàng", "nâu", "xám", "xanh", "đỏ", "hồng", "mượt", "mềm", "tròn", "dài", "ngắn", "nhỏ", "to", "cao", "béo", "mập", "nhanh", "hiền", "ngoan", "đẹp", "xinh", "đáng yêu", "thông minh", "chăm chỉ", "khỏe", "thính", "sáng", "óng"] }
+                ],
                 "q": "Câu 12. Đặt 2 câu có sử dụng tính từ để miêu tả con vật mà em yêu thích.",
                 "placeholder": "Ví dụ: Chú chó Bông nhà em có bộ lông trắng muốt. Đôi tai chú dài và rất thính.",
                 "sample": "Chú mèo mướp nhà em có bộ lông vàng óng và mềm mượt. Chú rất hiền lành và bắt chuột cực kì nhanh nhẹn."
@@ -5087,6 +5095,10 @@ window.LESSONS = {
                 "minSentences": 4,
                 "minWords": 25,
                 "pickCount": 3,
+                "ideaGroups": [
+                    { "label": "giới thiệu đồ dùng học tập (bút, thước, cặp sách, hộp bút, vở, tẩy...)", "kws": ["bút", "thước", "cặp", "balo", "ba lô", "vở", "sách", "hộp", "tẩy", "gôm", "bảng", "phấn", "mực", "kéo", "màu"] },
+                    { "label": "tả đặc điểm và công dụng của đồ dùng", "kws": ["đẹp", "xinh", "mới", "bền", "nhỏ", "dài", "vuông", "tròn", "xanh", "đỏ", "hồng", "vàng", "trắng", "đen", "sáng", "nhẹ", "gọn", "viết", "kẻ", "đựng", "giữ gìn", "cẩn thận"] }
+                ],
                 "pickPrompt": "Em hãy bấm gạch dưới ít nhất 1 danh từ, 1 động từ và 1 tính từ trong đoạn văn vừa viết:",
                 "q": "Câu 13. Viết đoạn văn ngắn (4 – 5 câu) tả một đồ dùng học tập của em. Gạch chân một danh từ, một động từ, một tính từ có trong đoạn văn.",
                 "placeholder": "Ví dụ: Đầu năm học, mẹ mua cho em một chiếc cặp sách mới...",
@@ -5531,6 +5543,11 @@ window.LESSONS = {
                 "mode": "open",
                 "minSentences": 2,
                 "minWords": 12,
+                "ideaGroups": [
+                    { "label": "câu a viết về mặt trời", "kws": ["mặt trời"] },
+                    { "label": "câu b viết về gió và khu vườn", "kws": ["gió"] },
+                    { "label": "dùng từ ngữ nhân hóa (ông, bác, chị, cô, thức dậy, vươn vai, dạo chơi, thì thầm, mỉm cười...)", "kws": ["ông", "bác", "chị", "cô", "anh", "chú", "nàng", "thức dậy", "tỉnh giấc", "vươn vai", "mỉm cười", "chào", "dạo chơi", "thì thầm", "hát", "nhảy múa", "vuốt ve", "trò chuyện", "đùa", "ghé thăm"] }
+                ],
                 "q": "Câu 11. Viết lại mỗi câu trên, có sử dụng biện pháp nhân hóa:",
                 "placeholder": "a) Ông mặt trời ...\nb) Chị gió ...",
                 "sample": "a) Ông mặt trời thức dậy, vươn vai tỏa nắng ấm áp.\nb) Cô gió nhẹ nhàng dạo chơi qua khu vườn, thì thầm trò chuyện cùng hoa lá."
@@ -5542,6 +5559,10 @@ window.LESSONS = {
                 "mode": "open",
                 "minSentences": 3,
                 "minWords": 20,
+                "ideaGroups": [
+                    { "label": "miêu tả một loài cây hoặc một con vật", "kws": ["cây", "hoa", "lá", "cành", "tán", "phượng", "bàng", "đa", "tre", "dừa", "xoài", "mèo", "chó", "cún", "gà", "chim", "thỏ", "ong", "bướm", "rùa", "voi"] },
+                    { "label": "sử dụng từ ngữ nhân hóa (gọi bằng bác, chú, chị, cô, ông... hoặc tả hoạt động như người)", "kws": ["bác", "chú", "chị", "cô", "ông", "bà", "anh", "nàng", "vẫy tay", "mỉm cười", "trò chuyện", "thì thầm", "hát", "dạo chơi", "thức dậy", "đón", "chào", "trầm ngâm", "khoác", "mặc", "nhảy múa", "canh gác"] }
+                ],
                 "rubric": [
                     "Đoạn văn dài 3–4 câu, tả một cây hoặc một con vật.",
                     "Có sử dụng ít nhất 1 từ ngữ nhân hóa (gọi tên hoặc tả hoạt động như người)."
@@ -5850,6 +5871,10 @@ window.LESSONS = {
                 "t": "“Tôi rất xấu hổ về bản thân và muốn nói lời xin lỗi ông. Vì vết nứt của tôi mà nước đã bị rò rỉ trên đường về nhà. Ông làm việc chăm chỉ nhưng kết quả không được như ông mong đợi.”",
                 "mode": "open",
                 "minWords": 6,
+                "ideaGroups": [
+                    { "label": "ý chiếc bình có vết nứt làm nước bị rò rỉ / chảy vơi trên đường về", "kws": ["nứt", "rò rỉ", "chảy", "một nửa", "rơi", "vơi"] },
+                    { "label": "ý bình thấy xấu hổ vì làm công sức của người gùi nước không đạt kết quả như mong đợi", "kws": ["xấu hổ", "thất bại", "kết quả", "mong đợi", "chăm chỉ", "công sức", "vất vả"] }
+                ],
                 "q": "Câu 3. Vì sao cái bình nứt xin lỗi người gùi nước?",
                 "placeholder": "Em hãy viết câu trả lời dựa vào đoạn văn trên...",
                 "sample": "Cái bình nứt xin lỗi người gùi nước vì nó có vết nứt làm nước bị rò rỉ trên đường về nhà, khiến kết quả công việc của ông không được như mong đợi."
@@ -5873,6 +5898,10 @@ window.LESSONS = {
                 "t": "",
                 "mode": "open",
                 "minWords": 6,
+                "ideaGroups": [
+                    { "label": "lời an ủi, động viên chiếc bình (đừng buồn, đừng xấu hổ, hãy tự tin...)", "kws": ["đừng buồn", "đừng xấu hổ", "không sao", "vui", "tự tin", "tự hào", "đáng quý", "tuyệt vời"] },
+                    { "label": "khẳng định giá trị riêng của chiếc bình (giúp tưới hoa nở đẹp, làm việc có ích...)", "kws": ["hoa", "tưới", "đẹp", "giá trị", "có ích", "giúp"] }
+                ],
                 "q": "Câu 5. Nếu được nói với cái bình nứt một câu khi nó buồn bã xin lỗi người gùi nước, em sẽ nói gì?",
                 "placeholder": "Em muốn an ủi cái bình nứt điều gì?",
                 "sample": "Bạn đừng buồn nữa nhé! Tuy bạn có vết nứt nhưng chính bạn đã giúp tưới mát để những bông hoa bên đường nở rộ thật đẹp."
@@ -5883,6 +5912,9 @@ window.LESSONS = {
                 "t": "",
                 "mode": "open",
                 "minWords": 5,
+                "ideaGroups": [
+                    { "label": "nêu phẩm chất tốt đẹp của người gùi nước (thông minh, tinh tế, nhân hậu, biết trân trọng giá trị riêng...)", "kws": ["thông minh", "tinh tế", "nhân hậu", "tốt bụng", "khéo léo", "sâu sắc", "trân trọng", "yêu thương", "thấu hiểu", "hiền", "sáng tạo", "tốt"] }
+                ],
                 "q": "Câu 6. Qua câu chuyện, em thấy người gùi nước là người như thế nào?",
                 "placeholder": "Em nhận xét gì về tính cách của người gùi nước?",
                 "sample": "Người gùi nước là một người rất thông minh, tinh tế, biết trân trọng và phát huy giá trị riêng của từng chiếc bình."
@@ -5927,6 +5959,10 @@ window.LESSONS = {
                 "t": "Một hôm, tôi bắt gặp nó nhào một thứ bột gì đó đen sì, trông rất sợ, thỉnh thoảng lại bôi bôi ra cổ tay. Trời ạ, thì ra nó chế thuốc vẽ. Thảo nào các đít xoong chảo bị nó cạo trắng cả. Nó lôi trong túi ra ba bốn lọ nhỏ, cái màu đỏ, cái màu vàng, cái màu xanh lục,… đều do nó tự chế.\nHôm đó, chú Tiến Lê, một hoạ sĩ, bạn thân của bố tôi, đưa theo bé Quỳnh đến chơi. Mèo đưa toàn bộ những bức tranh nó vẽ giấu ra cho bé Quỳnh xem.",
                 "mode": "open",
                 "minWords": 7,
+                "ideaGroups": [
+                    { "label": "chi tiết cạo đít xoong chảo, nhào bột tự chế thuốc vẽ và các lọ màu", "kws": ["chế", "xoong", "chảo", "nhào", "bột", "lọ", "màu"] },
+                    { "label": "chi tiết bí mật vẽ giấu sáu bức tranh về mọi vật trong nhà", "kws": ["tranh", "sáu", "6", "giấu", "mọi thứ", "ngôi nhà"] }
+                ],
                 "q": "Câu 3. Những chi tiết nào cho thấy Kiều Phương rất say mê vẽ?",
                 "placeholder": "Em hãy nêu các chi tiết trong bài đọc cho thấy Kiều Phương rất say mê vẽ...",
                 "sample": "Kiều Phương rất say mê vẽ: em cạo trắng cả đít xoong chảo để nhào bột tự chế thuốc vẽ, pha nhiều lọ màu (đỏ, vàng, xanh lục) và âm thầm vẽ giấu sáu bức tranh về mọi vật thân thuộc trong nhà."
@@ -5963,6 +5999,10 @@ window.LESSONS = {
                 "t": "",
                 "mode": "open",
                 "minWords": 8,
+                "ideaGroups": [
+                    { "label": "nêu rõ chủ đề / hình ảnh bức tranh em muốn vẽ", "kws": ["vẽ", "tranh", "gia đình", "bố", "mẹ", "ông", "bà", "trường", "cô", "thầy", "bạn", "quê", "biển", "núi", "rừng", "cây", "hoa", "con", "nhà", "cảnh", "ước mơ"] },
+                    { "label": "giải thích lý do vì sao em chọn vẽ bức tranh đó", "kws": ["vì", "bởi", "yêu", "thích", "quý", "nhớ", "đẹp", "ấm áp", "hạnh phúc", "muốn", "mong", "biết ơn"] }
+                ],
                 "q": "Câu 6. Nếu được vẽ một bức tranh, em sẽ vẽ gì? Vì sao?",
                 "placeholder": "Em hãy chia sẻ ý tưởng bức tranh của mình và lý do nhé!",
                 "sample": "Nếu được vẽ một bức tranh, em sẽ vẽ gia đình em đang quây quần bên mâm cơm tối. Vì em rất yêu gia đình và luôn cảm thấy ấm áp mỗi khi cả nhà ở bên nhau."
@@ -6003,6 +6043,10 @@ window.LESSONS = {
                 "t": "Nghe động tiếng chân con chó săn, những con kì nhông liền quật chiếc đuôi dài chạy tứ tán. Con núp chỗ gốc cây thì biến thành màu xám vỏ cây. Con đeo trên tấm lá ngái thì biến ra màu xanh lá ngái.",
                 "mode": "open",
                 "minWords": 6,
+                "ideaGroups": [
+                    { "label": "ý đổi màu giống gốc cây / vỏ cây / lá cây để ngụy trang, ẩn nấp", "kws": ["ngụy trang", "nguỵ trang", "giống", "hòa", "hoà", "lẫn", "vỏ cây", "gốc cây", "lá", "ẩn nấp", "che mắt"] },
+                    { "label": "ý tránh bị chó săn (con Luốc) hoặc kẻ thù phát hiện", "kws": ["trốn", "tránh", "chó", "luốc", "phát hiện", "nhìn thấy", "bắt", "kẻ thù", "bảo vệ", "an toàn"] }
+                ],
                 "q": "Câu 3. Vì sao khi trốn, những con kì nhông lại đổi màu da?",
                 "placeholder": "Em hãy giải thích lý do kì nhông đổi màu da...",
                 "sample": "Khi trốn, những con kì nhông đổi màu da giống với màu gốc cây hoặc lá cây để ngụy trang, tránh bị con chó săn phát hiện."
@@ -6026,6 +6070,10 @@ window.LESSONS = {
                 "t": "",
                 "mode": "open",
                 "minWords": 7,
+                "ideaGroups": [
+                    { "label": "việc làm tích cực (trồng cây, chăm sóc, bảo vệ rừng, tuyên truyền...)", "kws": ["trồng", "chăm sóc", "bảo vệ", "giữ gìn", "tưới", "tuyên truyền", "nhắc nhở"] },
+                    { "label": "không làm hại rừng (không xả rác, không bẻ cành, chặt cây, đốt rừng...)", "kws": ["rác", "bẻ cành", "chặt", "phá", "đốt", "lửa", "cháy", "săn bắt"] }
+                ],
                 "q": "Câu 5. Để giữ cho những khu rừng luôn xanh tươi, em có thể làm những việc gì?",
                 "placeholder": "Em hãy nêu những việc làm thiết thực để bảo vệ rừng...",
                 "sample": "Để giữ cho rừng luôn xanh tươi, em có thể tham gia trồng và chăm sóc cây xanh, không xả rác bừa bãi, không bẻ cành và tuyên truyền mọi người cùng bảo vệ rừng."
@@ -6083,6 +6131,10 @@ window.LESSONS = {
                 "t": "Cây mít sum suê bụ bẫm, đầy cành và lá, ở ngay cạnh vại nước. Bóng nó soi xuống làm cho vại nước suốt ngày thêm trong mát lừ. Khi mưa, hứng cái mo cau vào, nó cho đầy nước mưa.",
                 "mode": "open",
                 "minWords": 6,
+                "ideaGroups": [
+                    { "label": "ý cây mít sum suê, tỏa bóng làm vại nước suốt ngày trong mát", "kws": ["bóng", "mát", "vại nước", "sum suê", "cành", "lá"] },
+                    { "label": "ý khi trời mưa giúp hứng đầy nước mưa cho cả nhà", "kws": ["nước mưa", "mưa", "mo cau", "hứng"] }
+                ],
                 "q": "Câu 3. Vì sao dù ít quả, cây mít vẫn được cả nhà yêu quý?",
                 "placeholder": "Em hãy dựa vào đoạn 1 để trả lời nhé...",
                 "sample": "Dù ít quả nhưng cây mít rất sum suê, bóng mát soi xuống làm vại nước suốt ngày trong mát và khi trời mưa còn giúp hứng đầy nước mưa cho cả nhà."
@@ -6106,6 +6158,10 @@ window.LESSONS = {
                 "t": "",
                 "mode": "open",
                 "minWords": 7,
+                "ideaGroups": [
+                    { "label": "nêu tên loài cây em muốn trồng trong vườn", "kws": ["trồng", "cây", "hoa", "xoài", "ổi", "mít", "na", "bưởi", "cam", "táo", "nhãn", "vải", "chuối", "dừa", "phượng", "bàng", "đào", "mai", "hồng", "khế", "chanh"] },
+                    { "label": "giải thích lý do vì sao muốn trồng cây đó (cho quả ngon, bóng mát, hoa đẹp...)", "kws": ["vì", "bởi", "quả", "bóng mát", "mát", "hoa", "đẹp", "thơm", "ngọt", "ăn", "ích", "thích", "yêu", "không khí"] }
+                ],
                 "q": "Câu 5. Nếu được trồng một cây trong vườn nhà, em muốn trồng cây gì? Vì sao?",
                 "placeholder": "Em thích trồng cây gì và lý do vì sao?",
                 "sample": "Nếu được trồng một cây trong vườn, em muốn trồng cây xoài vì cây vừa cho bóng mát lại vừa cho những quả xoài chín ngọt thơm cho cả nhà thưởng thức."
@@ -6163,6 +6219,10 @@ window.LESSONS = {
                 "t": "",
                 "mode": "open",
                 "minWords": 6,
+                "ideaGroups": [
+                    { "label": "sự bình tĩnh, nhanh nhẹn, tự tin khi gặp mưa gió", "kws": ["bình tĩnh", "nhanh nhẹn", "nhanh trí", "tự tin", "dũng cảm", "vững vàng", "thông minh", "giỏi"] },
+                    { "label": "tinh thần trách nhiệm, biết chỉ huy, phân công và đoàn kết các bạn", "kws": ["trách nhiệm", "chỉ huy", "phân công", "lãnh đạo", "gương mẫu", "đoàn kết", "quan tâm", "giúp", "động viên", "lớp trưởng", "chu đáo"] }
+                ],
                 "q": "Câu 3. Qua lời nói và việc làm khi trời đổ mưa, em thấy bạn Hưng là người như thế nào?",
                 "placeholder": "Em hãy nhận xét về bạn lớp trưởng Hưng...",
                 "sample": "Bạn Hưng là một lớp trưởng rất bình tĩnh, nhanh nhẹn, có tinh thần trách nhiệm và biết cách chỉ huy, động viên các bạn cùng nhau vượt qua khó khăn."
@@ -6186,6 +6246,10 @@ window.LESSONS = {
                 "t": "",
                 "mode": "open",
                 "minWords": 7,
+                "ideaGroups": [
+                    { "label": "việc làm dựng/giữ lều, buộc dây hoặc thu gom đồ đạc", "kws": ["giữ", "cọc", "lều", "buộc", "dây", "gom", "cất", "đồ", "dựng", "che"] },
+                    { "label": "việc làm chia sẻ, giúp đỡ bạn bè (nhường áo mưa, góp đồ ăn, động viên...)", "kws": ["áo mưa", "bánh", "sữa", "đồ ăn", "chia", "nhường", "khoác", "lạnh", "động viên", "an ủi", "đoàn kết", "cùng nhau", "giúp"] }
+                ],
                 "q": "Câu 5. Nếu là một thành viên của lớp 4A trong buổi cắm trại ấy, em sẽ làm gì để giúp đỡ các bạn khi trời đổ mưa?",
                 "placeholder": "Em sẽ làm việc gì để chung sức cùng cả lớp?",
                 "sample": "Em sẽ giữ bình tĩnh, nhanh chóng gom đồ đạc vào chỗ khô ráo, giữ chặt cọc lều cùng các bạn và sẵn sàng chia sẻ áo mưa, đồ ăn với những bạn bị lạnh."
