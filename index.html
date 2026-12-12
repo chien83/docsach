@@ -1156,6 +1156,141 @@
             border-radius: 999px;
             font-size: 13px;
         }
+
+        /* === GIAO DIỆN PHÂN QUYỀN GIÁO VIÊN / ADMIN === */
+        .staff-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 20px !important;
+            margin-bottom: 14px !important;
+            background: linear-gradient(135deg, #f8f6ff 0%, #eef2ff 100%);
+            border: 2px solid #d7d2f2;
+        }
+        .staff-role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+        }
+        .staff-role-pill.admin {
+            background: #5b3fd6;
+            color: #fff;
+        }
+        .staff-role-pill.teacher {
+            background: #1fae6b;
+            color: #fff;
+        }
+        .btn-staff-logout {
+            background: #fff;
+            color: var(--bad);
+            border: 2px solid #f5b7b1;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: none;
+            margin: 0;
+        }
+        .btn-staff-logout:hover {
+            background: #fdecea;
+        }
+        .staff-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .staff-tab {
+            background: #fff;
+            border: 2px solid #d7d2f2;
+            color: #4a3a8a;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: none;
+            margin: 0;
+            transition: all 0.18s;
+        }
+        .staff-tab:hover {
+            background: #f4f1ff;
+            border-color: var(--pu);
+        }
+        .staff-tab.active {
+            background: var(--pu);
+            border-color: var(--pu);
+            color: #fff;
+            box-shadow: 0 3px 0 #3a1ea3;
+        }
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: #f8f9fb;
+            border: 2px solid #e2dcf9;
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .stat-card.ok { background: #f4fcf8; border-color: #a9dfbf; }
+        .stat-card.doing { background: #fffaf2; border-color: #f5b041; }
+        .stat-card-lbl { font-size: 13px; font-weight: 800; color: #5d6d7e; }
+        .stat-card-val { font-size: 26px; font-weight: 900; color: #1d2b53; }
+        .stat-card.ok .stat-card-val { color: #1e8449; }
+        .stat-card.doing .stat-card-val { color: #d35400; }
+        .res-filters {
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr 1.3fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .res-filters input, .res-filters select {
+            margin: 0 !important;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2px solid #d1c4e9;
+            font-size: 14px;
+            background: #fff;
+        }
+        .st-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+        .st-badge.done { background: #d4efdf; color: #1e8449; }
+        .st-badge.doing { background: #fdebd0; color: #c05600; }
+        .btn-row-zalo {
+            padding: 6px 11px;
+            font-size: 13px;
+            background: #0068ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: none;
+            font-weight: 800;
+            margin: 0;
+        }
+        @media (max-width: 768px) {
+            .stat-cards { grid-template-columns: 1fr; }
+            .res-filters { grid-template-columns: 1fr; }
+        }
     </style>
 
     <!-- Firebase SDK -->
@@ -1225,7 +1360,26 @@ let SEARCH_QUERY = '';
 let LIST_EXPANDED = false;   // Mặc định thu gọn danh sách bài đọc
 let ACTIVE_CLUSTER = 0;      // Cụm bài đang xem (mỗi cụm 10 bài)
 const CLUSTER_SIZE = 10;
-let isAdmin = false;
+let STAFF = null; // null | { role: 'admin' | 'teacher', name: '...', user: '...', grade: 'all' | '1'..'5' }
+let STAFF_TAB = 'results'; // 'results' | 'assign' | 'users' | 'teachers'
+let RES_FILTERS = { q: '', grade: 'all', lesson: 'all', status: 'all' };
+const isStaff = () => !!STAFF;
+const isSuperAdmin = () => !!(STAFF && STAFF.role === 'admin');
+
+function updateStaffNav() {
+    const btnT = $('#tT');
+    if (!btnT) return;
+    if (isSuperAdmin()) {
+        btnT.textContent = '🛡️ Admin';
+        btnT.title = 'Khu vực Quản trị viên';
+    } else if (STAFF) {
+        btnT.textContent = '👩‍🏫 ' + STAFF.name;
+        btnT.title = 'Khu vực Giáo viên (' + STAFF.name + ')';
+    } else {
+        btnT.textContent = '👩‍🏫 Giáo viên';
+        btnT.title = 'Đăng nhập Giáo viên / Quản trị';
+    }
+}
 let isStudentLoggedIn = !!(NAME && PW && localStorage.getItem('hv_auto_login') === '1');
 const T = n => DEMO ? Math.min(n, 3) : n;
 
@@ -1418,6 +1572,91 @@ if (db) {
             RESULTS_CACHE = [];
         }
         if (isAdmin && $('#tT').classList.contains('on') && $('#tb-results-body')) {
+            renderResultsTable();
+        }
+        // Tự làm mới danh sách bài học nếu học sinh đang mở màn hình chọn bài (đồng bộ tức thì khi đổi máy tính/điện thoại)
+        if (dataLoaded && $('#tS') && $('#tS').classList.contains('on') && !S && $('#lesson-picker-card')) {
+            if (document.activeElement !== $('#lesson-search')) {
+                home();
+            }
+        }
+    });
+}/* ===== ĐỒNG BỘ DỮ LIỆU FIREBASE & LOCALSTORAGE ===== */
+let USERS_CACHE = {};
+let TEACHERS_CACHE = {};
+let RESULTS_CACHE = [];
+let MASTER_REG_PASS = '123456'; // Mật khẩu gốc mặc định cho HS mới
+let ALLOW_NEW_REG = true;       // Cho phép HS mới tự điền tên bằng mật khẩu gốc
+
+// Hàm chuẩn hóa Tên học sinh / Tài khoản thành Khóa (Key) an toàn trên Firebase
+const userKey = nameStr => String(nameStr || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '_')
+    .replace(/[.#$\[\]\/]/g, '');
+
+const load = () => {
+    if (RESULTS_CACHE && RESULTS_CACHE.length > 0) return RESULTS_CACHE;
+    try { return JSON.parse(localStorage.getItem('vtd_v5') || '[]'); } catch(e) { return []; }
+};
+
+const store = r => {
+    RESULTS_CACHE = r;
+    try { localStorage.setItem('vtd_v5', JSON.stringify(r)); } catch(e) {}
+};
+
+// Lắng nghe dữ liệu Realtime từ Firebase
+if (db) {
+    // 1. Đồng bộ Cấu hình mật khẩu gốc
+    db.ref('hocvan/config').on('value', snap => {
+        const cfg = snap.val();
+        if (cfg) {
+            if (cfg.masterPass !== undefined) MASTER_REG_PASS = String(cfg.masterPass);
+            if (cfg.allowNewReg !== undefined) ALLOW_NEW_REG = !!cfg.allowNewReg;
+        } else {
+            db.ref('hocvan/config').set({ masterPass: '123456', allowNewReg: true });
+        }
+    });
+
+    // 2. Đồng bộ Danh sách tài khoản học sinh (chỉ hiển thị cho Admin)
+    db.ref('hocvan/users').on('value', snap => {
+        USERS_CACHE = snap.val() || {};
+        if (isSuperAdmin() && $('#tT').classList.contains('on') && $('#tb-users-body')) {
+            renderUsersTable();
+        }
+    });
+
+    // 3. Đồng bộ Danh sách tài khoản giáo viên (Admin quản lý, tự đăng xuất nếu GV bị khóa)
+    db.ref('hocvan/teachers').on('value', snap => {
+        TEACHERS_CACHE = snap.val() || {};
+        if (STAFF && STAFF.role === 'teacher') {
+            const cur = TEACHERS_CACHE[userKey(STAFF.user)];
+            if (!cur || cur.locked) {
+                STAFF = null;
+                STAFF_TAB = 'results';
+                updateStaffNav();
+                if ($('#tT') && $('#tT').classList.contains('on')) {
+                    alert('⛔ Tài khoản giáo viên này đã bị khóa hoặc thay đổi bởi Quản trị viên.');
+                    showLogin();
+                }
+                return;
+            }
+        }
+        if (isSuperAdmin() && $('#tT').classList.contains('on') && $('#tb-teachers-body')) {
+            renderTeachersTable();
+        }
+    });
+
+    // 4. Đồng bộ Kết quả đọc sách của học sinh
+    db.ref('hocvan/results').on('value', snap => {
+        const val = snap.val();
+        if (val) {
+            RESULTS_CACHE = Object.values(val);
+            try { localStorage.setItem('vtd_v5', JSON.stringify(RESULTS_CACHE)); } catch(e) {}
+        } else {
+            RESULTS_CACHE = [];
+        }
+        if (isStaff() && $('#tT').classList.contains('on') && $('#tb-results-body')) {
             renderResultsTable();
         }
         // Tự làm mới danh sách bài học nếu học sinh đang mở màn hình chọn bài (đồng bộ tức thì khi đổi máy tính/điện thoại)
@@ -1786,8 +2025,8 @@ function printStudentPDF(rec) {
     }, 1000);
 }
 
-function printClassPDF() {
-    const rs = load();
+function printClassPDF(customList) {
+    const rs = Array.isArray(customList) ? customList : load();
     const today = new Date().toLocaleDateString('vi-VN');
     const rowsHTML = rs.length ? rs.map((r, idx) => {
         const p = r.tot ? Math.round(r.ok / r.tot * 100) : 0;
@@ -1850,7 +2089,7 @@ function home() {
     const rs = load();
     const isDone = k => rs.some(r => r.name === NAME && r.lid === k && r.status === 'Hoàn thành');
 
-    const demo = isAdmin ? '<label class="ck"><input type="checkbox" id="dm" ' + (DEMO ? 'checked' : '') + '> Chế độ Giáo viên xem thử (rút ngắn thời gian chờ xuống 3 giây)</label>' : '';
+    const demo = isStaff() ? '<label class="ck"><input type="checkbox" id="dm" ' + (DEMO ? 'checked' : '') + '> Chế độ Giáo viên xem thử (rút ngắn thời gian chờ xuống 3 giây)</label>' : '';
 
     // 1. TRƯỜNG HỢP MỞ LINK GIAO BÀI TRỰC TIẾP (#bai=...)
     if (fixed) {
@@ -3982,38 +4221,187 @@ function finish() {
 }
 
 
-/* ===== MÀN HÌNH ĐĂNG NHẬP ADMIN ===== */
+/* ===== MÀN HÌNH ĐĂNG NHẬP GIÁO VIÊN / ADMIN (1 CỔNG - 2 VAI TRÒ) ===== */
+function logoutStaff() {
+    STAFF = null;
+    STAFF_TAB = 'results';
+    RES_FILTERS = { q: '', grade: 'all', lesson: 'all', status: 'all' };
+    updateStaffNav();
+    $('#tS').classList.add('on');
+    $('#tT').classList.remove('on');
+    home();
+}
+
 function showLogin() {
     clearInterval(iv);
-    app.innerHTML = '<div class="card" style="max-width: 450px; margin: 40px auto; text-align: center;">' +
-        '<h2 style="color:var(--secondary)">🔒 Vùng Quản Trị</h2>' +
-        '<p class="sm" style="margin-bottom:25px">Vui lòng nhập tài khoản Giáo viên để tiếp tục</p>' +
-        '<input id="adm-user" type="text" placeholder="Tài khoản" autocomplete="off">' +
-        '<input id="adm-pass" type="password" placeholder="Mật khẩu">' +
-        '<div id="login-err" style="color:var(--bad); font-weight:bold; margin: 10px 0; display:none;">Sai tài khoản hoặc mật khẩu!</div>' +
-        '<button id="btn-login" style="width:100%; font-size:18px; padding:14px; margin-top:10px; background:var(--pu); color:#fff; box-shadow:0 4px 0 #3a1ea3;">Đăng nhập</button>' +
+    app.innerHTML = '<div class="card" style="max-width: 460px; margin: 40px auto; text-align: center;">' +
+        '<h2 style="color:var(--secondary); margin-bottom:6px;">🔒 Đăng nhập Giáo viên / Quản trị</h2>' +
+        '<p class="sm" style="margin-top:0; margin-bottom:22px;">Nhập tài khoản Giáo viên hoặc tài khoản Quản trị viên để tiếp tục</p>' +
+        '<input id="adm-user" type="text" placeholder="👤 Tài khoản đăng nhập" autocomplete="off">' +
+        '<input id="adm-pass" type="password" placeholder="🔑 Mật khẩu">' +
+        '<div id="login-err" style="color:var(--bad); font-weight:800; margin: 10px 0; display:none;">Sai tài khoản hoặc mật khẩu!</div>' +
+        '<button id="btn-login" style="width:100%; font-size:18px; padding:14px; margin-top:10px; background:var(--pu); color:#fff; box-shadow:0 4px 0 #3a1ea3;">🔓 Đăng nhập</button>' +
     '</div>';
+
+    const showErr = msg => {
+        const el = $('#login-err');
+        if (el) {
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+        shake($('#btn-login'));
+        playSound('error');
+    };
 
     $('#btn-login').onclick = () => {
         const u = $('#adm-user').value.trim();
         const p = $('#adm-pass').value.trim();
-        
-        if (u === 'admin' && p === 'hchien83') { 
-            isAdmin = true;
+        if (!u || !p) {
+            showErr('⚠️ Vui lòng nhập đầy đủ tài khoản và mật khẩu!');
+            return;
+        }
+
+        // 1. Tài khoản Admin gốc
+        if (u === 'admin' && p === 'hchien83') {
+            STAFF = { role: 'admin', name: 'Quản trị viên', user: 'admin', grade: 'all' };
+            STAFF_TAB = 'results';
+            RES_FILTERS = { q: '', grade: 'all', lesson: 'all', status: 'all' };
+            updateStaffNav();
             playSound('success');
-            teacher(); 
+            teacher();
+            return;
+        }
+
+        // 2. Tài khoản Giáo viên lưu trên Firebase (hocvan/teachers)
+        const tKey = userKey(u);
+        const btn = $('#btn-login');
+        const verifyTeacherObj = t => {
+            if (!t) {
+                showErr('❌ Sai tài khoản hoặc mật khẩu!');
+                return;
+            }
+            if (t.locked) {
+                showErr('⛔ Tài khoản giáo viên "' + (t.name || u) + '" đang bị tạm khóa. Vui lòng liên hệ Quản trị viên!');
+                return;
+            }
+            if (String(t.pass) !== String(p)) {
+                showErr('❌ Sai tài khoản hoặc mật khẩu!');
+                return;
+            }
+            const tGrade = (t.grade && String(t.grade) !== 'all') ? String(t.grade) : 'all';
+            STAFF = { role: 'teacher', name: t.name || u, user: t.user || u, grade: tGrade };
+            STAFF_TAB = 'results';
+            RES_FILTERS = { q: '', grade: tGrade, lesson: 'all', status: 'all' };
+            updateStaffNav();
+            playSound('success');
+            teacher();
+        };
+
+        if (db && tKey) {
+            btn.disabled = true;
+            btn.textContent = '⏳ Đang kiểm tra...';
+            db.ref('hocvan/teachers/' + tKey).once('value').then(snap => {
+                btn.disabled = false;
+                btn.textContent = '🔓 Đăng nhập';
+                verifyTeacherObj(snap.val());
+            }).catch(() => {
+                btn.disabled = false;
+                btn.textContent = '🔓 Đăng nhập';
+                verifyTeacherObj(TEACHERS_CACHE[tKey]);
+            });
         } else {
-            $('#login-err').style.display = 'block';
-            shake($('#btn-login')); 
-            playSound('error');
+            verifyTeacherObj(TEACHERS_CACHE[tKey]);
         }
     };
 
     $('#adm-pass').onkeypress = e => { if (e.key === 'Enter') $('#btn-login').click(); };
+    $('#adm-user').focus();
 }
 
-/* ===== MÀN HÌNH GIÁO VIÊN ===== */
+/* ===== HỖ TRỢ LỌC KẾT QUẢ & CHÉP TIN NHẮN ZALO ===== */
+function getScopedResults() {
+    const all = load();
+    if (!STAFF || isSuperAdmin() || !STAFF.grade || STAFF.grade === 'all') return all;
+    const g = String(STAFF.grade);
+    return all.filter(r => {
+        const lObj = window.LESSONS_DATA && window.LESSONS_DATA[r.lid];
+        return lObj && String(lObj.grade) === g;
+    });
+}
+
+function getFilteredResults() {
+    const scoped = getScopedResults();
+    const q = stripVN((RES_FILTERS.q || '').trim());
+    const fGrade = String(RES_FILTERS.grade || 'all');
+    const fLesson = String(RES_FILTERS.lesson || 'all');
+    const fStatus = String(RES_FILTERS.status || 'all');
+
+    return scoped.filter(r => {
+        const lObj = window.LESSONS_DATA && window.LESSONS_DATA[r.lid];
+        if (q && !stripVN(r.name).includes(q)) return false;
+        if (fGrade !== 'all' && (!lObj || String(lObj.grade) !== fGrade)) return false;
+        if (fLesson !== 'all' && r.lid !== fLesson) return false;
+        if (fStatus === 'done' && r.status !== 'Hoàn thành') return false;
+        if (fStatus === 'doing' && r.status === 'Hoàn thành') return false;
+        return true;
+    }).sort((a, b) => (b.secs || 0) - (a.secs || 0));
+}
+
+function copyZaloReport(rec, btnEl) {
+    const p = rec.tot ? Math.round(rec.ok / rec.tot * 100) : 0;
+    const wordsText = (rec.words && rec.words.length) ? rec.words.join(', ') : 'Đã hoàn thành các trạm đọc hiểu';
+    const lines = [
+        '📚 BÁO CÁO ĐỌC HIỂU – Trạm Đọc Thông Minh',
+        '• Học sinh: ' + rec.name,
+        '• Bài đọc: ' + lname(rec.lid),
+        '• Trạng thái: ' + (rec.status || 'Hoàn thành'),
+        '• Thời gian học: ' + mmss(rec.secs || 0),
+        '• Đúng lần đầu: ' + (rec.tot ? (p + '% ' + okLbl(p)) : '—') + (rec.score10 != null ? (' · Điểm: ' + rec.score10 + '/10đ') : ''),
+        '• Đọc to (Mic): ' + micLbl(rec.mic),
+        '• Bấm vội: ' + (rec.rush || 0) + ' lỗi',
+        '• Từ vựng thu hoạch: ' + wordsText
+    ];
+    const msg = lines.join(NL);
+
+    const onCopied = () => {
+        playSound('success');
+        if (btnEl) {
+            const oldTxt = btnEl.textContent;
+            btnEl.textContent = '✅ Đã chép';
+            btnEl.style.background = '#1fae6b';
+            setTimeout(() => {
+                if (btnEl) {
+                    btnEl.textContent = oldTxt;
+                    btnEl.style.background = '#0068ff';
+                }
+            }, 1800);
+        }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(onCopied).catch(() => {
+            prompt('Sao chép báo cáo dưới đây để dán gửi Zalo phụ huynh:', msg);
+        });
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            onCopied();
+        } catch (e) {
+            prompt('Sao chép báo cáo dưới đây để dán gửi Zalo phụ huynh:', msg);
+        }
+        ta.remove();
+    }
+}
+
+/* ===== BẢNG TÀI KHOẢN HỌC SINH (CHỈ ADMIN) ===== */
 function renderUsersTable() {
+    if (!isSuperAdmin()) return;
     const tbody = $('#tb-users-body');
     if (!tbody) return;
     const keys = Object.keys(USERS_CACHE || {});
@@ -4065,31 +4453,103 @@ function renderUsersTable() {
     });
 }
 
+/* ===== BẢNG TÀI KHOẢN GIÁO VIÊN (CHỈ ADMIN) ===== */
+function renderTeachersTable() {
+    if (!isSuperAdmin()) return;
+    const tbody = $('#tb-teachers-body');
+    if (!tbody) return;
+    const keys = Object.keys(TEACHERS_CACHE || {});
+    if (!keys.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:#7f8c8d">Chưa có tài khoản giáo viên nào. Admin hãy tạo tài khoản mới ở khung phía trên nhé.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = keys.map((k, idx) => {
+        const t = TEACHERS_CACHE[k];
+        const gradeLbl = (!t.grade || String(t.grade) === 'all') ? 'Tất cả các lớp' : ('Lớp ' + t.grade);
+        return '<tr>' +
+            '<td>' + (idx + 1) + '</td>' +
+            '<td><b>' + esc(t.name || k) + '</b></td>' +
+            '<td><code style="background:#f4f1ff;padding:3px 8px;border-radius:6px;font-weight:800;color:var(--pu)">' + esc(t.user || k) + '</code></td>' +
+            '<td><code style="background:#eef2f7;padding:4px 8px;border-radius:6px;font-weight:900;color:#d35400;font-size:15px">' + esc(t.pass || '') + '</code></td>' +
+            '<td>' + esc(gradeLbl) + '</td>' +
+            '<td>' + (t.locked ? '<span style="color:var(--bad);font-weight:900">⛔ Đang khóa</span>' : '<span style="color:var(--ok);font-weight:900">✅ Hoạt động</span>') + '</td>' +
+            '<td style="display:flex;gap:6px;flex-wrap:wrap">' +
+                '<button class="btn-t-pw" data-k="' + esc(k) + '" style="padding:5px 10px;font-size:12px;background:var(--pu);color:#fff;border:none;border-radius:6px;cursor:pointer;box-shadow:none">🔑 Đổi MK</button>' +
+                '<button class="btn-t-lock" data-k="' + esc(k) + '" style="padding:5px 10px;font-size:12px;background:#f39c12;color:#fff;border:none;border-radius:6px;cursor:pointer;box-shadow:none">' + (t.locked ? '🔓 Mở' : '🔒 Khóa') + '</button>' +
+                '<button class="btn-t-del" data-k="' + esc(k) + '" style="padding:5px 10px;font-size:12px;background:var(--bad);color:#fff;border:none;border-radius:6px;cursor:pointer;box-shadow:none">🗑️ Xóa</button>' +
+            '</td>' +
+        '</tr>';
+    }).join('');
+
+    tbody.querySelectorAll('.btn-t-pw').forEach(b => {
+        b.onclick = () => {
+            const k = b.dataset.k;
+            const t = TEACHERS_CACHE[k];
+            const newP = prompt('Nhập mật khẩu mới cho giáo viên "' + (t ? t.name : k) + '":', t ? t.pass : '');
+            if (newP !== null && newP.trim() !== '') {
+                db.ref('hocvan/teachers/' + k + '/pass').set(newP.trim());
+            }
+        };
+    });
+    tbody.querySelectorAll('.btn-t-lock').forEach(b => {
+        b.onclick = () => {
+            const k = b.dataset.k;
+            const t = TEACHERS_CACHE[k];
+            if (t) db.ref('hocvan/teachers/' + k + '/locked').set(!t.locked);
+        };
+    });
+    tbody.querySelectorAll('.btn-t-del').forEach(b => {
+        b.onclick = () => {
+            const k = b.dataset.k;
+            const t = TEACHERS_CACHE[k];
+            if (confirm('Xóa tài khoản giáo viên "' + (t ? t.name : k) + '"?')) {
+                db.ref('hocvan/teachers/' + k).remove();
+            }
+        };
+    });
+}
+
+/* ===== BẢNG KẾT QUẢ HỌC TẬP (GIÁO VIÊN & ADMIN) ===== */
 function renderResultsTable() {
     const tbody = $('#tb-results-body');
     if (!tbody) return;
-    const rs = load();
-    if (!rs.length) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px">Chưa có dữ liệu học sinh làm bài.</td></tr>';
+
+    const sorted = getFilteredResults();
+    const totalCnt = sorted.length;
+    const doneCnt = sorted.filter(r => r.status === 'Hoàn thành').length;
+    const doingCnt = totalCnt - doneCnt;
+
+    if ($('#st-total')) $('#st-total').textContent = totalCnt;
+    if ($('#st-done')) $('#st-done').textContent = doneCnt;
+    if ($('#st-doing')) $('#st-doing').textContent = doingCnt;
+
+    if (!sorted.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:#7f8c8d">Không có kết quả nào khớp với bộ lọc hiện tại.</td></tr>';
         return;
     }
-    const sorted = [...rs].sort((a,b) => b.secs - a.secs);
+
     tbody.innerHTML = sorted.map((r, idx) => {
         const p = r.tot ? Math.round(r.ok / r.tot * 100) : 0;
+        const isDoneRow = r.status === 'Hoàn thành';
         return '<tr>' +
             '<td><b>' + esc(r.name) + '</b></td>' +
             '<td>' + esc(lname(r.lid)) + '</td>' +
-            '<td>' + esc(r.status) + '</td>' +
-            '<td>' + mmss(r.secs) + '</td>' +
+            '<td><span class="st-badge ' + (isDoneRow ? 'done' : 'doing') + '">' + esc(r.status) + '</span></td>' +
+            '<td>' + mmss(r.secs || 0) + '</td>' +
             '<td>' + (r.tot ? p + '% ' + okLbl(p) : '—') + (r.score10 != null ? ' · <b style="color:#1fae6b">' + r.score10 + '/10đ</b>' : '') + '</td>' +
-            '<td>' + r.rush + ' lỗi</td>' +
+            '<td>' + (r.rush || 0) + ' lỗi</td>' +
             '<td>' + micLbl(r.mic) + '</td>' +
             '<td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
-                '<button class="btn-row-pdf" data-idx="' + idx + '" style="padding:6px 12px;font-size:13px;background:var(--pu);color:#fff;border:none;border-radius:6px;cursor:pointer;box-shadow:none">📄 In Phiếu</button>' +
+                '<button class="btn-row-zalo" data-idx="' + idx + '" title="Chép nhận xét gửi Zalo phụ huynh">💬 Zalo</button>' +
+                '<button class="btn-row-pdf" data-idx="' + idx + '" style="padding:6px 11px;font-size:13px;background:var(--pu);color:#fff;border:none;border-radius:6px;cursor:pointer;box-shadow:none">📄 In Phiếu</button>' +
                 '<button class="btn-row-del" data-idx="' + idx + '" style="padding:6px 10px;font-size:13px;background:var(--bad);color:#fff;border:none;border-radius:6px;cursor:pointer;box-shadow:none">🗑️ Xóa</button>' +
             '</td>' +
         '</tr>';
     }).join('');
+
+    tbody.querySelectorAll('.btn-row-zalo').forEach(btn => {
+        btn.onclick = () => copyZaloReport(sorted[+btn.dataset.idx], btn);
+    });
 
     tbody.querySelectorAll('.btn-row-pdf').forEach(btn => {
         btn.onclick = () => printStudentPDF(sorted[+btn.dataset.idx]);
@@ -4100,9 +4560,9 @@ function renderResultsTable() {
             const target = sorted[+btn.dataset.idx];
             if (!target) return;
             if (confirm('Xóa kết quả bài "' + lname(target.lid) + '" của học sinh "' + target.name + '"?')) {
-                const newRs = load().filter(x => !(x.name === target.name && x.lid === target.lid));
+                const newRs = load().filter(x => !(userKey(x.name) === userKey(target.name) && x.lid === target.lid));
                 store(newRs);
-                if (S && S.name === target.name && S.lid === target.lid) S = null;
+                if (S && userKey(S.name) === userKey(target.name) && S.lid === target.lid) S = null;
                 if (db) {
                     const rKey = userKey(target.name) + '__' + String(target.lid).replace(/[.#$\[\]\/]/g, '_');
                     db.ref('hocvan/results/' + rKey).remove();
@@ -4113,170 +4573,345 @@ function renderResultsTable() {
     });
 }
 
+/* ===== MÀN HÌNH GIÁO VIÊN & QUẢN TRỊ VIÊN ===== */
 function teacher() {
     clearInterval(iv);
+    if (!isStaff()) { showLogin(); return; }
+
+    // Chặn tuyệt đối Giáo viên mở tab chỉ dành cho Admin
+    if (!isSuperAdmin() && (STAFF_TAB === 'users' || STAFF_TAB === 'teachers')) {
+        STAFF_TAB = 'results';
+    }
+
     const base = location.href.split('#')[0];
-    
     let gradesWithLessons = [];
     if (window.LESSONS_DATA) {
         gradesWithLessons = GRADES.filter(g => Object.values(window.LESSONS_DATA).some(l => l.grade === g));
     }
+    const lockedGrade = (!isSuperAdmin() && STAFF.grade && STAFF.grade !== 'all') ? String(STAFF.grade) : null;
+    const allowedGrades = lockedGrade
+        ? gradesWithLessons.filter(g => String(g) === lockedGrade)
+        : gradesWithLessons;
 
-    app.innerHTML = '<div class="card">' +
-        '<h2>1. Giao bài đọc về nhà</h2>' +
-        '<div class="cols">' +
-            '<label>Khối lớp:<select id="ag">' + gradesWithLessons.map(g => '<option value="' + g + '">Lớp ' + g + '</option>').join('') + '</select></label>' +
-            '<label>Chọn bài:<select id="al"></select></label>' +
-        '</div>' +
-        '<label>Đường link gửi học sinh / nhóm Zalo phụ huynh:' +
-            '<div style="display:flex;gap:10px;margin-top:6px">' +
-                '<input id="lk" readonly style="margin:0;background:#f8f9fa">' +
-                '<button id="cp">📋 Sao chép</button>' +
+    const rolePillHTML = isSuperAdmin()
+        ? '<span class="staff-role-pill admin">🛡️ Quản trị viên (Admin)</span>'
+        : '<span class="staff-role-pill teacher">👩‍🏫 Giáo viên: ' + esc(STAFF.name) + (lockedGrade ? ' · Lớp ' + esc(lockedGrade) : ' · Tất cả các lớp') + '</span>';
+
+    const tabsList = [
+        { id: 'results', label: '📊 Kết quả & Báo cáo' },
+        { id: 'assign', label: '🔗 Giao bài về nhà' }
+    ];
+    if (isSuperAdmin()) {
+        tabsList.push({ id: 'users', label: '👥 Tài khoản Học sinh' });
+        tabsList.push({ id: 'teachers', label: '👩‍🏫 Tài khoản Giáo viên' });
+    }
+
+    let bodyHTML = '';
+
+    // TAB 1: KẾT QUẢ & BÁO CÁO (Cả Giáo viên & Admin)
+    if (STAFF_TAB === 'results') {
+        const gradeFilterOpts = lockedGrade
+            ? '<option value="' + esc(lockedGrade) + '">Lớp ' + esc(lockedGrade) + '</option>'
+            : '<option value="all">Tất cả khối lớp</option>' + gradesWithLessons.map(g => '<option value="' + g + '" ' + (String(RES_FILTERS.grade) === String(g) ? 'selected' : '') + '>Lớp ' + g + '</option>').join('');
+
+        bodyHTML = '<div class="card">' +
+            '<h2 style="margin-top:0;">📊 Báo cáo kết quả học tập & Gửi Phụ huynh</h2>' +
+            '<div class="stat-cards">' +
+                '<div class="stat-card"><span class="stat-card-lbl">📚 Tổng lượt làm bài</span><span class="stat-card-val" id="st-total">0</span></div>' +
+                '<div class="stat-card ok"><span class="stat-card-lbl">✅ Đã hoàn thành</span><span class="stat-card-val" id="st-done">0</span></div>' +
+                '<div class="stat-card doing"><span class="stat-card-lbl">⏳ Đang làm dở</span><span class="stat-card-val" id="st-doing">0</span></div>' +
             '</div>' +
-        '</label>' +
-    '</div>' +
-
-    '<div class="card">' +
-        '<h2>2. 🔐 Quản lý Mật khẩu & Tài khoản Học sinh (Firebase)</h2>' +
-        '<div style="background:#f4f1ff; padding:15px; border-radius:12px; border:2px solid #d1c4e9; margin-bottom:18px;">' +
-            '<div class="cols" style="align-items:end; gap:12px;">' +
-                '<label style="margin:0">🔑 Mật khẩu gốc cấp cho HS mới vào lần đầu:' +
-                    '<input id="cfg-mpass" type="text" value="' + esc(MASTER_REG_PASS) + '" style="margin:6px 0 0 0; font-weight:900; color:var(--pu);">' +
-                '</label>' +
-                '<div style="display:flex; gap:10px; align-items:center;">' +
-                    '<button id="btn-save-cfg" style="background:var(--pu); color:#fff; padding:12px 18px; border:none; border-radius:10px; font-weight:800; cursor:pointer; box-shadow:none;">💾 Lưu mật khẩu gốc</button>' +
+            '<div class="res-filters">' +
+                '<input id="rf-q" type="search" placeholder="🔍 Tìm tên học sinh..." value="' + esc(RES_FILTERS.q || '') + '">' +
+                '<select id="rf-grade" ' + (lockedGrade ? 'disabled' : '') + '>' + gradeFilterOpts + '</select>' +
+                '<select id="rf-lesson"></select>' +
+                '<select id="rf-status">' +
+                    '<option value="all" ' + (RES_FILTERS.status === 'all' ? 'selected' : '') + '>Tất cả trạng thái</option>' +
+                    '<option value="done" ' + (RES_FILTERS.status === 'done' ? 'selected' : '') + '>✅ Đã hoàn thành</option>' +
+                    '<option value="doing" ' + (RES_FILTERS.status === 'doing' ? 'selected' : '') + '>⏳ Đang làm dở</option>' +
+                '</select>' +
+            '</div>' +
+            '<div class="row">' +
+                '<button id="btn-print-class" style="background:var(--pu);color:#fff;box-shadow:none">🖨️ Xuất PDF Báo Cáo</button>' +
+                '<button id="sp" style="background:#fff;border:2px solid var(--ln);box-shadow:none;color:var(--text-main)">🧪 Nạp dữ liệu mẫu</button>' +
+                '<button id="cl" style="background:var(--bad);color:#fff;box-shadow:none">🗑️ Xóa toàn bộ kết quả</button>' +
+            '</div>' +
+            '<div class="tw">' +
+                '<table>' +
+                    '<thead><tr><th>Học sinh</th><th>Bài đọc</th><th>Trạng thái</th><th>Thời gian</th><th>Đúng lần đầu</th><th>Bấm vội</th><th>Đọc to</th><th>Gửi PH / Thao tác</th></tr></thead>' +
+                    '<tbody id="tb-results-body"></tbody>' +
+                '</table>' +
+            '</div>' +
+        '</div>';
+    }
+    // TAB 2: GIAO BÀI VỀ NHÀ (Cả Giáo viên & Admin)
+    else if (STAFF_TAB === 'assign') {
+        bodyHTML = '<div class="card">' +
+            '<h2 style="margin-top:0;">🔗 Giao bài đọc về nhà</h2>' +
+            '<div class="cols">' +
+                '<label>Khối lớp:<select id="ag">' + allowedGrades.map(g => '<option value="' + g + '">Lớp ' + g + '</option>').join('') + '</select></label>' +
+                '<label>Chọn bài:<select id="al"></select></label>' +
+            '</div>' +
+            '<label>Đường link gửi học sinh / nhóm Zalo phụ huynh:' +
+                '<div style="display:flex;gap:10px;margin-top:6px">' +
+                    '<input id="lk" readonly style="margin:0;background:#f8f9fa">' +
+                    '<button id="cp">📋 Sao chép</button>' +
                 '</div>' +
-            '</div>' +
-            '<label class="ck" style="margin-top:12px; font-weight:700;">' +
-                '<input type="checkbox" id="cfg-allow-reg" ' + (ALLOW_NEW_REG ? 'checked' : '') + '> Cho phép học sinh mới tự điền tên và kích hoạt bằng mật khẩu gốc này' +
             '</label>' +
-        '</div>' +
-
-        '<div style="background:#f8f9fa; padding:14px; border-radius:12px; border:1px solid #dee2e6; margin-bottom:16px;">' +
-            '<div style="font-weight:800; margin-bottom:8px; color:#2c3e50;">➕ Cấp riêng tài khoản cho Học sinh:</div>' +
-            '<div class="cols" style="gap:10px;">' +
-                '<input id="new-u-name" type="text" placeholder="Họ và tên học sinh..." style="margin:0">' +
-                '<input id="new-u-pass" type="text" placeholder="Mật khẩu riêng..." style="margin:0">' +
+        '</div>';
+    }
+    // TAB 3: QUẢN LÝ TÀI KHOẢN HỌC SINH (CHỈ ADMIN)
+    else if (STAFF_TAB === 'users' && isSuperAdmin()) {
+        bodyHTML = '<div class="card">' +
+            '<h2 style="margin-top:0;">👥 Quản lý Mật khẩu & Tài khoản Học sinh (Firebase)</h2>' +
+            '<div style="background:#f4f1ff; padding:15px; border-radius:12px; border:2px solid #d1c4e9; margin-bottom:18px;">' +
+                '<div class="cols" style="align-items:end; gap:12px;">' +
+                    '<label style="margin:0">🔑 Mật khẩu gốc cấp cho HS mới vào lần đầu:' +
+                        '<input id="cfg-mpass" type="text" value="' + esc(MASTER_REG_PASS) + '" style="margin:6px 0 0 0; font-weight:900; color:var(--pu);">' +
+                    '</label>' +
+                    '<div style="display:flex; gap:10px; align-items:center;">' +
+                        '<button id="btn-save-cfg" style="background:var(--pu); color:#fff; padding:12px 18px; border:none; border-radius:10px; font-weight:800; cursor:pointer; box-shadow:none;">💾 Lưu mật khẩu gốc</button>' +
+                    '</div>' +
+                '</div>' +
+                '<label class="ck" style="margin-top:12px; font-weight:700;">' +
+                    '<input type="checkbox" id="cfg-allow-reg" ' + (ALLOW_NEW_REG ? 'checked' : '') + '> Cho phép học sinh mới tự điền tên và kích hoạt bằng mật khẩu gốc này' +
+                '</label>' +
             '</div>' +
-            '<button id="btn-add-user" style="margin-top:10px; background:var(--ok); color:#fff; padding:8px 18px; border:none; border-radius:8px; font-weight:800; cursor:pointer; box-shadow:none;">➕ Thêm / Cập nhật Học sinh</button>' +
-        '</div>' +
+            '<div style="background:#f8f9fa; padding:14px; border-radius:12px; border:1px solid #dee2e6; margin-bottom:16px;">' +
+                '<div style="font-weight:800; margin-bottom:8px; color:#2c3e50;">➕ Cấp riêng tài khoản cho Học sinh:</div>' +
+                '<div class="cols" style="gap:10px;">' +
+                    '<input id="new-u-name" type="text" placeholder="Họ và tên học sinh..." style="margin:0">' +
+                    '<input id="new-u-pass" type="text" placeholder="Mật khẩu riêng..." style="margin:0">' +
+                '</div>' +
+                '<button id="btn-add-user" style="margin-top:10px; background:var(--ok); color:#fff; padding:8px 18px; border:none; border-radius:8px; font-weight:800; cursor:pointer; box-shadow:none;">➕ Thêm / Cập nhật Học sinh</button>' +
+            '</div>' +
+            '<div class="tw">' +
+                '<table>' +
+                    '<thead><tr><th>STT</th><th>Họ và tên học sinh</th><th>Mật khẩu hiện tại</th><th>Ngày tạo</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>' +
+                    '<tbody id="tb-users-body"></tbody>' +
+                '</table>' +
+            '</div>' +
+        '</div>';
+    }
+    // TAB 4: QUẢN LÝ TÀI KHOẢN GIÁO VIÊN (CHỈ ADMIN)
+    else if (STAFF_TAB === 'teachers' && isSuperAdmin()) {
+        bodyHTML = '<div class="card">' +
+            '<h2 style="margin-top:0;">👩‍🏫 Quản lý Tài khoản Giáo viên (Firebase)</h2>' +
+            '<div style="background:#f8f9fa; padding:14px; border-radius:12px; border:1px solid #dee2e6; margin-bottom:16px;">' +
+                '<div style="font-weight:800; margin-bottom:10px; color:#2c3e50;">➕ Cấp / Cập nhật tài khoản Giáo viên:</div>' +
+                '<div class="cols" style="gap:10px;">' +
+                    '<input id="new-t-name" type="text" placeholder="Tên giáo viên (VD: Cô Lan)..." style="margin:0">' +
+                    '<input id="new-t-user" type="text" placeholder="Tên đăng nhập (VD: colan)..." style="margin:0">' +
+                '</div>' +
+                '<div class="cols" style="gap:10px; margin-top:10px;">' +
+                    '<input id="new-t-pass" type="text" placeholder="Mật khẩu đăng nhập..." style="margin:0">' +
+                    '<select id="new-t-grade" style="margin:0">' +
+                        '<option value="all">Phạm vi: Tất cả các lớp</option>' +
+                        GRADES.map(g => '<option value="' + g + '">Phạm vi: Chỉ Lớp ' + g + '</option>').join('') +
+                    '</select>' +
+                '</div>' +
+                '<button id="btn-add-teacher" style="margin-top:12px; background:var(--ok); color:#fff; padding:9px 18px; border:none; border-radius:8px; font-weight:800; cursor:pointer; box-shadow:none;">➕ Lưu tài khoản Giáo viên</button>' +
+            '</div>' +
+            '<div class="tw">' +
+                '<table>' +
+                    '<thead><tr><th>STT</th><th>Tên giáo viên</th><th>Tài khoản</th><th>Mật khẩu</th><th>Lớp phụ trách</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>' +
+                    '<tbody id="tb-teachers-body"></tbody>' +
+                '</table>' +
+            '</div>' +
+        '</div>';
+    }
 
-        '<div class="tw">' +
-            '<table>' +
-                '<thead><tr><th>STT</th><th>Họ và tên học sinh</th><th>Mật khẩu hiện tại</th><th>Ngày tạo</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>' +
-                '<tbody id="tb-users-body"></tbody>' +
-            '</table>' +
+    app.innerHTML = '<div class="card staff-topbar">' +
+        '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+            rolePillHTML +
         '</div>' +
+        '<button type="button" id="btn-staff-logout" class="btn-staff-logout">🚪 Đăng xuất</button>' +
     '</div>' +
+    '<div class="staff-tabs">' +
+        tabsList.map(tb => '<button type="button" class="staff-tab ' + (STAFF_TAB === tb.id ? 'active' : '') + '" data-tab="' + tb.id + '">' + tb.label + '</button>').join('') +
+    '</div>' +
+    bodyHTML;
 
-    '<div class="card">' +
-        '<h2>3. Báo cáo kết quả đọc hiểu & Xuất PDF gửi Phụ huynh</h2>' +
-        '<div class="row">' +
-            '<button id="btn-print-class" style="background:var(--pu);color:#fff;box-shadow:none">🖨️ Xuất PDF Báo Cáo Cả Lớp</button>' +
-            '<button id="ex" style="background:var(--ok);color:#fff;box-shadow:none">📥 Xuất file CSV (Excel)</button>' +
-            '<button id="sp" style="background:#fff;border:2px solid var(--ln);box-shadow:none;color:var(--text-main)">🧪 Nạp dữ liệu mẫu</button>' +
-            '<button id="cl" style="background:var(--bad);color:#fff;box-shadow:none">🗑️ Xóa toàn bộ kết quả</button>' +
-        '</div>' +
-        '<div class="tw">' +
-            '<table>' +
-                '<thead><tr><th>Học sinh</th><th>Bài đọc</th><th>Trạng thái</th><th>Thời gian</th><th>Đúng lần đầu</th><th>Bấm vội</th><th>Đọc to</th><th>Phiếu PDF</th></tr></thead>' +
-                '<tbody id="tb-results-body"></tbody>' +
-            '</table>' +
-        '</div>' +
-    '</div>';
-
-    renderUsersTable();
-    renderResultsTable();
-
-    const sync = () => { if ($('#al').value) $('#lk').value = base + '#bai=' + $('#al').value; };
-    const fill = () => {
-        if (!window.LESSONS_DATA) return;
-        $('#al').innerHTML = Object.keys(window.LESSONS_DATA).filter(k => window.LESSONS_DATA[k].grade == $('#ag').value)
-            .map(k => '<option value="' + k + '">' + (ICON[window.LESSONS_DATA[k].book] || '📚') + ' ' + esc(window.LESSONS_DATA[k].title) + '</option>').join('');
-        sync();
-    };
-    if (gradesWithLessons.length) { $('#ag').onchange = fill; $('#al').onchange = sync; fill(); }
-
-    $('#cp').onclick = () => {
-        navigator.clipboard && navigator.clipboard.writeText($('#lk').value);
-        $('#cp').textContent = '✅ Đã chép!';
-    };
-
-    $('#btn-save-cfg').onclick = () => {
-        const mp = $('#cfg-mpass').value.trim();
-        const alw = $('#cfg-allow-reg').checked;
-        if (!mp) { alert('Mật khẩu gốc không được để trống!'); return; }
-        MASTER_REG_PASS = mp;
-        ALLOW_NEW_REG = alw;
-        if (db) {
-            db.ref('hocvan/config').set({ masterPass: mp, allowNewReg: alw }).then(() => {
-                playSound('success');
-                $('#btn-save-cfg').textContent = '✅ Đã lưu!';
-                setTimeout(() => { if ($('#btn-save-cfg')) $('#btn-save-cfg').textContent = '💾 Lưu mật khẩu gốc'; }, 1500);
-            });
+    // Gắn sự kiện Thanh Topbar & Chuyển Tab
+    $('#btn-staff-logout').onclick = () => {
+        if (confirm('Bạn có muốn đăng xuất khỏi khu vực ' + (isSuperAdmin() ? 'Quản trị viên' : 'Giáo viên') + ' không?')) {
+            logoutStaff();
         }
     };
+    app.querySelectorAll('.staff-tab').forEach(btn => {
+        btn.onclick = () => {
+            STAFF_TAB = btn.dataset.tab;
+            teacher();
+        };
+    });
 
-    $('#cfg-allow-reg').onchange = () => {
-        ALLOW_NEW_REG = $('#cfg-allow-reg').checked;
-        if (db) db.ref('hocvan/config/allowNewReg').set(ALLOW_NEW_REG);
-    };
+    // Sự kiện riêng cho TAB 1: KẾT QUẢ & BÁO CÁO
+    if (STAFF_TAB === 'results') {
+        const fillLessonFilter = () => {
+            const sel = $('#rf-lesson');
+            if (!sel || !window.LESSONS_DATA) return;
+            const gVal = String(RES_FILTERS.grade || 'all');
+            const keys = Object.keys(window.LESSONS_DATA).filter(k => gVal === 'all' || String(window.LESSONS_DATA[k].grade) === gVal);
+            if (RES_FILTERS.lesson !== 'all' && !keys.includes(RES_FILTERS.lesson)) {
+                RES_FILTERS.lesson = 'all';
+            }
+            sel.innerHTML = '<option value="all">Tất cả bài đọc (' + keys.length + ')</option>' +
+                keys.map(k => '<option value="' + esc(k) + '" ' + (RES_FILTERS.lesson === k ? 'selected' : '') + '>Lớp ' + window.LESSONS_DATA[k].grade + ' · ' + esc(window.LESSONS_DATA[k].title) + '</option>').join('');
+        };
 
-    $('#btn-add-user').onclick = () => {
-        const uName = $('#new-u-name').value.trim();
-        const uPass = $('#new-u-pass').value.trim();
-        if (!uName || !uPass) { alert('Vui lòng nhập đủ Họ tên và Mật khẩu riêng cho học sinh!'); return; }
-        const k = userKey(uName);
-        if (db && k) {
-            db.ref('hocvan/users/' + k).set({
-                name: uName,
-                pass: uPass,
-                locked: false,
-                createdAt: new Date().toLocaleDateString('vi-VN')
-            }).then(() => {
-                playSound('success');
-                $('#new-u-name').value = '';
-                $('#new-u-pass').value = '';
-            });
-        }
-    };
-
-    $('#btn-print-class').onclick = () => printClassPDF();
-
-    $('#sp').onclick = () => {
-        const sample = [
-            {name: 'Nguyễn Hồng Thắng', lid: 'L4_Dieu_ki_dieu', status: 'Hoàn thành', secs: 185, ok: 4, tot: 4, rush: 0, mic: 95, words: ['Lung linh', 'tươi xinh', 'đáng mến', 'hoà quyện'], date: new Date().toLocaleDateString('vi-VN')},
-            {name: 'Lê Bảo Anh', lid: 'L4_Con_vet_xanh', status: 'Hoàn thành', secs: 210, ok: 2, tot: 2, rush: 1, mic: 88, words: ['nhớ', 'thương', 'khen', 'biết ơn', 'thích', 'yêu'], date: new Date().toLocaleDateString('vi-VN')}
-        ];
-        store(sample);
-        if (db) {
-            sample.forEach(s => {
-                const rKey = userKey(s.name) + '__' + s.lid;
-                db.ref('hocvan/results/' + rKey).set(s);
-            });
-        }
+        fillLessonFilter();
         renderResultsTable();
-    };
 
-    $('#cl').onclick = () => {
-        if (confirm('Xóa toàn bộ kết quả đọc sách của học sinh?')) {
-            store([]);
-            if (db) db.ref('hocvan/results').remove();
+        $('#rf-q').oninput = e => { RES_FILTERS.q = e.target.value; renderResultsTable(); };
+        $('#rf-grade').onchange = e => {
+            RES_FILTERS.grade = e.target.value;
+            RES_FILTERS.lesson = 'all';
+            fillLessonFilter();
             renderResultsTable();
-        }
-    };
+        };
+        $('#rf-lesson').onchange = e => { RES_FILTERS.lesson = e.target.value; renderResultsTable(); };
+        $('#rf-status').onchange = e => { RES_FILTERS.status = e.target.value; renderResultsTable(); };
 
-    $('#ex').onclick = () => {
-        const rs = load();
-        const h = ['Hoc sinh', 'Bai doc', 'Trang thai', 'Giay doc', 'Dung lan dau (%)', 'Bam voi', 'Doc to'];
-        const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-        const rows = rs.map(r => [r.name, lname(r.lid), r.status, r.secs, r.tot ? Math.round(r.ok / r.tot * 100) : '', r.rush, r.mic ?? ''].map(q).join(','));
-        const csvContent = '\uFEFF' + [h.map(q).join(','), ...rows].join(NL);
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csvContent], {type: 'text/csv;charset=utf-8;'}));
-        a.download = 'Bao_Cao_Doc_Sach.csv';
-        a.click();
-    };
+        $('#btn-print-class').onclick = () => printClassPDF(getFilteredResults());
+
+        $('#sp').onclick = () => {
+            const sample = [
+                {name: 'Nguyễn Hồng Thắng', lid: 'L4_Dieu_ki_dieu', status: 'Hoàn thành', secs: 185, ok: 4, tot: 4, rush: 0, mic: 95, words: ['Lung linh', 'tươi xinh', 'đáng mến', 'hoà quyện'], date: new Date().toLocaleDateString('vi-VN')},
+                {name: 'Lê Bảo Anh', lid: 'L4_Con_vet_xanh', status: 'Hoàn thành', secs: 210, ok: 2, tot: 2, rush: 1, mic: 88, words: ['nhớ', 'thương', 'khen', 'biết ơn', 'thích', 'yêu'], date: new Date().toLocaleDateString('vi-VN')}
+            ];
+            const cur = [...load()];
+            sample.forEach(s => {
+                const idx = cur.findIndex(x => userKey(x.name) === userKey(s.name) && x.lid === s.lid);
+                if (idx > -1) cur[idx] = s; else cur.push(s);
+                if (db) {
+                    const rKey = userKey(s.name) + '__' + s.lid;
+                    db.ref('hocvan/results/' + rKey).set(s);
+                }
+            });
+            store(cur);
+            renderResultsTable();
+        };
+
+        $('#cl').onclick = () => {
+            if (lockedGrade) {
+                if (!confirm('Xóa toàn bộ kết quả đọc sách của Lớp ' + lockedGrade + '?')) return;
+                const scoped = getScopedResults();
+                const remaining = load().filter(r => !scoped.includes(r));
+                store(remaining);
+                if (db) {
+                    scoped.forEach(r => {
+                        const rKey = userKey(r.name) + '__' + String(r.lid).replace(/[.#$\[\]\/]/g, '_');
+                        db.ref('hocvan/results/' + rKey).remove();
+                    });
+                }
+                renderResultsTable();
+            } else {
+                if (confirm('Xóa toàn bộ kết quả đọc sách của học sinh?')) {
+                    store([]);
+                    if (db) db.ref('hocvan/results').remove();
+                    renderResultsTable();
+                }
+            }
+        };
+    }
+
+    // Sự kiện riêng cho TAB 2: GIAO BÀI VỀ NHÀ
+    if (STAFF_TAB === 'assign') {
+        const sync = () => { if ($('#al') && $('#al').value) $('#lk').value = base + '#bai=' + $('#al').value; };
+        const fill = () => {
+            if (!window.LESSONS_DATA || !$('#ag') || !$('#al')) return;
+            $('#al').innerHTML = Object.keys(window.LESSONS_DATA).filter(k => window.LESSONS_DATA[k].grade == $('#ag').value)
+                .map(k => '<option value="' + k + '">' + (ICON[window.LESSONS_DATA[k].book] || '📚') + ' ' + esc(window.LESSONS_DATA[k].title) + '</option>').join('');
+            sync();
+        };
+        if (allowedGrades.length) { $('#ag').onchange = fill; $('#al').onchange = sync; fill(); }
+        $('#cp').onclick = () => {
+            navigator.clipboard && navigator.clipboard.writeText($('#lk').value);
+            $('#cp').textContent = '✅ Đã chép!';
+            setTimeout(() => { if ($('#cp')) $('#cp').textContent = '📋 Sao chép'; }, 1500);
+        };
+    }
+
+    // Sự kiện riêng cho TAB 3: TÀI KHOẢN HỌC SINH (ADMIN)
+    if (STAFF_TAB === 'users' && isSuperAdmin()) {
+        renderUsersTable();
+
+        $('#btn-save-cfg').onclick = () => {
+            const mp = $('#cfg-mpass').value.trim();
+            const alw = $('#cfg-allow-reg').checked;
+            if (!mp) { alert('Mật khẩu gốc không được để trống!'); return; }
+            MASTER_REG_PASS = mp;
+            ALLOW_NEW_REG = alw;
+            if (db) {
+                db.ref('hocvan/config').set({ masterPass: mp, allowNewReg: alw }).then(() => {
+                    playSound('success');
+                    $('#btn-save-cfg').textContent = '✅ Đã lưu!';
+                    setTimeout(() => { if ($('#btn-save-cfg')) $('#btn-save-cfg').textContent = '💾 Lưu mật khẩu gốc'; }, 1500);
+                });
+            }
+        };
+
+        $('#cfg-allow-reg').onchange = () => {
+            ALLOW_NEW_REG = $('#cfg-allow-reg').checked;
+            if (db) db.ref('hocvan/config/allowNewReg').set(ALLOW_NEW_REG);
+        };
+
+        $('#btn-add-user').onclick = () => {
+            const uName = $('#new-u-name').value.trim();
+            const uPass = $('#new-u-pass').value.trim();
+            if (!uName || !uPass) { alert('Vui lòng nhập đủ Họ tên và Mật khẩu riêng cho học sinh!'); return; }
+            const k = userKey(uName);
+            if (db && k) {
+                db.ref('hocvan/users/' + k).set({
+                    name: uName,
+                    pass: uPass,
+                    locked: false,
+                    createdAt: new Date().toLocaleDateString('vi-VN')
+                }).then(() => {
+                    playSound('success');
+                    $('#new-u-name').value = '';
+                    $('#new-u-pass').value = '';
+                });
+            }
+        };
+    }
+
+    // Sự kiện riêng cho TAB 4: TÀI KHOẢN GIÁO VIÊN (ADMIN)
+    if (STAFF_TAB === 'teachers' && isSuperAdmin()) {
+        renderTeachersTable();
+
+        $('#btn-add-teacher').onclick = () => {
+            const tName = $('#new-t-name').value.trim();
+            const tUser = $('#new-t-user').value.trim();
+            const tPass = $('#new-t-pass').value.trim();
+            const tGrade = $('#new-t-grade').value;
+            if (!tName || !tUser || !tPass) {
+                alert('Vui lòng nhập đủ Tên giáo viên, Tên đăng nhập và Mật khẩu!');
+                return;
+            }
+            const k = userKey(tUser);
+            if (!k || k === 'admin') {
+                alert('Tên đăng nhập không hợp lệ hoặc trùng tài khoản Admin!');
+                return;
+            }
+            if (db) {
+                db.ref('hocvan/teachers/' + k).set({
+                    name: tName,
+                    user: tUser,
+                    pass: tPass,
+                    grade: tGrade,
+                    locked: false,
+                    createdAt: new Date().toLocaleDateString('vi-VN')
+                }).then(() => {
+                    playSound('success');
+                    $('#new-t-name').value = '';
+                    $('#new-t-user').value = '';
+                    $('#new-t-pass').value = '';
+                    $('#new-t-grade').value = 'all';
+                });
+            }
+        };
+    }
 }
 
 function commitPendingWriteIfAny() {
@@ -4423,9 +5058,9 @@ $('#tT').onclick = () => {
         upsert();
     }
     stopActiveMic();
-    $('#tT').classList.add('on'); 
-    $('#tS').classList.remove('on'); 
-    if (typeof isAdmin !== 'undefined' && isAdmin) {
+    $('#tT').classList.add('on');
+    $('#tS').classList.remove('on');
+    if (isStaff()) {
         teacher();
     } else {
         showLogin();
