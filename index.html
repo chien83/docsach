@@ -1520,69 +1520,6 @@ const L = () => window.LESSONS_DATA ? window.LESSONS_DATA[S.lid] : null;
 
 /* ===== ĐỒNG BỘ DỮ LIỆU FIREBASE & LOCALSTORAGE ===== */
 let USERS_CACHE = {};
-let RESULTS_CACHE = [];
-let MASTER_REG_PASS = '123456'; // Mật khẩu gốc mặc định cho HS mới
-let ALLOW_NEW_REG = true;       // Cho phép HS mới tự điền tên bằng mật khẩu gốc
-
-// Hàm chuẩn hóa Tên học sinh thành Khóa (Key) an toàn trên Firebase
-const userKey = nameStr => String(nameStr || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, '_')
-    .replace(/[.#$\[\]\/]/g, '');
-
-const load = () => {
-    if (RESULTS_CACHE && RESULTS_CACHE.length > 0) return RESULTS_CACHE;
-    try { return JSON.parse(localStorage.getItem('vtd_v5') || '[]'); } catch(e) { return []; }
-};
-
-const store = r => {
-    RESULTS_CACHE = r;
-    try { localStorage.setItem('vtd_v5', JSON.stringify(r)); } catch(e) {}
-};
-
-// Lắng nghe dữ liệu Realtime từ Firebase
-if (db) {
-    // 1. Đồng bộ Cấu hình mật khẩu gốc
-    db.ref('hocvan/config').on('value', snap => {
-        const cfg = snap.val();
-        if (cfg) {
-            if (cfg.masterPass !== undefined) MASTER_REG_PASS = String(cfg.masterPass);
-            if (cfg.allowNewReg !== undefined) ALLOW_NEW_REG = !!cfg.allowNewReg;
-        } else {
-            db.ref('hocvan/config').set({ masterPass: '123456', allowNewReg: true });
-        }
-    });
-
-    // 2. Đồng bộ Danh sách tài khoản học sinh
-    db.ref('hocvan/users').on('value', snap => {
-        USERS_CACHE = snap.val() || {};
-        if (isAdmin && $('#tT').classList.contains('on') && $('#tb-users-body')) {
-            renderUsersTable();
-        }
-    });
-
-    // 3. Đồng bộ Kết quả đọc sách của học sinh
-    db.ref('hocvan/results').on('value', snap => {
-        const val = snap.val();
-        if (val) {
-            RESULTS_CACHE = Object.values(val);
-            try { localStorage.setItem('vtd_v5', JSON.stringify(RESULTS_CACHE)); } catch(e) {}
-        } else {
-            RESULTS_CACHE = [];
-        }
-        if (isAdmin && $('#tT').classList.contains('on') && $('#tb-results-body')) {
-            renderResultsTable();
-        }
-        // Tự làm mới danh sách bài học nếu học sinh đang mở màn hình chọn bài (đồng bộ tức thì khi đổi máy tính/điện thoại)
-        if (dataLoaded && $('#tS') && $('#tS').classList.contains('on') && !S && $('#lesson-picker-card')) {
-            if (document.activeElement !== $('#lesson-search')) {
-                home();
-            }
-        }
-    });
-}/* ===== ĐỒNG BỘ DỮ LIỆU FIREBASE & LOCALSTORAGE ===== */
-let USERS_CACHE = {};
 let TEACHERS_CACHE = {};
 let RESULTS_CACHE = [];
 let MASTER_REG_PASS = '123456'; // Mật khẩu gốc mặc định cho HS mới
