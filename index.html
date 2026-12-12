@@ -1291,6 +1291,50 @@
             .stat-cards { grid-template-columns: 1fr; }
             .res-filters { grid-template-columns: 1fr; }
         }
+
+        /* === CHẾ ĐỘ TEST NHANH CHO GIÁO VIÊN / ADMIN === */
+        .preview-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: 2px dashed #f39c12;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+        }
+        .preview-bar-info {
+            font-size: 14px;
+            font-weight: 800;
+            color: #b75600;
+        }
+        .preview-bar-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-pv {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: none;
+            margin: 0;
+        }
+        .btn-pv.next { background: var(--pu); color: #fff; }
+        .btn-pv.back { background: #fff; color: #2c3e50; border: 1px solid #d5dbdb; }
+        .trail .dot.pv-jump {
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .trail .dot.pv-jump:hover {
+            transform: scale(1.15);
+            border-color: var(--pu);
+        }
     </style>
 
     <!-- Firebase SDK -->
@@ -1752,7 +1796,7 @@ function calcSessionScore10(sess) {
 }
 
 function upsert() {
-    if (!S || !L()) return;
+    if (!S || !L() || S.isPreview) return;
     const lesson = L();
     const rs = load(), n = lesson.stations.length;
     const i = rs.findIndex(x => userKey(x.name) === userKey(S.name) && x.lid === S.lid);
@@ -1862,7 +1906,7 @@ const micLbl = m => m == null ? 'Chưa đọc' : typeof m === 'string' ? m : m +
 
 function countdown(sec, el, done) {
     clearInterval(iv);
-    let n = T(sec);
+    let n = (S && S.isPreview) ? 0 : T(sec);
     if (n <= 0) { done(); return; }
     const show = () => el.textContent = '⏳ Em đọc kỹ bài nhé… câu hỏi mở khóa sau ' + n + ' giây';
     show();
@@ -2695,18 +2739,117 @@ function begin(k) {
     }
 }
 
+let PV_FILTERS = { grade: 'all', book: 'all', q: '' };
+
+function beginPreview(k) {
+    if (!isStaff()) return;
+    stopActiveMic();
+    clearInterval(iv);
+    const lesson = window.LESSONS_DATA && window.LESSONS_DATA[k];
+    if (!lesson) return;
+
+    S = {
+        name: (STAFF ? STAFF.name : 'Giáo viên') + ' (Test)',
+        lid: k,
+        i: 0,
+        round: 1,
+        passed: [],
+        firstOkMap: {},
+        writeScores: {},
+        secs: 0,
+        ok: 0,
+        tot: 0,
+        rush: 0,
+        mic: null,
+        done: false,
+        words: [],
+        essays: [],
+        date: new Date().toLocaleDateString('vi-VN'),
+        isPreview: true
+    };
+
+    if (!lesson.stations || !lesson.stations.length) {
+        lesson.mic ? micStep() : finish();
+    } else {
+        station();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function previewBarHTML() {
+    if (!S || !S.isPreview || !L()) return '';
+    const n = L().stations.length;
+    const isLastStep = S.i >= n || (S.i === n - 1 && !L().mic);
+    const nextLbl = isLastStep ? '🏁 Xem kết quả' : (S.i === n - 1 && L().mic ? '🎤 Sang Mic' : '⏭️ Qua trạm');
+    return '<div class="preview-bar">' +
+        '<div class="preview-bar-info">🧪 Test nhanh: <b>' + esc(L().title) + '</b> · 0s chờ · Bấm số trạm để nhảy · Không lưu điểm</div>' +
+        '<div class="preview-bar-btns">' +
+            '<button type="button" id="btn-pv-next" class="btn-pv next">' + nextLbl + '</button>' +
+            '<button type="button" id="btn-pv-back" class="btn-pv back">↩️ Về trang quản lý</button>' +
+        '</div>' +
+    '</div>';
+}
+
+function bindPreviewControls() {
+    if (!S || !S.isPreview || !L()) return;
+    const n = L().stations.length;
+    app.querySelectorAll('.trail .dot[data-jump]').forEach(dot => {
+        dot.onclick = () => {
+            clearInterval(iv);
+            stopActiveMic();
+            const target = dot.dataset.jump;
+            if (target === 'mic') {
+                S.i = n;
+                micStep();
+            } else {
+                S.i = +target;
+                station();
+            }
+        };
+    });
+    if ($('#btn-pv-next')) {
+        $('#btn-pv-next').onclick = () => {
+            clearInterval(iv);
+            stopActiveMic();
+            if (S.i < n - 1) {
+                S.i++;
+                station();
+            } else if (S.i === n - 1 && L().mic) {
+                S.i = n;
+                micStep();
+            } else {
+                finish();
+            }
+        };
+    }
+    if ($('#btn-pv-back')) {
+        $('#btn-pv-back').onclick = () => {
+            clearInterval(iv);
+            stopActiveMic();
+            S = null;
+            STAFF_TAB = 'preview';
+            $('#tT').classList.add('on');
+            $('#tS').classList.remove('on');
+            teacher();
+        };
+    }
+}
+
 function trail() {
     const n = L().stations.length;
     const passed = S.passed || [];
+    const isPv = !!(S && S.isPreview);
     return '<div class="trail">' +
         L().stations.map((_, i) => {
             let cls = '', txt = i + 1;
             if (i === S.i) { cls = 'now'; }
             else if (passed[i] === true) { cls = 'ok'; txt = '✓'; }
             else if (passed[i] === false) { cls = 'retry'; txt = '↺'; }
-            return '<div class="dot ' + cls + '">' + txt + '</div>';
+            if (isPv) cls += ' pv-jump';
+            const attrs = isPv ? (' data-jump="' + i + '" title="Nhấn để nhảy nhanh tới Trạm ' + (i + 1) + '"') : '';
+            return '<div class="dot ' + cls + '"' + attrs + '>' + txt + '</div>';
         }).join('<span>―</span>') +
-        (L().mic ? '<span>―</span><div class="dot ' + (S.i >= n ? 'now' : '') + '">🎤</div>' : '') +
+        (L().mic ? '<span>―</span><div class="dot ' + (S.i >= n ? 'now' : '') + (isPv ? ' pv-jump' : '') + '"' + (isPv ? ' data-jump="mic" title="Nhấn để nhảy nhanh tới Trạm Đọc to"' : '') + '>🎤</div>' : '') +
     '</div>';
 }
 
@@ -2791,7 +2934,7 @@ function triggerCooldown(el, timeSecs, msg) {
     const timeSpan = $('#cd-time');
     $('#cd-msg').textContent = msg;
     overlay.style.display = 'flex';
-    let timeLeft = T(timeSecs);
+    let timeLeft = (S && S.isPreview) ? 1 : T(timeSecs); timeLeft = T(timeSecs);
     timeSpan.innerText = timeLeft;
     const timer = setInterval(() => {
         timeLeft--;
@@ -2825,6 +2968,7 @@ function station() {
         : '';
 
     app.innerHTML = '<div class="card">' +
+        previewBarHTML() +
         trail() +
         noteHTML +
         '<div class="cooldown-overlay" id="cooldown-screen">' +
@@ -2843,6 +2987,7 @@ function station() {
     if ($('#btn-other-lesson')) {
         $('#btn-other-lesson').onclick = () => leaveCurrentLesson(true);
     }
+    bindPreviewControls();
 
     if ($('#note-head')) {
         $('#note-head').onclick = () => {
@@ -3814,6 +3959,7 @@ function micStep() {
     stopActiveMic();
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     app.innerHTML = '<div class="card">' +
+        previewBarHTML() +
         trail() +
         '<h2 style="color:#16a085">🎤 Đọc Vang Mở Khóa!</h2>' +
         '<p>Em hãy bấm Micro và đọc to, rõ ràng câu dưới đây nhé:</p>' +
@@ -3843,6 +3989,7 @@ function micStep() {
     if ($('#btn-other-lesson')) {
         $('#btn-other-lesson').onclick = () => leaveCurrentLesson(true);
     }
+    bindPreviewControls();
 
     let micContentHTML = '';
     if (L().isPoem && (L().mic.includes('\n') || L().mic.includes('//'))) {
@@ -4154,7 +4301,17 @@ function finish() {
     }
     
     $('#btn-pdf').onclick = () => printStudentPDF(S);
-    $('#again').onclick = home;
+    $('#again').onclick = () => {
+        if (S && S.isPreview && isStaff()) {
+            S = null;
+            STAFF_TAB = 'preview';
+            $('#tT').classList.add('on');
+            $('#tS').classList.remove('on');
+            teacher();
+        } else {
+            home();
+        }
+    };
 }
 
 
@@ -4638,7 +4795,8 @@ function teacher() {
 
     const tabsList = [
         { id: 'results', label: '📊 Kết quả & Báo cáo' },
-        { id: 'assign', label: '🔗 Giao bài về nhà' }
+        { id: 'assign', label: '🔗 Giao bài về nhà' },
+        { id: 'preview', label: '🧪 Test nhanh bài học' }
     ];
     if (isSuperAdmin()) {
         tabsList.push({ id: 'users', label: '👥 Tài khoản Học sinh' });
@@ -4692,11 +4850,34 @@ function teacher() {
                 '<label>Chọn bài:<select id="al"></select></label>' +
             '</div>' +
             '<label>Đường link gửi học sinh / nhóm Zalo phụ huynh:' +
-                '<div style="display:flex;gap:10px;margin-top:6px">' +
-                    '<input id="lk" readonly style="margin:0;background:#f8f9fa">' +
+                '<div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">' +
+                    '<input id="lk" readonly style="margin:0;background:#f8f9fa;flex:1;min-width:220px">' +
                     '<button id="cp">📋 Sao chép</button>' +
+                    '<button type="button" id="btn-test-assign" style="background:var(--pu);color:#fff;box-shadow:none;white-space:nowrap;">🧪 Test bài này</button>' +
                 '</div>' +
             '</label>' +
+        '</div>';
+    }
+    // TAB 3: TEST NHANH BÀI HỌC (Cả Giáo viên & Admin)
+    else if (STAFF_TAB === 'preview') {
+        const pvGrade = lockedGrade || PV_FILTERS.grade || 'all';
+        const pvGradeOpts = lockedGrade
+            ? '<option value="' + esc(lockedGrade) + '">Lớp ' + esc(lockedGrade) + '</option>'
+            : '<option value="all" ' + (pvGrade === 'all' ? 'selected' : '') + '>Tất cả khối lớp</option>' +
+              allowedGrades.map(g => '<option value="' + g + '" ' + (String(pvGrade) === String(g) ? 'selected' : '') + '>Lớp ' + g + '</option>').join('');
+
+        const pvBookOpts = '<option value="all" ' + (PV_FILTERS.book === 'all' ? 'selected' : '') + '>Tất cả bộ sách</option>' +
+            Object.keys(BOOKS).map(b => '<option value="' + esc(b) + '" ' + (PV_FILTERS.book === b ? 'selected' : '') + '>' + (ICON[b] || '📚') + ' ' + esc(BOOKS[b]) + '</option>').join('');
+
+        bodyHTML = '<div class="card">' +
+            '<h2 style="margin-top:0;margin-bottom:6px;">🧪 Test nhanh bài học (Chế độ Giáo viên / Admin)</h2>' +
+            '<p class="sm" style="margin-top:0;margin-bottom:14px;">Vào thẳng bài học không cần mật khẩu học sinh · Bỏ qua thời gian chờ · Bấm số trạm để nhảy · Không lưu điểm lên bảng kết quả.</p>' +
+            '<div class="res-filters" style="grid-template-columns: 1.5fr 1fr 1.2fr;">' +
+                '<input id="pv-q" type="search" placeholder="🔍 Tìm nhanh tên bài đọc (không dấu cũng được)..." value="' + esc(PV_FILTERS.q || '') + '">' +
+                '<select id="pv-grade" ' + (lockedGrade ? 'disabled' : '') + '>' + pvGradeOpts + '</select>' +
+                '<select id="pv-book">' + pvBookOpts + '</select>' +
+            '</div>' +
+            '<div id="pv-grid-wrap"></div>' +
         '</div>';
     }
     // TAB 3: QUẢN LÝ TÀI KHOẢN HỌC SINH (CHỈ ADMIN)
@@ -4879,6 +5060,62 @@ function teacher() {
             $('#cp').textContent = '✅ Đã chép!';
             setTimeout(() => { if ($('#cp')) $('#cp').textContent = '📋 Sao chép'; }, 1500);
         };
+        if ($('#btn-test-assign')) {
+            $('#btn-test-assign').onclick = () => {
+                if ($('#al') && $('#al').value) beginPreview($('#al').value);
+            };
+        }
+    }
+
+    // Sự kiện riêng cho TAB 3: TEST NHANH BÀI HỌC
+    if (STAFF_TAB === 'preview') {
+        const renderPreviewGrid = () => {
+            const wrap = $('#pv-grid-wrap');
+            if (!wrap || !window.LESSONS_DATA) return;
+            const gVal = lockedGrade || PV_FILTERS.grade || 'all';
+            const bVal = PV_FILTERS.book || 'all';
+            const q = stripVN((PV_FILTERS.q || '').trim());
+
+            const keys = Object.keys(window.LESSONS_DATA).filter(k => {
+                const l = window.LESSONS_DATA[k];
+                if (gVal !== 'all' && String(l.grade) !== String(gVal)) return false;
+                if (bVal !== 'all' && (l.book || 'sgk') !== bVal) return false;
+                if (q && !stripVN(l.title).includes(q)) return false;
+                return true;
+            });
+
+            if (!keys.length) {
+                wrap.innerHTML = '<div class="lesson-empty">Không tìm thấy bài học nào phù hợp.</div>';
+                return;
+            }
+
+            wrap.innerHTML = '<div class="lesson-grid">' +
+                keys.map((k, idx) => {
+                    const l = window.LESSONS_DATA[k];
+                    const b = l.book || 'sgk';
+                    const totalSteps = getLessonTotalSteps(l);
+                    return '<button type="button" class="lesson-card" data-k="' + esc(k) + '">' +
+                        '<div class="lc-top">' +
+                            '<span class="lc-num">' + (idx + 1) + '</span>' +
+                            '<span class="lc-title">' + esc(l.title) + '</span>' +
+                        '</div>' +
+                        '<div class="lc-bottom">' +
+                            '<span class="lc-meta">Lớp ' + l.grade + ' · ' + (ICON[b] || '📚') + ' ' + totalSteps + ' trạm' + (l.isPoem ? ' · Thơ' : '') + '</span>' +
+                            '<span class="lc-badge todo">🧪 Test ngay</span>' +
+                        '</div>' +
+                    '</button>';
+                }).join('') +
+            '</div>';
+
+            wrap.querySelectorAll('.lesson-card').forEach(btn => {
+                btn.onclick = () => beginPreview(btn.dataset.k);
+            });
+        };
+
+        renderPreviewGrid();
+        if ($('#pv-q')) $('#pv-q').oninput = e => { PV_FILTERS.q = e.target.value; renderPreviewGrid(); };
+        if ($('#pv-grade')) $('#pv-grade').onchange = e => { PV_FILTERS.grade = e.target.value; renderPreviewGrid(); };
+        if ($('#pv-book')) $('#pv-book').onchange = e => { PV_FILTERS.book = e.target.value; renderPreviewGrid(); };
     }
 
     // Sự kiện riêng cho TAB 3: TÀI KHOẢN HỌC SINH (ADMIN)
@@ -5001,6 +5238,24 @@ function commitPendingWriteIfAny() {
 }
 
 function leaveCurrentLesson(expandPicker) {
+    if (S && S.isPreview) {
+        stopActiveMic();
+        clearInterval(iv);
+        S = null;
+        if (expandPicker && isStaff()) {
+            STAFF_TAB = 'preview';
+            $('#tT').classList.add('on');
+            $('#tS').classList.remove('on');
+            teacher();
+        } else {
+            $('#tS').classList.add('on');
+            $('#tT').classList.remove('on');
+            home();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+
     let leavingLid = null;
     let leavingBook = null;
 
@@ -5084,6 +5339,11 @@ if ($('#brand-home')) $('#brand-home').onclick = goHome;
 
 $('#tS').onclick = () => {
     const wasOnStudent = $('#tS').classList.contains('on');
+    if (S && S.isPreview) {
+        stopActiveMic();
+        clearInterval(iv);
+        S = null;
+    }
     $('#tS').classList.add('on');
     $('#tT').classList.remove('on');
 
@@ -5103,10 +5363,12 @@ if ($('#btn-hdr-cpw')) {
 }
 
 $('#tT').onclick = () => {
-    if (S && !S.done && hasSessionProgress(S)) {
+    if (S && !S.done && !S.isPreview && hasSessionProgress(S)) {
         upsert();
     }
     stopActiveMic();
+    clearInterval(iv);
+    if (S && S.isPreview) S = null;
     $('#tT').classList.add('on');
     $('#tS').classList.remove('on');
     if (isStaff()) {
