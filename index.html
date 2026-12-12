@@ -609,6 +609,11 @@
             border-color: #f39c12;
             color: #c05600;
         }
+        .filter-pill.doing.active {
+            background: #fff3e0;
+            border-color: #e67e22;
+            color: #d35400;
+        }
         .filter-pill.done.active {
             background: #e8f8f5;
             border-color: #1fae6b;
@@ -652,6 +657,16 @@
             border-color: #1fae6b;
             background: #eafaf1;
         }
+        .lesson-card.is-doing {
+            background: #fffaf2;
+            border-color: #f5b041;
+            box-shadow: 0 3px 0 #fdebd0;
+        }
+        .lesson-card.is-doing:hover {
+            border-color: #e67e22;
+            background: #fff3e0;
+            box-shadow: 0 5px 12px rgba(230, 126, 34, 0.16);
+        }
         .lc-top {
             display: flex;
             align-items: flex-start;
@@ -674,6 +689,10 @@
         .lesson-card.is-done .lc-num {
             background: #d4efdf;
             color: #1e8449;
+        }
+        .lesson-card.is-doing .lc-num {
+            background: #fdebd0;
+            color: #d35400;
         }
         .lc-title {
             font-size: 16px;
@@ -705,9 +724,58 @@
             background: #ede7f6;
             color: var(--pu);
         }
+        .lc-badge.doing {
+            background: linear-gradient(135deg, #ff9800, #e67e22);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(230, 126, 34, 0.28);
+        }
         .lc-badge.done {
             background: #d4efdf;
             color: #1e8449;
+        }
+        .next-banner.has-doing {
+            background: linear-gradient(135deg, #fff8ee 0%, #ffedd5 100%);
+            border-color: #f5b041;
+        }
+        .next-banner.has-doing .next-tag {
+            background: #e67e22;
+            color: #fff;
+        }
+        .next-banner.has-doing .btn-next-go {
+            background: linear-gradient(135deg, #ff9800, #e67e22);
+            box-shadow: 0 4px 0 #c06014;
+            color: #fff;
+        }
+        .leave-lesson-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 14px 0 28px;
+        }
+        .btn-other-lesson {
+            background: #fff;
+            color: var(--pu);
+            border: 2px solid #cbbef5;
+            padding: 11px 28px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #dcd3fa, 0 6px 16px rgba(91, 63, 214, 0.08);
+            margin: 0;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-other-lesson:hover {
+            background: #f4f1ff;
+            border-color: var(--pu);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #cbbef5, 0 8px 20px rgba(91, 63, 214, 0.15);
+        }
+        .btn-other-lesson:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 0 #cbbef5;
         }
         .lesson-empty {
             text-align: center;
@@ -1352,7 +1420,140 @@ if (db) {
         if (isAdmin && $('#tT').classList.contains('on') && $('#tb-results-body')) {
             renderResultsTable();
         }
+        // Tự làm mới danh sách bài học nếu học sinh đang mở màn hình chọn bài (đồng bộ tức thì khi đổi máy tính/điện thoại)
+        if (dataLoaded && $('#tS') && $('#tS').classList.contains('on') && !S && $('#lesson-picker-card')) {
+            if (document.activeElement !== $('#lesson-search')) {
+                home();
+            }
+        }
     });
+}
+
+/* ===== BỘ MÃ HÓA & TÍNH TIẾN ĐỘ BÀI HỌC GỌN NHẸ (TƯƠNG THÍCH FIREBASE) ===== */
+let activeMicCleanup = null;
+function stopActiveMic() {
+    if (typeof activeMicCleanup === 'function') {
+        try { activeMicCleanup(); } catch (e) {}
+        activeMicCleanup = null;
+    }
+}
+
+function getLessonTotalSteps(lesson) {
+    if (!lesson || !Array.isArray(lesson.stations)) return 0;
+    return lesson.stations.length + (lesson.mic ? 1 : 0);
+}
+
+function countPassedStations(passedArr, stationCount) {
+    if (!Array.isArray(passedArr)) return 0;
+    let cnt = 0;
+    for (let idx = 0; idx < stationCount; idx++) {
+        if (passedArr[idx] === true) cnt++;
+    }
+    return cnt;
+}
+
+// Mã hóa mảng [true, false, undefined] thành chuỗi '10.' để Firebase không xóa lỗ hổng mảng thưa
+function encodeBoolArr(arr, len) {
+    let s = '';
+    for (let idx = 0; idx < len; idx++) {
+        const v = arr ? arr[idx] : undefined;
+        s += (v === true ? '1' : v === false ? '0' : '.');
+    }
+    return s;
+}
+
+function decodeBoolArr(str, len) {
+    const out = [];
+    const s = String(str || '');
+    for (let idx = 0; idx < len; idx++) {
+        const ch = s[idx];
+        if (ch === '1') out[idx] = true;
+        else if (ch === '0') out[idx] = false;
+    }
+    return out;
+}
+
+function encodeBoolMap(mapObj, len) {
+    let s = '';
+    for (let idx = 0; idx < len; idx++) {
+        const v = mapObj ? mapObj[idx] : undefined;
+        s += (v === true ? '1' : v === false ? '0' : '.');
+    }
+    return s;
+}
+
+function decodeBoolMap(str, len) {
+    const out = {};
+    const s = String(str || '');
+    for (let idx = 0; idx < len; idx++) {
+        const ch = s[idx];
+        if (ch === '1') out[idx] = true;
+        else if (ch === '0') out[idx] = false;
+    }
+    return out;
+}
+
+function encodeScoreMap(wMap) {
+    if (!wMap || typeof wMap !== 'object') return '';
+    return Object.keys(wMap)
+        .filter(k => wMap[k] !== undefined && wMap[k] !== null && !Number.isNaN(Number(wMap[k])))
+        .map(k => k + ':' + Number(wMap[k]))
+        .join(',');
+}
+
+function decodeScoreMap(str) {
+    const out = {};
+    if (!str || typeof str !== 'string') return out;
+    str.split(',').forEach(pair => {
+        const parts = pair.split(':');
+        if (parts.length === 2 && parts[0] !== '' && !Number.isNaN(Number(parts[1]))) {
+            out[parts[0]] = Number(parts[1]);
+        }
+    });
+    return out;
+}
+
+function getSessionProgressCounts(sess) {
+    const lesson = sess && window.LESSONS_DATA ? window.LESSONS_DATA[sess.lid] : null;
+    if (!lesson) return { doneSteps: 0, totalSteps: 0 };
+    const n = lesson.stations.length;
+    const totalSteps = getLessonTotalSteps(lesson);
+    if (sess.done) return { doneSteps: totalSteps, totalSteps };
+    const doneSteps = countPassedStations(sess.passed, n);
+    return { doneSteps, totalSteps };
+}
+
+function getRecordProgressInfo(rec, lesson) {
+    const totalSteps = getLessonTotalSteps(lesson);
+    if (!rec) return { state: 'todo', doneSteps: 0, totalSteps };
+    if (rec.status === 'Hoàn thành') {
+        return { state: 'done', doneSteps: totalSteps, totalSteps };
+    }
+    const n = lesson && Array.isArray(lesson.stations) ? lesson.stations.length : 0;
+    if (rec.prog && typeof rec.prog === 'object') {
+        const passed = decodeBoolArr(rec.prog.p, n);
+        const doneSteps = countPassedStations(passed, n);
+        return { state: 'doing', doneSteps, totalSteps };
+    }
+    if ((rec.tot || 0) > 0 || (rec.ok || 0) > 0) {
+        const doneSteps = Math.min(n, Number(rec.ok) || 0);
+        return { state: 'doing', doneSteps, totalSteps };
+    }
+    return { state: 'todo', doneSteps: 0, totalSteps };
+}
+
+function formatDoingBadgeText(doneSteps, totalSteps) {
+    return (doneSteps > 0 ? '⏳ Đã xong ' : '⏳ Đang làm ') + doneSteps + '/' + totalSteps;
+}
+
+function hasSessionProgress(sess) {
+    if (!sess) return false;
+    const passed = sess.passed || [];
+    if (passed.some(v => v === true || v === false)) return true;
+    if ((sess.tot || 0) > 0) return true;
+    if (sess.words && sess.words.length > 0) return true;
+    if (sess.writeScores && Object.keys(sess.writeScores).length > 0) return true;
+    return false;
 }
 
 function calcSessionScore10(sess) {
@@ -1376,27 +1577,52 @@ function calcSessionScore10(sess) {
 
 function upsert() {
     if (!S || !L()) return;
-    const rs = load(), n = L().stations.length;
+    const lesson = L();
+    const rs = load(), n = lesson.stations.length;
     const i = rs.findIndex(x => userKey(x.name) === userKey(S.name) && x.lid === S.lid);
     const prev = i > -1 ? rs[i] : null;
 
     // BẢO VỆ BÀI ĐÃ HOÀN THÀNH:
-    // Nếu bài này đã "Hoàn thành" trước đó, khi học sinh vô tình mở lại mà chưa học xong lượt mới (!S.done),
-    // tuyệt đối không ghi đè thành "Đang đọc" để giữ nguyên kết quả đã học.
+    // Nếu bài này đã "Hoàn thành" trước đó, khi học sinh mở ôn lại mà chưa học xong lượt mới (!S.done),
+    // tuyệt đối không ghi đè thành "Đang làm" để giữ nguyên kết quả đã học.
     if (prev && prev.status === 'Hoàn thành' && !S.done) {
         return;
     }
 
-    let statusText = S.done ? 'Hoàn thành' : 'Đang đọc (Trạm ' + Math.min(S.i + 1, n) + '/' + n + ')';
+    const { doneSteps, totalSteps } = getSessionProgressCounts(S);
+    const statusText = S.done
+        ? 'Hoàn thành'
+        : ('Đang làm (' + doneSteps + '/' + totalSteps + ')');
     const sc10 = calcSessionScore10(S);
+
     // KHÔNG lưu nội dung văn bản tự luận (essays) lên Firebase để tránh phình dung lượng
     const rec = {
-        name: S.name, lid: S.lid,
+        name: S.name,
+        lid: S.lid,
         status: statusText,
-        secs: S.secs, ok: S.ok, tot: S.tot, rush: S.rush, mic: S.mic,
-        words: S.words || [], date: S.date || new Date().toLocaleDateString('vi-VN')
+        secs: Number(S.secs) || 0,
+        ok: Number(S.ok) || 0,
+        tot: Number(S.tot) || 0,
+        rush: Number(S.rush) || 0,
+        mic: S.mic !== undefined ? S.mic : null,
+        words: Array.isArray(S.words) ? S.words : [],
+        date: S.date || new Date().toLocaleDateString('vi-VN')
     };
     if (sc10 != null) rec.score10 = sc10;
+
+    // Lưu trạng thái chi tiết khi bài chưa hoàn thành để học sinh vào lại làm tiếp (kể cả khi đổi thiết bị)
+    if (!S.done) {
+        rec.prog = {
+            i: typeof S.i === 'number' ? S.i : 0,
+            round: S.round || 1,
+            doneSteps: doneSteps,
+            totalSteps: totalSteps,
+            p: encodeBoolArr(S.passed, n),
+            f: encodeBoolMap(S.firstOkMap, n),
+            ws: encodeScoreMap(S.writeScores)
+        };
+    }
+
     i > -1 ? rs[i] = rec : rs.push(rec);
     store(rs);
 
@@ -1628,8 +1854,13 @@ function home() {
 
     // 1. TRƯỜNG HỢP MỞ LINK GIAO BÀI TRỰC TIẾP (#bai=...)
     if (fixed) {
+        const fixedRec = isStudentLoggedIn ? rs.find(r => userKey(r.name) === userKey(NAME) && r.lid === fixed) : null;
+        const fixedProg = getRecordProgressInfo(fixedRec, window.LESSONS_DATA[fixed]);
+        const goBtnLabel = fixedProg.state === 'doing'
+            ? ('▶️ Làm tiếp bài đang dở (' + fixedProg.doneSteps + '/' + fixedProg.totalSteps + ')')
+            : '🚀 Bắt đầu vượt trạm!';
         const authFields = isStudentLoggedIn
-            ? '<div style="padding:10px 14px; background:#e8f8f5; border-radius:10px; color:#1e8449; font-weight:800; margin-bottom:10px;">👋 Xin chào ' + esc(NAME) + '! Em đã sẵn sàng vượt trạm chưa?</div>'
+            ? '<div style="padding:10px 14px; background:#e8f8f5; border-radius:10px; color:#1e8449; font-weight:800; margin-bottom:10px;">👋 Xin chào ' + esc(NAME) + '! ' + (fixedProg.state === 'doing' ? 'Em đang làm được ' + fixedProg.doneSteps + '/' + fixedProg.totalSteps + ' chặng của bài này.' : 'Em đã sẵn sàng vượt trạm chưa?') + '</div>'
             : '<div class="cols" style="margin-top:10px">' +
                 '<input id="nm" maxlength="40" autocomplete="off" placeholder="👤 Nhập họ và tên..." value="' + esc(NAME) + '" style="margin-bottom:0">' +
                 '<input id="pw" type="password" maxlength="20" placeholder="🔑 Mật khẩu..." value="' + esc(PW) + '" style="margin-bottom:0">' +
@@ -1640,7 +1871,7 @@ function home() {
             '<h2>🔔 Cô giáo giao bài đọc cho em</h2>' +
             '<p class="big">' + esc(lname(fixed)) + '</p>' +
             authFields +
-            '<button id="go" style="margin-top:14px">🚀 Bắt đầu vượt trạm!</button>' +
+            '<button id="go" style="margin-top:14px">' + goBtnLabel + '</button>' +
             (demo ? '<p style="margin-top:16px">' + demo + '</p>' : '') +
         '</div>';
         bindAuthInputs();
@@ -1668,7 +1899,7 @@ function home() {
     }
 
     // 3. ĐÃ ĐĂNG NHẬP -> TỰ CHỌN LỚP & HIỂN THỊ GIAO DIỆN THU GỌN CHIA CỤM (CÁCH 3)
-    const isDoneSafe = k => rs.some(r => userKey(r.name) === userKey(NAME) && r.lid === k && r.status === 'Hoàn thành');
+    const findUserRecord = k => rs.find(r => userKey(r.name) === userKey(NAME) && r.lid === k);
 
     const activeGrades = GRADES.filter(g => Object.values(window.LESSONS_DATA).some(l => l.grade === g));
     if (!GR || !activeGrades.includes(GR)) {
@@ -1688,13 +1919,20 @@ function home() {
     availableBooks.forEach(b => {
         const ls = allGradeKeys.filter(k => (window.LESSONS_DATA[k].book || 'sgk') === b);
         ls.forEach((k, idx) => {
+            const lessonData = window.LESSONS_DATA[k];
+            const rec = findUserRecord(k);
+            const progInfo = getRecordProgressInfo(rec, lessonData);
             orderedLessons.push({
                 k,
-                data: window.LESSONS_DATA[k],
+                data: lessonData,
                 book: b,
                 idxInBook: idx + 1,
-                done: isDoneSafe(k),
-                searchKey: stripVN(window.LESSONS_DATA[k].title)
+                state: progInfo.state,
+                done: progInfo.state === 'done',
+                doing: progInfo.state === 'doing',
+                doneSteps: progInfo.doneSteps,
+                totalSteps: progInfo.totalSteps,
+                searchKey: stripVN(lessonData.title)
             });
         });
     });
@@ -1707,7 +1945,9 @@ function home() {
 
     const totalLessonsInGrade = orderedLessons.length;
     const totalDoneInGrade = orderedLessons.filter(x => x.done).length;
-    const nextLesson = orderedLessons.find(x => !x.done);
+    const totalDoingInGrade = orderedLessons.filter(x => x.doing).length;
+    const doingLesson = orderedLessons.find(x => x.doing);
+    const nextLesson = doingLesson || orderedLessons.find(x => !x.done);
     const shortBookName = b => b === 'sgk' ? 'SGK' : b === 'vm' ? 'Văn mẫu' : b === 'ot1' ? 'Ôn tập HK1' : (BOOKS[b] || 'Sách');
 
     // Thanh chọn lớp gọn 1 hàng
@@ -1725,16 +1965,21 @@ function home() {
         '</div>' +
     '</div>';
 
-    // Thẻ gợi ý Học tiếp ngay (1 chạm vào bài chưa hoàn thành đầu tiên)
+    // Thẻ gợi ý Học tiếp ngay (ưu tiên bài đang làm dở trước, sau đó đến bài chưa học đầu tiên)
     let nextBannerHTML = '';
     if (nextLesson) {
-        nextBannerHTML = '<div class="next-banner">' +
+        const isResuming = nextLesson.doing;
+        const bannerTag = isResuming
+            ? ('⏳ Làm tiếp bài đang dở (' + (nextLesson.doneSteps > 0 ? 'Đã xong ' : 'Đang làm ') + nextLesson.doneSteps + '/' + nextLesson.totalSteps + ')')
+            : '⚡ Học tiếp ngay (Bài chưa hoàn thành)';
+        const doingMetaExtra = totalDoingInGrade > 0 ? (' · ' + totalDoingInGrade + ' bài đang làm dở') : '';
+        nextBannerHTML = '<div class="next-banner ' + (isResuming ? 'has-doing' : '') + '">' +
             '<div class="next-info">' +
-                '<span class="next-tag">⚡ Học tiếp ngay (Bài chưa hoàn thành)</span>' +
+                '<span class="next-tag">' + bannerTag + '</span>' +
                 '<span class="next-title">Bài ' + nextLesson.idxInBook + '. ' + esc(nextLesson.data.title) + '</span>' +
-                '<span class="next-meta">' + (ICON[nextLesson.book] || '📚') + ' ' + esc(BOOKS[nextLesson.book] || 'Sách') + ' · ' + nextLesson.data.stations.length + ' trạm' + (nextLesson.data.isPoem ? ' · Thơ' : '') + ' · Tiến độ Lớp ' + GR + ': ' + totalDoneInGrade + '/' + totalLessonsInGrade + ' bài</span>' +
+                '<span class="next-meta">' + (ICON[nextLesson.book] || '📚') + ' ' + esc(BOOKS[nextLesson.book] || 'Sách') + ' · ' + nextLesson.totalSteps + ' trạm' + (nextLesson.data.isPoem ? ' · Thơ' : '') + ' · Tiến độ Lớp ' + GR + ': ' + totalDoneInGrade + '/' + totalLessonsInGrade + ' bài' + doingMetaExtra + '</span>' +
             '</div>' +
-            '<button type="button" id="btn-go-next" class="btn-next-go" data-k="' + esc(nextLesson.k) + '">🚀 Vào học luôn</button>' +
+            '<button type="button" id="btn-go-next" class="btn-next-go" data-k="' + esc(nextLesson.k) + '">' + (isResuming ? '▶️ Làm tiếp ngay' : '🚀 Vào học luôn') + '</button>' +
         '</div>';
     } else if (totalLessonsInGrade > 0) {
         nextBannerHTML = '<div class="next-banner all-done">' +
@@ -1836,9 +2081,10 @@ function home() {
 
         if (!isOpen) return;
 
-        // 2. Bộ lọc trạng thái (Tất cả / Chưa học / Đã xong)
+        // 2. Bộ lọc trạng thái (Tất cả / Đang làm / Chưa xong / Đã xong)
         const inTab = ACTIVE_BOOK === 'all' ? orderedLessons : orderedLessons.filter(x => x.book === ACTIVE_BOOK);
         const cAll = inTab.length;
+        const cDoing = inTab.filter(x => x.doing).length;
         const cTodo = inTab.filter(x => !x.done).length;
         const cDone = inTab.filter(x => x.done).length;
 
@@ -1846,7 +2092,10 @@ function home() {
         if (filterWrap) {
             filterWrap.innerHTML =
                 '<button type="button" class="filter-pill ' + (ACTIVE_FILTER === 'all' ? 'active' : '') + '" data-f="all">Tất cả (' + cAll + ')</button>' +
-                '<button type="button" class="filter-pill todo ' + (ACTIVE_FILTER === 'todo' ? 'active' : '') + '" data-f="todo">🔥 Chưa học (' + cTodo + ')</button>' +
+                (cDoing > 0 || ACTIVE_FILTER === 'doing'
+                    ? '<button type="button" class="filter-pill doing ' + (ACTIVE_FILTER === 'doing' ? 'active' : '') + '" data-f="doing">⏳ Đang làm (' + cDoing + ')</button>'
+                    : '') +
+                '<button type="button" class="filter-pill todo ' + (ACTIVE_FILTER === 'todo' ? 'active' : '') + '" data-f="todo">🔥 Chưa xong (' + cTodo + ')</button>' +
                 '<button type="button" class="filter-pill done ' + (ACTIVE_FILTER === 'done' ? 'active' : '') + '" data-f="done">✅ Đã xong (' + cDone + ')</button>';
 
             filterWrap.querySelectorAll('.filter-pill').forEach(fp => {
@@ -1861,6 +2110,7 @@ function home() {
         // 3. Lọc theo trạng thái + từ khóa tìm kiếm
         const q = stripVN(SEARCH_QUERY.trim());
         const filtered = inTab.filter(item => {
+            if (ACTIVE_FILTER === 'doing' && !item.doing) return false;
             if (ACTIVE_FILTER === 'todo' && item.done) return false;
             if (ACTIVE_FILTER === 'done' && !item.done) return false;
             if (q && !item.searchKey.includes(q)) return false;
@@ -1944,14 +2194,21 @@ function home() {
         gridWrap.innerHTML = '<div class="lesson-grid">' +
             pageItems.map(item => {
                 const bookPrefix = ACTIVE_BOOK === 'all' ? ((ICON[item.book] || '📚') + ' ' + shortBookName(item.book) + ' · ') : '';
-                return '<button type="button" class="lesson-card ' + (item.done ? 'is-done' : '') + '" data-k="' + esc(item.k) + '">' +
+                const cardCls = item.done ? 'is-done' : item.doing ? 'is-doing' : '';
+                const badgeCls = item.done ? 'done' : item.doing ? 'doing' : 'todo';
+                const badgeTxt = item.done
+                    ? '✓ Đã xong'
+                    : item.doing
+                        ? formatDoingBadgeText(item.doneSteps, item.totalSteps)
+                        : '👉 Vào đọc';
+                return '<button type="button" class="lesson-card ' + cardCls + '" data-k="' + esc(item.k) + '">' +
                     '<div class="lc-top">' +
                         '<span class="lc-num">' + item.idxInBook + '</span>' +
                         '<span class="lc-title">' + esc(item.data.title) + '</span>' +
                     '</div>' +
                     '<div class="lc-bottom">' +
-                        '<span class="lc-meta">' + bookPrefix + item.data.stations.length + ' trạm' + (item.data.isPoem ? ' · Thơ' : '') + '</span>' +
-                        '<span class="lc-badge ' + (item.done ? 'done' : 'todo') + '">' + (item.done ? '✓ Đã xong' : '👉 Vào đọc') + '</span>' +
+                        '<span class="lc-meta">' + bookPrefix + item.totalSteps + ' trạm' + (item.data.isPoem ? ' · Thơ' : '') + '</span>' +
+                        '<span class="lc-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
                     '</div>' +
                 '</button>';
             }).join('') +
@@ -2149,8 +2406,110 @@ function verifyStudentAuth(onSuccess, onFail) {
 function begin(k) {
     DEMO = $('#dm') ? $('#dm').checked : DEMO;
     const startNow = () => {
-        S = { name: NAME, lid: k, i: 0, secs: 0, ok: 0, tot: 0, rush: 0, mic: null, done: false, words: [], essays: [], date: new Date().toLocaleDateString('vi-VN') };
-        upsert();
+        stopActiveMic();
+        const lesson = window.LESSONS_DATA && window.LESSONS_DATA[k];
+        if (!lesson) return;
+        const n = lesson.stations.length;
+        const rs = load();
+        const prev = rs.find(x => userKey(x.name) === userKey(NAME) && x.lid === k);
+
+        // KHÔI PHỤC TIẾN ĐỘ NẾU BÀI ĐANG LÀM DỞ (chưa 'Hoàn thành')
+        if (prev && prev.status !== 'Hoàn thành' && (prev.prog || (prev.tot || 0) > 0 || (prev.ok || 0) > 0)) {
+            let passed = [];
+            let firstOkMap = {};
+            let writeScores = {};
+            let resumeIdx = 0;
+            let resumeRound = 1;
+
+            if (prev.prog && typeof prev.prog === 'object') {
+                passed = decodeBoolArr(prev.prog.p, n);
+                firstOkMap = decodeBoolMap(prev.prog.f, n);
+                writeScores = decodeScoreMap(prev.prog.ws);
+                resumeIdx = typeof prev.prog.i === 'number' ? prev.prog.i : 0;
+                resumeRound = prev.prog.round || 1;
+            } else {
+                // Tương thích dữ liệu cũ trước khi có trường prog
+                const legacyOk = Math.min(n, Number(prev.ok) || 0);
+                for (let j = 0; j < legacyOk; j++) {
+                    passed[j] = true;
+                    firstOkMap[j] = true;
+                }
+                resumeIdx = legacyOk;
+            }
+
+            const allStationsPassed = n > 0 && Array.from({ length: n }, (_, idx) => passed[idx] === true).every(Boolean);
+            if (allStationsPassed) {
+                resumeIdx = n;
+            } else if (resumeIdx < 0 || resumeIdx >= n || passed[resumeIdx] === true) {
+                let unvisited = -1;
+                for (let j = 0; j < n; j++) {
+                    if (passed[j] === undefined) { unvisited = j; break; }
+                }
+                if (unvisited > -1 && resumeRound <= 1) {
+                    resumeIdx = unvisited;
+                } else {
+                    const firstNotPassed = Array.from({ length: n }, (_, j) => j).find(j => passed[j] !== true);
+                    resumeIdx = firstNotPassed !== undefined ? firstNotPassed : 0;
+                    if (unvisited === -1 && resumeRound < 2) resumeRound = 2;
+                }
+            }
+
+            const restoredEssays = Object.keys(writeScores).map(idxStr => {
+                const stIdx = +idxStr;
+                const stObj = lesson.stations[stIdx];
+                return {
+                    station: stIdx + 1,
+                    q: stObj ? stObj.q : ('Câu ' + (stIdx + 1)),
+                    score10: writeScores[idxStr]
+                };
+            });
+
+            S = {
+                name: NAME,
+                lid: k,
+                i: resumeIdx,
+                round: resumeRound,
+                passed: passed,
+                firstOkMap: firstOkMap,
+                writeScores: writeScores,
+                secs: Number(prev.secs) || 0,
+                ok: Number(prev.ok) || 0,
+                tot: Number(prev.tot) || 0,
+                rush: Number(prev.rush) || 0,
+                mic: prev.mic !== undefined ? prev.mic : null,
+                done: false,
+                words: Array.isArray(prev.words) ? [...prev.words] : [],
+                essays: restoredEssays,
+                date: prev.date || new Date().toLocaleDateString('vi-VN')
+            };
+
+            if (S.i >= n) {
+                lesson.mic ? micStep() : finish();
+            } else {
+                station();
+            }
+            return;
+        }
+
+        // BẮT ĐẦU MỚI (hoặc mở ôn lại bài đã hoàn thành)
+        S = {
+            name: NAME,
+            lid: k,
+            i: 0,
+            round: 1,
+            passed: [],
+            firstOkMap: {},
+            writeScores: {},
+            secs: 0,
+            ok: 0,
+            tot: 0,
+            rush: 0,
+            mic: null,
+            done: false,
+            words: [],
+            essays: [],
+            date: new Date().toLocaleDateString('vi-VN')
+        };
         station();
     };
     if (isStudentLoggedIn && NAME) {
@@ -2207,6 +2566,10 @@ function finishStation(firstOk) {
         if (failedStations.length === 0) {
             // Tất cả các trạm đều đã vượt qua với 1 lần chọn đúng duy nhất -> Mở khóa Trạm Đọc To (hoặc Hoàn thành)
             S.i = n;
+            if (!L().mic) {
+                S.score10 = calcSessionScore10(S);
+                S.done = true;
+            }
             upsert();
             $('#act').innerHTML = '<div class="msg ok" style="font-size:22px;text-align:center">🎉 Xuất sắc! Em đã vượt qua tất cả các trạm với 1 lần chọn đúng duy nhất!</div>' +
                 '<div style="text-align:center"><button id="nx">' + (L().mic ? 'Đến trạm Đọc To 🎤' : 'Nhận Phiếu Kết Quả ⭐') + '</button></div>';
@@ -2296,7 +2659,14 @@ function station() {
         '<div id="rd" class="read ' + (isPoem ? 'is-poem' : '') + '"></div>' +
         glossaryHTML +
         '<div id="act"></div>' +
+    '</div>' +
+    '<div class="leave-lesson-wrap">' +
+        '<button type="button" id="btn-other-lesson" class="btn-other-lesson">📚 Làm bài khác</button>' +
     '</div>';
+
+    if ($('#btn-other-lesson')) {
+        $('#btn-other-lesson').onclick = () => leaveCurrentLesson(true);
+    }
 
     if ($('#note-head')) {
         $('#note-head').onclick = () => {
@@ -3142,6 +3512,7 @@ function station() {
                     retryBtn.textContent = sc10 < 5 ? '✏️ Bổ sung / Sửa lại bài viết' : '✏️ Sửa lại để nâng điểm';
                     retryBtn.style.cssText = 'background:#f39c12; color:#fff; border:none; padding:12px 20px; border-radius:12px; font-weight:900; font-size:16px; cursor:pointer; box-shadow:0 4px 0 #d68910;';
                     retryBtn.onclick = () => {
+                        if (S) delete S._pendingWrite;
                         ta.readOnly = false;
                         ta.focus();
                         scoreWrap.innerHTML = '';
@@ -3160,11 +3531,15 @@ function station() {
                 }
 
                 if (sc10 >= 5) {
+                    if (S) {
+                        S._pendingWrite = { idx: S.i, sc10: sc10, q: st.q, pickedWords: pickedWords || [] };
+                    }
                     playSound(sc10 >= 9 ? 'victory' : 'success');
                     const nextBtn = document.createElement('button');
                     nextBtn.textContent = 'Tiếp tục trạm sau ➜';
                     nextBtn.style.cssText = 'background:#1fae6b; color:#fff; border:none; padding:12px 24px; border-radius:12px; font-weight:900; font-size:17px; cursor:pointer; box-shadow:0 4px 0 #148f54;';
                     nextBtn.onclick = () => {
+                        if (S) delete S._pendingWrite;
                         if (!S.writeScores) S.writeScores = {};
                         S.writeScores[S.i] = sc10;
                         // Giữ tạm trong bộ nhớ phiên trình duyệt (KHÔNG đẩy lên Firebase) để học sinh in PDF nếu muốn
@@ -3260,6 +3635,7 @@ function station() {
 
 /* ===== ĐỌC TO BẰNG MICRO ===== */
 function micStep() {
+    stopActiveMic();
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     app.innerHTML = '<div class="card">' +
         trail() +
@@ -3283,7 +3659,14 @@ function micStep() {
 
             '<button id="pr" style="background:#fff;border:2px solid var(--ln);box-shadow:none;cursor:pointer;padding:10px 15px;border-radius:10px;">👨‍👩‍👧 Con đã đọc to cho bố/mẹ nghe (Phụ huynh xác nhận)</button>' +
         '</div>' +
+    '</div>' +
+    '<div class="leave-lesson-wrap">' +
+        '<button type="button" id="btn-other-lesson" class="btn-other-lesson">📚 Làm bài khác</button>' +
     '</div>';
+
+    if ($('#btn-other-lesson')) {
+        $('#btn-other-lesson').onclick = () => leaveCurrentLesson(true);
+    }
 
     let micContentHTML = '';
     if (L().isPoem && (L().mic.includes('\n') || L().mic.includes('//'))) {
@@ -3327,6 +3710,21 @@ function micStep() {
     let r = null;
     let finalProcessed = false;
     let manualStop = false; // Cờ kiểm tra học sinh chủ động bấm nút Dừng
+    let micFinishTimer = null;
+
+    activeMicCleanup = () => {
+        manualStop = true;
+        finalProcessed = true;
+        isRecording = false;
+        if (micFinishTimer) {
+            clearTimeout(micFinishTimer);
+            micFinishTimer = null;
+        }
+        if (r) {
+            try { r.abort(); } catch (e) {}
+            r = null;
+        }
+    };
     
     function fireConfettiStream() {
         const duration = 2000;
@@ -3392,7 +3790,7 @@ function micStep() {
                 fireConfettiStream();
 
                 // ĐỢI 3 GIÂY CHO HỌC SINH TẬN HƯỞNG TRƯỚC KHI CHUYỂN TRANG
-                setTimeout(finish, 3000);
+                micFinishTimer = setTimeout(finish, 3000);
             } else {
                 ms.className = 'msg bad';
                 ms.innerHTML = '😅 Máy nghe được: <br><i style="font-weight:normal; color:#2c3e50">"' + esc(fullTranscript) + '"</i><br>Độ chính xác: <b>' + p + '%</b>. Em thử bấm đọc lại to và chậm hơn nhé!';
@@ -3548,6 +3946,7 @@ function micStep() {
 }
 
 function finish() {
+    stopActiveMic();
     S.score10 = calcSessionScore10(S);
     S.done = true; upsert();
     const r = S.tot ? S.ok / S.tot : 0;
@@ -3880,26 +4279,121 @@ function teacher() {
     };
 }
 
-function goHome() {
-    // Nếu đang làm dở bài mới (chưa từng hoàn thành và đã vượt qua Trạm 1) thì hỏi nhẹ để tránh mất công
-    if (S && !S.done && S.i > 0) {
-        const rs = load();
-        const alreadyDone = rs.some(r => userKey(r.name) === userKey(S.name) && r.lid === S.lid && r.status === 'Hoàn thành');
-        if (!alreadyDone && !confirm('Em đang làm dở bài đọc. Quay về Trang chủ để chọn bài khác nhé?')) {
-            return;
+function commitPendingWriteIfAny() {
+    if (!S || S.done || !S._pendingWrite || !L()) return;
+    const pw = S._pendingWrite;
+    delete S._pendingWrite;
+    const idx = pw.idx;
+    const n = L().stations.length;
+    if (idx < 0 || idx >= n) return;
+    if (!S.passed) S.passed = [];
+    if (!S.firstOkMap) S.firstOkMap = {};
+    if (!S.writeScores) S.writeScores = {};
+    S.writeScores[idx] = pw.sc10;
+    if (Array.isArray(pw.pickedWords)) {
+        pw.pickedWords.forEach(w => { if (w && !S.words.includes(w)) S.words.push(w); });
+    }
+    if (S.passed[idx] === undefined) {
+        S.firstOkMap[idx] = true;
+        S.tot++;
+        S.ok++;
+    }
+    S.passed[idx] = true;
+    let nextIdx = -1;
+    for (let j = idx + 1; j < n; j++) {
+        if (S.passed[j] !== true) { nextIdx = j; break; }
+    }
+    if (nextIdx > -1) {
+        S.i = nextIdx;
+    } else {
+        const firstRetry = S.passed.findIndex(v => v !== true);
+        if (firstRetry > -1 && countPassedStations(S.passed, n) < n) {
+            S.round = (S.round || 1) + 1;
+            S.i = firstRetry;
+        } else {
+            S.i = n;
         }
     }
+}
+
+function leaveCurrentLesson(expandPicker) {
+    let leavingLid = null;
+    let leavingBook = null;
+
+    if (S && !S.done && L()) {
+        commitPendingWriteIfAny();
+        leavingLid = S.lid;
+        leavingBook = L().book || 'sgk';
+        const rs = load();
+        const alreadyDone = rs.some(r => userKey(r.name) === userKey(S.name) && r.lid === S.lid && r.status === 'Hoàn thành');
+
+        // Nếu bài không có Mic và vừa tự chốt xong trạm cuối cùng (100% trạm đã qua) -> đánh dấu Hoàn thành luôn
+        const n = L().stations.length;
+        if (!L().mic && countPassedStations(S.passed, n) === n && n > 0) {
+            S.score10 = calcSessionScore10(S);
+            S.done = true;
+            upsert();
+        } else if (!alreadyDone) {
+            const { doneSteps, totalSteps } = getSessionProgressCounts(S);
+            const msg = '⚠️ Bạn chưa làm xong bài (đã xong ' + doneSteps + '/' + totalSteps + ').\n' +
+                'Hệ thống sẽ lưu tiến độ để lần sau làm tiếp.\n\n' +
+                'Bạn muốn ra làm bài khác không?';
+            if (!confirm(msg)) {
+                return;
+            }
+            upsert();
+        } else if (S.i > 0) {
+            if (!confirm('Em đang ôn lại bài đã hoàn thành. Quay ra để chọn bài khác nhé?')) {
+                return;
+            }
+        }
+    }
+
+    stopActiveMic();
     clearInterval(iv);
     S = null;
-    LIST_EXPANDED = false;
     SEARCH_QUERY = '';
+
+    if (expandPicker && leavingLid && window.LESSONS_DATA && window.LESSONS_DATA[leavingLid]) {
+        const lObj = window.LESSONS_DATA[leavingLid];
+        GR = lObj.grade || GR;
+        ACTIVE_BOOK = leavingBook || 'sgk';
+        ACTIVE_FILTER = 'all';
+        const sameBookKeys = Object.keys(window.LESSONS_DATA).filter(
+            k => window.LESSONS_DATA[k].grade === GR && (window.LESSONS_DATA[k].book || 'sgk') === ACTIVE_BOOK
+        );
+        const posInBook = sameBookKeys.indexOf(leavingLid);
+        ACTIVE_CLUSTER = posInBook > -1 ? Math.floor(posInBook / CLUSTER_SIZE) : 0;
+        LIST_EXPANDED = true;
+        localStorage.setItem('hv_saved_book', ACTIVE_BOOK);
+    } else {
+        LIST_EXPANDED = false;
+    }
+
     if (location.hash) {
         history.replaceState(null, '', location.pathname + location.search);
     }
     $('#tS').classList.add('on');
     $('#tT').classList.remove('on');
     home();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+function goHome() {
+    leaveCurrentLesson(false);
+}
+
+// Tự động đồng bộ ngầm tiến độ khi học sinh ẩn tab / khóa màn hình điện thoại hoặc đóng trình duyệt (nếu đã làm ít nhất 1 câu)
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && S && !S.done && hasSessionProgress(S)) {
+        upsert();
+    }
+});
+window.addEventListener('beforeunload', () => {
+    if (S && !S.done && hasSessionProgress(S)) {
+        upsert();
+    }
+});
 
 if ($('#btn-hdr-home')) $('#btn-hdr-home').onclick = goHome;
 if ($('#brand-home')) $('#brand-home').onclick = goHome;
@@ -3924,7 +4418,11 @@ if ($('#btn-hdr-cpw')) {
     $('#btn-hdr-cpw').onclick = () => openChangePassModal();
 }
 
-$('#tT').onclick = () => { 
+$('#tT').onclick = () => {
+    if (S && !S.done && hasSessionProgress(S)) {
+        upsert();
+    }
+    stopActiveMic();
     $('#tT').classList.add('on'); 
     $('#tS').classList.remove('on'); 
     if (typeof isAdmin !== 'undefined' && isAdmin) {
