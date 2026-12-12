@@ -4169,6 +4169,108 @@ function logoutStaff() {
     home();
 }
 
+function openTeacherChangePassModal() {
+    if (!STAFF || STAFF.role !== 'teacher') return;
+    const oldModal = $('#tcpw-modal');
+    if (oldModal) oldModal.remove();
+
+    const modal = document.createElement('div');
+    modal.id = 'tcpw-modal';
+    modal.className = 'cpw-modal-bg';
+    modal.innerHTML = '<div class="cpw-modal-card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
+            '<h3 style="margin:0; color:var(--pu);">🔑 Đổi mật khẩu Giáo viên</h3>' +
+            '<button type="button" id="tcpw-close" style="background:none; border:none; font-size:20px; cursor:pointer; color:#7f8c8d; box-shadow:none; padding:2px 8px;">✕</button>' +
+        '</div>' +
+        '<div style="margin-bottom:12px; font-size:14px; color:#555;">Giáo viên: <b>' + esc(STAFF.name) + '</b> (<code style="color:var(--pu);font-weight:800">' + esc(STAFF.user) + '</code>)</div>' +
+        '<input id="tcpw-old" type="password" maxlength="30" placeholder="Mật khẩu hiện tại..." style="margin-bottom:10px;">' +
+        '<input id="tcpw-new" type="password" maxlength="30" placeholder="Mật khẩu mới (từ 3 ký tự)..." style="margin-bottom:10px;">' +
+        '<input id="tcpw-new2" type="password" maxlength="30" placeholder="Nhập lại mật khẩu mới..." style="margin-bottom:10px;">' +
+        '<div id="tcpw-msg" style="font-weight:800; font-size:14px; margin-bottom:12px;"></div>' +
+        '<div style="display:flex; gap:10px; justify-content:flex-end;">' +
+            '<button type="button" id="tcpw-cancel" style="background:#eef2f7; color:#2c3e50; border:none; padding:10px 16px; border-radius:10px; font-weight:800; cursor:pointer; box-shadow:none;">Đóng</button>' +
+            '<button type="button" id="btn-save-tcpw" style="background:var(--pu); color:#fff; border:none; padding:10px 18px; border-radius:10px; font-weight:800; cursor:pointer; box-shadow:0 3px 0 #3a1ea3;">💾 Lưu mật khẩu mới</button>' +
+        '</div>' +
+    '</div>';
+
+    document.body.appendChild(modal);
+    const close = () => modal.remove();
+    modal.onclick = e => { if (e.target === modal) close(); };
+    $('#tcpw-close').onclick = close;
+    $('#tcpw-cancel').onclick = close;
+    $('#tcpw-old').focus();
+    $('#tcpw-new2').onkeypress = e => { if (e.key === 'Enter') $('#btn-save-tcpw').click(); };
+
+    $('#btn-save-tcpw').onclick = () => {
+        const oldP = $('#tcpw-old').value.trim();
+        const newP = $('#tcpw-new').value.trim();
+        const newP2 = $('#tcpw-new2').value.trim();
+        const msgEl = $('#tcpw-msg');
+
+        if (!oldP || !newP || !newP2) {
+            msgEl.style.color = 'var(--bad)';
+            msgEl.textContent = '⚠️ Vui lòng nhập đầy đủ các ô mật khẩu!';
+            return;
+        }
+        if (newP.length < 3) {
+            msgEl.style.color = 'var(--bad)';
+            msgEl.textContent = '⚠️ Mật khẩu mới phải có ít nhất 3 ký tự!';
+            return;
+        }
+        if (newP !== newP2) {
+            msgEl.style.color = 'var(--bad)';
+            msgEl.textContent = '❌ Mật khẩu nhập lại chưa khớp!';
+            playSound('error');
+            return;
+        }
+        if (!db) {
+            msgEl.style.color = 'var(--bad)';
+            msgEl.textContent = '⚠️ Không thể kết nối máy chủ Firebase!';
+            return;
+        }
+
+        const tKey = userKey(STAFF.user);
+        msgEl.style.color = '#7f8c8d';
+        msgEl.textContent = '⏳ Đang kiểm tra...';
+
+        db.ref('hocvan/teachers/' + tKey).once('value').then(snap => {
+            const t = snap.val();
+            if (!t) {
+                msgEl.style.color = 'var(--bad)';
+                msgEl.textContent = '❌ Không tìm thấy tài khoản trên hệ thống!';
+                playSound('error');
+                return;
+            }
+            if (t.locked) {
+                msgEl.style.color = 'var(--bad)';
+                msgEl.textContent = '⛔ Tài khoản đang tạm khóa!';
+                playSound('error');
+                return;
+            }
+            if (String(t.pass) !== String(oldP)) {
+                msgEl.style.color = 'var(--bad)';
+                msgEl.textContent = '❌ Mật khẩu hiện tại không đúng!';
+                playSound('error');
+                return;
+            }
+            db.ref('hocvan/teachers/' + tKey + '/pass').set(newP).then(() => {
+                msgEl.style.color = 'var(--ok)';
+                msgEl.textContent = '✅ Đã đổi mật khẩu thành công!';
+                playSound('success');
+                setTimeout(close, 1200);
+            }).catch(() => {
+                msgEl.style.color = 'var(--bad)';
+                msgEl.textContent = '⚠️ Lỗi khi lưu mật khẩu mới. Vui lòng thử lại!';
+                playSound('error');
+            });
+        }).catch(() => {
+            msgEl.style.color = 'var(--bad)';
+            msgEl.textContent = '⚠️ Lỗi kết nối mạng!';
+            playSound('error');
+        });
+    };
+}
+
 function showLogin() {
     clearInterval(iv);
     app.innerHTML = '<div class="card" style="max-width: 460px; margin: 40px auto; text-align: center;">' +
@@ -4658,11 +4760,18 @@ function teacher() {
         '</div>';
     }
 
+    const teacherCpwBtn = (STAFF && STAFF.role === 'teacher')
+        ? '<button type="button" id="btn-staff-cpw" style="background:#f4f1ff; color:var(--pu); border:2px solid #d1c4e9; padding:7px 14px; border-radius:10px; font-size:14px; font-weight:800; cursor:pointer; box-shadow:none; margin:0;">🔑 Đổi mật khẩu</button>'
+        : '';
+
     app.innerHTML = '<div class="card staff-topbar">' +
         '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
             rolePillHTML +
         '</div>' +
-        '<button type="button" id="btn-staff-logout" class="btn-staff-logout">🚪 Đăng xuất</button>' +
+        '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            teacherCpwBtn +
+            '<button type="button" id="btn-staff-logout" class="btn-staff-logout">🚪 Đăng xuất</button>' +
+        '</div>' +
     '</div>' +
     '<div class="staff-tabs">' +
         tabsList.map(tb => '<button type="button" class="staff-tab ' + (STAFF_TAB === tb.id ? 'active' : '') + '" data-tab="' + tb.id + '">' + tb.label + '</button>').join('') +
@@ -4670,6 +4779,9 @@ function teacher() {
     bodyHTML;
 
     // Gắn sự kiện Thanh Topbar & Chuyển Tab
+    if ($('#btn-staff-cpw')) {
+        $('#btn-staff-cpw').onclick = () => openTeacherChangePassModal();
+    }
     $('#btn-staff-logout').onclick = () => {
         if (confirm('Bạn có muốn đăng xuất khỏi khu vực ' + (isSuperAdmin() ? 'Quản trị viên' : 'Giáo viên') + ' không?')) {
             logoutStaff();
