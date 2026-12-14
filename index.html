@@ -5068,6 +5068,20 @@ function teacher() {
                     '<input type="checkbox" id="cfg-allow-reg" ' + (ALLOW_NEW_REG ? 'checked' : '') + '> Cho phép học sinh mới tự điền tên và kích hoạt bằng mật khẩu gốc này' +
                 '</label>' +
             '</div>' +
+            '<div style="background:#eef6ff; padding:15px; border-radius:12px; border:2px solid #aed6f1; margin-bottom:18px;">' +
+                '<div style="font-weight:900; color:#1b4f72; margin-bottom:8px;">🤖 Cấu hình AI Chấm tự luận & Soát chính tả chuyên sâu (Phương án 3)</div>' +
+                '<div class="cols" style="align-items:end; gap:12px;">' +
+                    '<label style="margin:0">🔗 Đường dẫn Cloudflare Worker AI:' +
+                        '<input id="cfg-ai-url" type="url" placeholder="https://cham-van-ai.xxx.workers.dev" value="' + esc(AI_GRADER_URL) + '" style="margin:6px 0 0 0;">' +
+                    '</label>' +
+                    '<div style="display:flex; gap:10px; align-items:center;">' +
+                        '<button id="btn-save-ai" style="background:#2980b9; color:#fff; padding:12px 18px; border:none; border-radius:10px; font-weight:800; cursor:pointer; box-shadow:none;">💾 Lưu cấu hình AI</button>' +
+                    '</div>' +
+                '</div>' +
+                '<label class="ck" style="margin-top:10px; font-weight:700;">' +
+                    '<input type="checkbox" id="cfg-ai-enabled" ' + (AI_GRADER_ENABLED ? 'checked' : '') + '> Bật chấm chuyên sâu bằng AI (khi tắt hoặc mất mạng hệ thống tự chạy bộ soát lỗi Offline)' +
+                '</label>' +
+            '</div>' +
             '<div style="background:#f8f9fa; padding:14px; border-radius:12px; border:1px solid #dee2e6; margin-bottom:16px;">' +
                 '<div style="font-weight:800; margin-bottom:8px; color:#2c3e50;">➕ Cấp riêng tài khoản cho Học sinh:</div>' +
                 '<div class="cols" style="gap:10px;">' +
@@ -5300,12 +5314,31 @@ function teacher() {
             MASTER_REG_PASS = mp;
             ALLOW_NEW_REG = alw;
             if (db) {
-                db.ref('hocvan/config').set({ masterPass: mp, allowNewReg: alw }).then(() => {
+                db.ref('hocvan/config').update({ masterPass: mp, allowNewReg: alw }).then(() => {
                     playSound('success');
                     $('#btn-save-cfg').textContent = '✅ Đã lưu!';
                     setTimeout(() => { if ($('#btn-save-cfg')) $('#btn-save-cfg').textContent = '💾 Lưu mật khẩu gốc'; }, 1500);
                 });
             }
+        };
+
+        $('#btn-save-ai').onclick = () => {
+            const urlVal = $('#cfg-ai-url').value.trim();
+            const enVal = $('#cfg-ai-enabled').checked;
+            AI_GRADER_URL = urlVal;
+            AI_GRADER_ENABLED = enVal;
+            if (db) {
+                db.ref('hocvan/config').update({ aiUrl: urlVal, aiEnabled: enVal }).then(() => {
+                    playSound('success');
+                    $('#btn-save-ai').textContent = '✅ Đã lưu!';
+                    setTimeout(() => { if ($('#btn-save-ai')) $('#btn-save-ai').textContent = '💾 Lưu cấu hình AI'; }, 1500);
+                });
+            }
+        };
+
+        $('#cfg-ai-enabled').onchange = () => {
+            AI_GRADER_ENABLED = $('#cfg-ai-enabled').checked;
+            if (db) db.ref('hocvan/config/aiEnabled').set(AI_GRADER_ENABLED);
         };
 
         $('#cfg-allow-reg').onchange = () => {
