@@ -3867,9 +3867,9 @@ function station() {
                 const timer = setTimeout(() => controller.abort(), 15000);
                 try {
                     const resp = await fetch(AI_GRADER_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        signal: controller.signal,
+                     method: 'POST',
+                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                     signal: controller.signal,
                         body: JSON.stringify({
                             grade: L() ? L().grade : 4,
                             question: st.q || '',
