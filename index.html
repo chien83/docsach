@@ -21,6 +21,7 @@
         }
     </script>
     <script src="data-snapshot.js"></script>
+    <script src="vi-checker.js"></script>
     
     <style>
         /* CSS BỔ SUNG CHO THƠ CHIA CỘT VÀ TỐI ƯU HIỂN THỊ (GHI ĐÈ CSS CŨ) */
@@ -1335,6 +1336,83 @@
             transform: scale(1.15);
             border-color: var(--pu);
         }
+
+        /* === SOÁT LỖI CHÍNH TẢ & CHẤM CHUYÊN SÂU AI === */
+        .spell-review {
+            margin-top: 12px;
+            padding: 12px 15px;
+            background: #fff9f9;
+            border: 2px solid #f5b7b1;
+            border-radius: 12px;
+            font-size: 16px;
+            line-height: 1.85;
+            color: #2c3e50;
+            white-space: pre-line;
+        }
+        .spell-review-title {
+            font-size: 13.5px;
+            font-weight: 900;
+            color: #c0392b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .spell-err {
+            background: #fdecea;
+            color: #c0392b;
+            font-weight: 900;
+            padding: 1px 4px;
+            border-radius: 4px;
+            text-decoration: underline wavy #e74c3c;
+            text-decoration-thickness: 2px;
+            cursor: help;
+        }
+        .spell-tips {
+            margin: 10px 0 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .spell-tips li {
+            background: #fff;
+            border-left: 4px solid #e74c3c;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2c3e50;
+            line-height: 1.45;
+        }
+        .ai-mode-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            background: #ede7f6;
+            color: var(--pu);
+        }
+        .ai-mode-tag.ai {
+            background: linear-gradient(135deg, #5b3fd6, #2980b9);
+            color: #fff;
+        }
+        .ai-loading-box {
+            margin-top: 14px;
+            padding: 16px;
+            text-align: center;
+            border-radius: 14px;
+            background: #f4f1ff;
+            border: 2px dashed #b39ddb;
+            color: var(--pu);
+            font-weight: 800;
+            font-size: 15px;
+        }
     </style>
 
     <!-- Firebase SDK -->
@@ -1568,6 +1646,8 @@ let TEACHERS_CACHE = {};
 let RESULTS_CACHE = [];
 let MASTER_REG_PASS = '123456'; // Mật khẩu gốc mặc định cho HS mới
 let ALLOW_NEW_REG = true;       // Cho phép HS mới tự điền tên bằng mật khẩu gốc
+let AI_GRADER_URL = '';         // Link Cloudflare Worker chấm văn chuyên sâu (Admin cấu hình)
+let AI_GRADER_ENABLED = false;  // Bật/tắt lớp chấm AI (tắt/lỗi tự chạy Offline)
 
 // Hàm chuẩn hóa Tên học sinh / Tài khoản thành Khóa (Key) an toàn trên Firebase
 const userKey = nameStr => String(nameStr || '')
@@ -1588,14 +1668,16 @@ const store = r => {
 
 // Lắng nghe dữ liệu Realtime từ Firebase
 if (db) {
-    // 1. Đồng bộ Cấu hình mật khẩu gốc
+    // 1. Đồng bộ Cấu hình mật khẩu gốc & AI chấm tự luận
     db.ref('hocvan/config').on('value', snap => {
         const cfg = snap.val();
         if (cfg) {
             if (cfg.masterPass !== undefined) MASTER_REG_PASS = String(cfg.masterPass);
             if (cfg.allowNewReg !== undefined) ALLOW_NEW_REG = !!cfg.allowNewReg;
+            if (cfg.aiUrl !== undefined) AI_GRADER_URL = String(cfg.aiUrl || '').trim();
+            if (cfg.aiEnabled !== undefined) AI_GRADER_ENABLED = !!cfg.aiEnabled;
         } else {
-            db.ref('hocvan/config').set({ masterPass: '123456', allowNewReg: true });
+            db.ref('hocvan/config').set({ masterPass: '123456', allowNewReg: true, aiUrl: '', aiEnabled: false });
         }
     });
 
@@ -2934,7 +3016,7 @@ function triggerCooldown(el, timeSecs, msg) {
     const timeSpan = $('#cd-time');
     $('#cd-msg').textContent = msg;
     overlay.style.display = 'flex';
-    let timeLeft = (S && S.isPreview) ? 1 : T(timeSecs); timeLeft = T(timeSecs);
+    let timeLeft = (S && S.isPreview) ? 1 : T(timeSecs);
     timeSpan.innerText = timeLeft;
     const timer = setInterval(() => {
         timeLeft--;
@@ -3512,20 +3594,6 @@ function station() {
                 .replace(/\s+/g, ' ')
                 .trim();
 
-            const NON_CONTENT_WORDS = new Set([
-                'em', 'tôi', 'mình', 'chúng', 'ta', 'nó', 'họ', 'ấy', 'này', 'đó', 'kia',
-                'và', 'với', 'cùng', 'nhưng', 'mà', 'thì', 'là', 'của', 'ở', 'trong', 'ngoài',
-                'trên', 'dưới', 'cho', 'để', 'vì', 'bởi', 'nên', 'rồi', 'sau', 'khi', 'lúc',
-                'đã', 'đang', 'sẽ', 'vừa', 'mới', 'rất', 'quá', 'lắm', 'hơi', 'khá', 'nhất',
-                'cũng', 'vẫn', 'đều', 'lại', 'còn', 'không', 'chưa', 'chẳng', 'những', 'các',
-                'mọi', 'mỗi', 'một', 'hai', 'ba', 'bốn', 'năm'
-            ]);
-            const COMMON_NOUN_TIME = new Set([
-                'hôm', 'qua', 'nay', 'mai', 'sáng', 'trưa', 'chiều', 'tối', 'tuần', 'tháng',
-                'nhà', 'phòng', 'khách', 'bếp', 'sân', 'trường', 'lớp', 'bàn', 'ghế', 'chổi',
-                'rác', 'thùng', 'khăn', 'nước', 'cơm', 'rau', 'bát', 'đĩa', 'quần', 'áo',
-                'bố', 'mẹ', 'ông', 'bà', 'anh', 'chị', 'cây', 'hoa', 'chiếc', 'cái', 'con'
-            ]);
             const VIVID_MARKERS = [
                 'như', 'tựa', 'giống', 'ông', 'bà', 'bác', 'chú', 'chị', 'cô', 'anh', 'nàng',
                 'thức dậy', 'vươn vai', 'mỉm cười', 'thì thầm', 'dạo chơi', 'nhảy múa', 'vẫy tay',
@@ -3533,11 +3601,14 @@ function station() {
                 'vàng óng', 'xanh biếc', 'đỏ thắm', 'nhanh nhẹn', 'hiền lành', 'chăm chỉ', 'đáng yêu'
             ];
 
-            // Hàm chấm điểm trực tiếp thang điểm 10 cho mọi dạng tự luận
+            // Hàm chấm điểm Offline (Tầng 1 + Tầng 2 + Từ loại ngữ cảnh)
             function evaluateWrite10(rawVal, pickedWords) {
                 const normVal = rawVal.normalize('NFC').trim();
                 const normSpaces = normVal.replace(/\s+/g, ' ').replace(/\s+([.,!?;:])/g, '$1');
                 const items = [];
+                const spellErrors = (mode !== 'exact' && window.ViChecker)
+                    ? window.ViChecker.checkText(normVal)
+                    : [];
 
                 // 1. CHẾ ĐỘ CHẤM CHÍNH XÁC QUY TẮC VIẾT HOA (mode === 'exact')
                 if (mode === 'exact') {
@@ -3556,7 +3627,7 @@ function station() {
                     if (bestScore === 999) {
                         items.push({ label: '✅ Từ ngữ & Chính tả: Đúng và đầy đủ tất cả các tiếng theo yêu cầu.', pts: '4 / 4 đ' });
                         items.push({ label: '✅ Quy tắc viết hoa tên cơ quan, tổ chức: Viết hoa chính xác chữ cái đầu của từng bộ phận.', pts: '6 / 6 đ' });
-                        return { score: 10, items };
+                        return { score: 10, items, spellErrors: [], source: 'offline' };
                     }
 
                     const uWords = uClean.split(/\s+/);
@@ -3570,7 +3641,7 @@ function station() {
                         const total = roundHalf(4 + capPts);
                         items.push({ label: '✅ Từ ngữ: Đã gõ đủ các tiếng của câu.', pts: '4 / 4 đ' });
                         items.push({ label: '⚠️ Quy tắc viết hoa: Cần sửa ' + diffs.length + ' vị trí (' + diffs.join('; ') + ').', pts: fmt10(capPts) + ' / 6 đ' });
-                        return { score: total, items };
+                        return { score: total, items, spellErrors: [], source: 'offline' };
                     }
 
                     const wordSim = sim(bestTarget, uClean);
@@ -3585,7 +3656,7 @@ function station() {
                     const total = Math.min(8.5, roundHalf(contentPts + capPts));
                     items.push({ label: '⚠️ Từ ngữ: Gõ thiếu hoặc sai lệch một số tiếng so với câu gốc.', pts: fmt10(contentPts) + ' / 4 đ' });
                     items.push({ label: '⚠️ Quy tắc viết hoa: Đúng ' + exactHits + '/' + tWords.length + ' tiếng chuẩn chữ hoa/thường.', pts: fmt10(capPts) + ' / 6 đ' });
-                    return { score: total, items };
+                    return { score: total, items, spellErrors: [], source: 'offline' };
                 }
 
                 // 2. CHẤM CÁC DẠNG ĐẶT CÂU, GẠCH CHÂN TỪ, ĐỌC HIỂU & VIẾT VĂN (2.5 + 2.5 + 5.0 = 10 điểm)
@@ -3617,7 +3688,6 @@ function station() {
                         formNotes.push('sau dấu chấm cần viết hoa chữ đầu câu tiếp theo');
                     }
                 }
-                // Phát hiện tên trường / cơ quan chưa viết hoa chữ đầu bộ phận (VD: "trường tiểu học Hữu Nghị")
                 if (/\b(trường tiểu học|ủy ban nhân dân|uỷ ban nhân dân|nhà văn hóa|nhà văn hoá|bệnh viện)\s+\p{Lu}/u.test(normVal)) {
                     formPts -= 0.5;
                     formNotes.push('tên trường/cơ quan nên viết hoa chữ cái đầu từng bộ phận (VD: "Trường Tiểu học ...")');
@@ -3626,11 +3696,17 @@ function station() {
                     formPts = 0.5;
                     formNotes.push('có ký tự lặp bất thường');
                 }
+                if (spellErrors.length > 0) {
+                    const spellPenalty = Math.min(1.5, spellErrors.length * 0.5);
+                    formPts -= spellPenalty;
+                    const errPreview = spellErrors.slice(0, 3).map(e => '"' + e.wrong + '"' + (e.suggest ? ' → "' + e.suggest + '"' : '')).join('; ');
+                    formNotes.push('phát hiện ' + spellErrors.length + ' lỗi chính tả (' + errPreview + ')');
+                }
                 formPts = Math.max(0.5, roundHalf(formPts));
                 items.push({
                     label: formNotes.length === 0
-                        ? '✅ Hình thức & Chính tả câu: Viết hoa đầu câu, dấu câu và quy tắc viết hoa rõ ràng.'
-                        : '💡 Hình thức & Chính tả câu: Lưu ý ' + formNotes.join('; ') + '.',
+                        ? '✅ Hình thức & Chính tả: Viết hoa đầu câu, dấu câu và chính tả chuẩn xác.'
+                        : '⚠️ Hình thức & Chính tả: Cần lưu ý ' + formNotes.join('; ') + '.',
                     pts: fmt10(formPts) + ' / 2.5 đ'
                 });
 
@@ -3650,7 +3726,6 @@ function station() {
                 let contentPts = 0;
 
                 if (mode === 'underline') {
-                    // 2.5đ nội dung đoạn văn + 2.5đ gạch chân từ loại
                     let paraPts = 2.5;
                     if (Array.isArray(st.ideaGroups) && st.ideaGroups.length) {
                         const hitG = st.ideaGroups.filter(g => g.kws.some(kw => low.includes(kw.toLowerCase()))).length;
@@ -3662,14 +3737,11 @@ function station() {
 
                     const need = st.pickCount || 3;
                     const pWords = pickedWords || [];
-                    const badPicks = pWords.filter(w => {
-                        const lw = w.toLowerCase();
-                        if (NON_CONTENT_WORDS.has(lw)) return true;
-                        if (st.posType === 'verb' && COMMON_NOUN_TIME.has(lw)) return true;
-                        return false;
-                    });
-                    const validPickCount = Math.max(0, pWords.length - badPicks.length);
-                    let pickPts = roundHalf(Math.min(1, validPickCount / need) * 2.5 - badPicks.length * 0.5);
+                    const badDetails = window.ViChecker
+                        ? window.ViChecker.checkPickedPos(pWords, st.posType || 'verb', spellErrors)
+                        : [];
+                    const validPickCount = Math.max(0, pWords.length - badDetails.length);
+                    let pickPts = roundHalf(Math.min(1, validPickCount / need) * 2.5 - badDetails.length * 0.5);
                     pickPts = Math.max(0, Math.min(2.5, roundHalf(pickPts)));
 
                     contentPts = roundHalf(paraPts + pickPts);
@@ -3680,8 +3752,8 @@ function station() {
                         pts: fmt10(paraPts) + ' / 2.5 đ'
                     });
                     items.push({
-                        label: badPicks.length
-                            ? '⚠️ Gạch dưới từ loại: Đã chọn ' + pWords.length + ' từ, nhưng từ "' + badPicks.join('", "') + '" chưa đúng từ loại yêu cầu.'
+                        label: badDetails.length
+                            ? '⚠️ Gạch dưới từ loại: Đã chọn ' + pWords.length + ' từ, nhưng cần bỏ ' + badDetails.map(b => '"' + b.word + '" (' + b.why + ')').join(', ') + '.'
                             : (validPickCount >= need
                                 ? '✅ Gạch dưới từ loại: Chọn đúng và đủ ' + validPickCount + ' từ (' + pWords.join(', ') + ').'
                                 : '⚠️ Gạch dưới từ loại: Mới chọn ' + validPickCount + '/' + need + ' từ phù hợp.'),
@@ -3754,12 +3826,10 @@ function station() {
                     }
                 }
                 else {
-                    // mode === 'open' (Đọc hiểu tự luận & Tập làm văn)
                     if (Array.isArray(st.ideaGroups) && st.ideaGroups.length) {
                         const hitG = st.ideaGroups.filter(g => g.kws.some(kw => low.includes(kw.toLowerCase())));
                         const missG = st.ideaGroups.filter(g => !g.kws.some(kw => low.includes(kw.toLowerCase())));
                         let baseRatio = hitG.length / st.ideaGroups.length;
-                        // Nếu học sinh viết đủ dài và diễn đạt bằng từ đồng nghĩa khác ngoài danh sách, vẫn ghi nhận điểm nền công bằng
                         if (hitG.length === 0 && wc >= minWords) baseRatio = 0.5;
                         else if (hitG.length > 0 && baseRatio < 1 && wc >= minWords * 1.2) baseRatio = Math.min(0.9, baseRatio + 0.15);
                         contentPts = roundHalf(baseRatio * 5.0);
@@ -3770,7 +3840,6 @@ function station() {
                             pts: fmt10(contentPts) + ' / 5 đ'
                         });
                     } else {
-                        // Chấm văn miêu tả / tưởng tượng theo độ phong phú từ ngữ gợi tả, nhân hóa, so sánh
                         const vividHits = VIVID_MARKERS.filter(m => low.includes(m)).length;
                         let vPts = wc >= minWords ? 3.5 : roundHalf(wRatio * 3.0);
                         if (vividHits >= 2) vPts += 1.5;
@@ -3786,35 +3855,125 @@ function station() {
                     }
                 }
 
-                return { score: roundHalf(formPts + lenPts + contentPts), items };
+                return { score: roundHalf(formPts + lenPts + contentPts), items, spellErrors, source: 'offline' };
+            }
+
+            // Gọi cầu nối AI chấm chuyên sâu (chỉ chạy khi Admin bật & có URL, lỗi/timeout tự rơi về Offline)
+            async function evaluateWriteWithAI(rawVal, pickedWords, offlineRes) {
+                if (!AI_GRADER_ENABLED || !AI_GRADER_URL || mode === 'exact') {
+                    return offlineRes;
+                }
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 8000);
+                try {
+                    const resp = await fetch(AI_GRADER_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        signal: controller.signal,
+                        body: JSON.stringify({
+                            grade: L() ? L().grade : 4,
+                            question: st.q || '',
+                            mode: mode,
+                            posType: st.posType || '',
+                            pickCount: st.pickCount || 0,
+                            minWords: minWords,
+                            minSentences: minSentences,
+                            studentText: rawVal,
+                            pickedWords: pickedWords || [],
+                            sample: st.sample || ''
+                        })
+                    });
+                    clearTimeout(timer);
+                    if (!resp.ok) return offlineRes;
+                    const data = await resp.json();
+                    if (!data || typeof data.score10 !== 'number') return offlineRes;
+
+                    // Gộp lỗi chính tả từ AI và Offline (không trùng lặp)
+                    const mergedErrors = [...(offlineRes.spellErrors || [])];
+                    const seen = new Set(mergedErrors.map(e => String(e.wrong || '').toLowerCase()));
+                    if (Array.isArray(data.spellingErrors)) {
+                        data.spellingErrors.forEach(ae => {
+                            const key = String(ae.wrong || '').trim().toLowerCase();
+                            if (key && !seen.has(key)) {
+                                seen.add(key);
+                                mergedErrors.push({
+                                    wrong: String(ae.wrong || '').trim(),
+                                    suggest: String(ae.suggest || '').trim(),
+                                    reason: String(ae.reason || 'Lỗi chính tả theo ngữ cảnh.').trim(),
+                                    layer: 3
+                                });
+                            }
+                        });
+                    }
+
+                    const aiItems = (Array.isArray(data.items) && data.items.length)
+                        ? data.items.map(it => ({ label: String(it.label || ''), pts: String(it.pts || '') }))
+                        : offlineRes.items;
+
+                    return {
+                        score: roundHalf(data.score10),
+                        items: aiItems,
+                        spellErrors: mergedErrors,
+                        aiSummary: data.summary ? String(data.summary) : '',
+                        source: 'ai'
+                    };
+                } catch (e) {
+                    clearTimeout(timer);
+                    return offlineRes;
+                }
             }
 
             let pickingPhase = false;
             const pickedSet = new Set();
 
-            function renderScoreResult(rawVal, pickedWords) {
-                const res = evaluateWrite10(rawVal, pickedWords);
+            function paintScoreCard(rawVal, pickedWords, res) {
+                if (!document.body.contains(scoreWrap)) return;
                 const sc10 = res.score;
                 const badgeCls = sc10 >= 9 ? 'excellent' : sc10 >= 7 ? 'good' : sc10 >= 5 ? 'pass' : 'low';
-                const rankTxt = sc10 >= 9 ? '🏆 Xuất sắc! Bài làm rất chuẩn xác!'
+                const rankTxt = res.aiSummary || (
+                    sc10 >= 9 ? '🏆 Xuất sắc! Bài làm rất chuẩn xác!'
                     : sc10 >= 7 ? '🌟 Làm tốt lắm! Bài viết đúng hướng và rõ ý!'
                     : sc10 >= 5 ? '👍 Đạt yêu cầu! Em có thể sửa thêm để đạt điểm cao hơn.'
-                    : '💪 Cần bổ sung thêm! Em hãy đạt từ 5.0/10 điểm để qua trạm nhé.';
+                    : '💪 Cần bổ sung thêm! Em hãy đạt từ 5.0/10 điểm để qua trạm nhé.'
+                );
+                const sourceTag = res.source === 'ai'
+                    ? '<span class="ai-mode-tag ai">✨ Chấm chuyên sâu AI + Chính tả</span>'
+                    : '<span class="ai-mode-tag">⚡ Chấm nhanh & Soát chính tả Offline</span>';
+
+                let spellHTML = '';
+                if (res.spellErrors && res.spellErrors.length > 0 && window.ViChecker) {
+                    const hl = window.ViChecker.highlightErrorsHTML(rawVal, res.spellErrors, esc);
+                    spellHTML = '<div class="spell-review">' +
+                        '<div class="spell-review-title"><span>🖍️ Phát hiện ' + res.spellErrors.length + ' lỗi chính tả trong bài viết của em:</span></div>' +
+                        '<div>' + hl + '</div>' +
+                        '<ul class="spell-tips">' +
+                            res.spellErrors.map(e =>
+                                '<li><b>"' + esc(e.wrong) + '"</b>' +
+                                (e.suggest ? ' ➜ sửa thành <b style="color:#1e8449;">"' + esc(e.suggest) + '"</b>' : '') +
+                                (e.reason ? ' · <span style="color:#5d6d7e;">' + esc(e.reason) + '</span>' : '') +
+                                '</li>'
+                            ).join('') +
+                        '</ul>' +
+                    '</div>';
+                }
 
                 scoreWrap.innerHTML = '<div class="score10-box">' +
                     '<div class="score10-top">' +
                         '<div>' +
-                            '<div style="font-size:13px;font-weight:800;color:#7f8c8d;text-transform:uppercase;">Kết quả chấm trực tiếp trên web</div>' +
-                            '<div class="score10-rank" style="margin-top:3px;color:#1d2b53;">' + rankTxt + '</div>' +
+                            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                                '<span style="font-size:13px;font-weight:800;color:#7f8c8d;text-transform:uppercase;">Kết quả chấm trực tiếp</span>' +
+                                sourceTag +
+                            '</div>' +
+                            '<div class="score10-rank" style="margin-top:4px;color:#1d2b53;">' + esc(rankTxt) + '</div>' +
                         '</div>' +
                         '<div class="score10-badge ' + badgeCls + '">' + fmt10(sc10) + '<small>/ 10 điểm</small></div>' +
                     '</div>' +
+                    spellHTML +
                     '<ul class="score10-list">' +
                         res.items.map(it => '<li><span>' + esc(it.label) + '</span><span class="score10-pts">' + esc(it.pts) + '</span></li>').join('') +
                     '</ul>' +
                 '</div>';
 
-                // Chỉ hiện đáp án mẫu đối chiếu khi học sinh đã viết đạt từ 5.0/10 trở lên (tránh gõ 1 chữ để chép mẫu)
                 if (st.sample && sc10 >= 5) {
                     sampleWrap.innerHTML = '<div class="write-sample"><b>🌟 Đáp án / Bài mẫu tham khảo để em đối chiếu:</b>\n' + esc(st.sample) + '</div>';
                 } else if (mode === 'exact' && sc10 >= 6.5) {
@@ -3828,9 +3987,9 @@ function station() {
                 const actBox = $('#wr-actions');
                 actBox.innerHTML = '';
 
-                if (sc10 < 10) {
+                if (sc10 < 10 || (res.spellErrors && res.spellErrors.length > 0)) {
                     const retryBtn = document.createElement('button');
-                    retryBtn.textContent = sc10 < 5 ? '✏️ Bổ sung / Sửa lại bài viết' : '✏️ Sửa lại để nâng điểm';
+                    retryBtn.textContent = sc10 < 5 ? '✏️ Bổ sung / Sửa lại bài viết' : '✏️ Sửa lỗi để đạt 10/10 điểm';
                     retryBtn.style.cssText = 'background:#f39c12; color:#fff; border:none; padding:12px 20px; border-radius:12px; font-weight:900; font-size:16px; cursor:pointer; box-shadow:0 4px 0 #d68910;';
                     retryBtn.onclick = () => {
                         if (S) delete S._pendingWrite;
@@ -3863,7 +4022,6 @@ function station() {
                         if (S) delete S._pendingWrite;
                         if (!S.writeScores) S.writeScores = {};
                         S.writeScores[S.i] = sc10;
-                        // Giữ tạm trong bộ nhớ phiên trình duyệt (KHÔNG đẩy lên Firebase) để học sinh in PDF nếu muốn
                         if (!S.essays) S.essays = [];
                         const entry = { q: st.q, text: rawVal, score10: sc10 };
                         if (pickedWords && pickedWords.length) {
@@ -3879,6 +4037,19 @@ function station() {
                 } else {
                     wrong++; S.rush++;
                     playSound('error');
+                }
+            }
+
+            async function renderScoreResult(rawVal, pickedWords) {
+                const offlineRes = evaluateWrite10(rawVal, pickedWords);
+                if (AI_GRADER_ENABLED && AI_GRADER_URL && mode !== 'exact') {
+                    ta.readOnly = true;
+                    $('#wr-actions').innerHTML = '';
+                    scoreWrap.innerHTML = '<div class="ai-loading-box">⏳ Cô giáo AI đang đọc bài và soát lỗi chính tả giúp em...</div>';
+                    const finalRes = await evaluateWriteWithAI(rawVal, pickedWords, offlineRes);
+                    paintScoreCard(rawVal, pickedWords, finalRes);
+                } else {
+                    paintScoreCard(rawVal, pickedWords, offlineRes);
                 }
             }
 
