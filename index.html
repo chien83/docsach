@@ -3864,7 +3864,7 @@ function station() {
                     return offlineRes;
                 }
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 8000);
+                const timer = setTimeout(() => controller.abort(), 15000);
                 try {
                     const resp = await fetch(AI_GRADER_URL, {
                         method: 'POST',
