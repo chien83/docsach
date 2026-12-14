@@ -4045,7 +4045,7 @@ function station() {
                 if (AI_GRADER_ENABLED && AI_GRADER_URL && mode !== 'exact') {
                     ta.readOnly = true;
                     $('#wr-actions').innerHTML = '';
-                    scoreWrap.innerHTML = '<div class="ai-loading-box">⏳ Cô giáo AI đang đọc bài và soát lỗi chính tả giúp em...</div>';
+                    scoreWrap.innerHTML = '<div class="ai-loading-box">⏳ Cô giáo đang đọc bài và soát lỗi chính tả giúp em...</div>';
                     const finalRes = await evaluateWriteWithAI(rawVal, pickedWords, offlineRes);
                     paintScoreCard(rawVal, pickedWords, finalRes);
                 } else {
