@@ -1,13 +1,13 @@
 /* =====================================================================
- * vi-checker.js — Bộ kiểm tra chính tả & từ loại Tiếng Việt Tiểu học
+ * vi-checker.js — Bộ kiểm tra chính tả & từ loại Tiếng Việt Tiểu học (v2)
  * Tầng 1: Luật cấu trúc âm tiết & thanh điệu chuẩn Tiếng Việt
  * Tầng 2: Lỗi chính tả theo ngữ cảnh (s/x, l/n, tr/ch, d/gi/r, hỏi/ngã, c/t)
- * Tầng 3: Nhận diện Danh từ / Động từ / Tính từ kèm ngữ cảnh câu
+ * Tầng 3: Nhận diện Danh từ / Động từ / Tính từ (hỗ trợ từ ghép & đa giỏ)
  * ===================================================================== */
 (function (global) {
     'use strict';
 
-    // 1. Tập hợp toàn bộ vần chuẩn Tiếng Việt (đã bỏ dấu thanh, giữ dấu mũ/móc)
+    // 1. Tập hợp đầy đủ vần chuẩn Tiếng Việt (đã bỏ dấu thanh, giữ dấu mũ/móc)
     const VALID_RHYMES = new Set([
         'a','ac','ach','ai','am','an','ang','anh','ao','ap','at','au','ay',
         'ăc','ăm','ăn','ăng','ăp','ăt',
@@ -17,7 +17,7 @@
         'i','ia','ich','iêc','iêm','iên','iêng','iêp','iêt','iêu','im','in','inh','ip','it','iu',
         'o','oa','oac','oach','oai','oam','oan','oang','oanh','oao','oap','oat','oay',
         'oăc','oăm','oăn','oăng','oăp','oăt',
-        'oc','oe','oec','oem','oen','oeng','oeo','oet','oi','om','on','ong','op','ot',
+        'oc','oe','oec','oem','oen','oeng','oeo','oet','oi','om','on','ong','ooc','oong','op','ot',
         'ô','ôc','ôi','ôm','ôn','ông','ôp','ôt',
         'ơ','ơi','ơm','ơn','ơp','ơt',
         'u','ua','uân','uâng','uât','uây','uc','uê','uêch','uên','uênh','uêt','uêu',
@@ -29,7 +29,9 @@
 
     // Từ mượn / đơn vị phổ biến cấp Tiểu học (không báo lỗi)
     const LOAN_WHITELIST = new Set([
-        'tivi','video','radio','karaoke','piano','internet','email','zalo','km','cm','mm','dm','kg','mg','ml','ok'
+        'tivi','video','radio','karaoke','piano','guitar','violin','internet','wifi',
+        'email','zalo','youtube','google','robot','micro','clip','game','compa','eke','êke',
+        'km','hm','dam','m','dm','cm','mm','kg','hg','dag','g','mg','l','ml','a4','hb','2b','ok'
     ]);
 
     // Bản đồ bỏ dấu thanh (giữ nguyên ă, â, ê, ô, ơ, ư) và xác định loại thanh
@@ -65,7 +67,7 @@
 
     function checkStopCodaTone(rhymeBase, tone) {
         if (/(ch|[ptc])$/.test(rhymeBase)) {
-            return tone === 1 || tone === 5; // vần tắc chỉ đi với thanh sắc hoặc nặng
+            return tone === 1 || tone === 5;
         }
         return true;
     }
@@ -74,14 +76,14 @@
     function validateSyllable(rawToken) {
         const w = String(rawToken || '').normalize('NFC').trim();
         if (!w || /^[\d.,/%°º-]+$/.test(w)) return { ok: true };
-        if (w.includes('-')) return { ok: true }; // bỏ qua tên phiên âm nước ngoài (Xi-ôn-cốp-xki, Ta-nhi-a...)
+        if (w.includes('-')) return { ok: true };
 
         const low = w.toLowerCase();
         if (LOAN_WHITELIST.has(low)) return { ok: true };
 
-        // Chứa chữ cái không thuộc bảng chữ cái Tiếng Việt (f, j, w, z)
+        // Chứa ký tự ngoại lai / gõ sót Telex (f, j, w, z) -> đánh dấu hardTypo chắc chắn sai
         if (/[fjwz]/.test(low)) {
-            return { ok: false, reason: 'Chứa ký tự không có trong tiếng Việt (có thể gõ sót phím Telex).' };
+            return { ok: false, hardTypo: true, reason: 'Chứa ký tự không có trong tiếng Việt (có thể gõ sót phím Telex).' };
         }
         if (/[^a-zàáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/.test(low)) {
             return { ok: true };
@@ -89,13 +91,13 @@
 
         const { base, tone, toneCount } = analyzeTones(low);
         if (toneCount > 1) {
-            return { ok: false, reason: 'Một tiếng chỉ được có tối đa 1 dấu thanh.' };
+            return { ok: false, hardTypo: true, reason: 'Một tiếng chỉ được có tối đa 1 dấu thanh.' };
         }
 
         // Trường hợp phụ âm đầu đặc biệt: gi
         if (base.startsWith('gi') && base.length >= 2) {
-            const rest1 = base.slice(2); // "giúp" -> "up", "giặt" -> "ăt"
-            const rest2 = base.slice(1); // "gì" -> "i", "giếng" -> "iêng"
+            const rest1 = base.slice(2);
+            const rest2 = base.slice(1);
             const ok1 = rest1 && VALID_RHYMES.has(rest1) && checkStopCodaTone(rest1, tone);
             const ok2 = rest2 && VALID_RHYMES.has(rest2) && checkStopCodaTone(rest2, tone);
             if (ok1 || ok2) return { ok: true };
@@ -104,8 +106,8 @@
 
         // Trường hợp phụ âm đầu đặc biệt: qu
         if (base.startsWith('qu')) {
-            const rest1 = base.slice(2); // "quả" -> "a", "quanh" -> "anh"
-            const rest2 = base.slice(1); // "quýt" -> "uyt", "quỳnh" -> "uynh", "quỵu" -> "uyu"
+            const rest1 = base.slice(2);
+            const rest2 = base.slice(1);
             const ok1 = rest1 && VALID_RHYMES.has(rest1) && checkStopCodaTone(rest1, tone);
             const ok2 = rest2 && VALID_RHYMES.has(rest2) && checkStopCodaTone(rest2, tone);
             if (ok1 || ok2) return { ok: true };
@@ -153,7 +155,6 @@
     }
 
     // 2. Bộ quy tắc chính tả ngữ cảnh phổ biến cấp Tiểu học (Tầng 2)
-    // Cấu trúc: [cụm từ sai (chữ thường), cụm từ đúng, giải thích ngắn cho học sinh]
     const CONTEXT_SPELLING_RULES = [
         // --- Nhầm s / x ---
         ['sách đồ', 'xách đồ', 'Nhầm s/x: "xách" là cầm mang đồ vật, còn "sách" là quyển sách.'],
@@ -166,6 +167,8 @@
         ['sách hàng', 'xách hàng', 'Nhầm s/x: hành động cầm mang là "xách hàng".'],
         ['sách giúp', 'xách giúp', 'Nhầm s/x: hành động cầm mang là "xách giúp".'],
         ['xắp xếp', 'sắp xếp', 'Nhầm s/x: viết đúng là "sắp xếp".'],
+        ['sắp sếp', 'sắp xếp', 'Nhầm s/x: viết đúng là "sắp xếp".'],
+        ['xắp sếp', 'sắp xếp', 'Nhầm s/x: viết đúng là "sắp xếp".'],
         ['xắp sửa', 'sắp sửa', 'Nhầm s/x: viết đúng là "sắp sửa".'],
         ['xạch sẽ', 'sạch sẽ', 'Nhầm s/x: viết đúng là "sạch sẽ".'],
         ['xạch sẻ', 'sạch sẽ', 'Nhầm s/x và hỏi/ngã: viết đúng là "sạch sẽ".'],
@@ -179,6 +182,7 @@
         ['xáng sớm', 'sáng sớm', 'Nhầm s/x: viết đúng là "sáng sớm".'],
         ['xôi nổi', 'sôi nổi', 'Nhầm s/x: viết đúng là "sôi nổi".'],
         ['xinh sống', 'sinh sống', 'Nhầm s/x: viết đúng là "sinh sống".'],
+        ['sinh đẹp', 'xinh đẹp', 'Nhầm s/x: viết đúng là "xinh đẹp".'],
         ['sao xuyến', 'xao xuyến', 'Nhầm s/x: viết đúng là "xao xuyến".'],
         ['sây dựng', 'xây dựng', 'Nhầm s/x: viết đúng là "xây dựng".'],
         ['chia sẽ', 'chia sẻ', 'Nhầm thanh hỏi/ngã: viết đúng là "chia sẻ".'],
@@ -193,6 +197,7 @@
         ['màu sanh', 'màu xanh', 'Nhầm s/x: viết đúng là "màu xanh".'],
         ['sanh biếc', 'xanh biếc', 'Nhầm s/x: viết đúng là "xanh biếc".'],
         ['sanh mướt', 'xanh mướt', 'Nhầm s/x: viết đúng là "xanh mướt".'],
+        ['sanh dương', 'xanh dương', 'Nhầm s/x: viết đúng là "xanh dương".'],
         ['xinh sắn', 'xinh xắn', 'Nhầm s/x: viết đúng là "xinh xắn".'],
         ['sinh xắn', 'xinh xắn', 'Nhầm s/x: viết đúng là "xinh xắn".'],
         ['xẵn sàng', 'sẵn sàng', 'Nhầm s/x: viết đúng là "sẵn sàng".'],
@@ -223,11 +228,16 @@
         ['lước ngọt', 'nước ngọt', 'Nhầm l/n: viết đúng là "nước ngọt".'],
         ['nên lớp', 'lên lớp', 'Nhầm l/n: viết đúng là "lên lớp".'],
         ['đọc nên', 'đọc lên', 'Nhầm l/n: viết đúng là "đọc lên".'],
+        ['nắn lót', 'nắn nót', 'Nhầm l/n: viết đúng là "nắn nót".'],
 
         // --- Nhầm tr / ch ---
         ['trăm chỉ', 'chăm chỉ', 'Nhầm tr/ch: viết đúng là "chăm chỉ".'],
         ['trăm sóc', 'chăm sóc', 'Nhầm tr/ch: viết đúng là "chăm sóc".'],
         ['trăm ngoan', 'chăm ngoan', 'Nhầm tr/ch: viết đúng là "chăm ngoan".'],
+        ['trắc chắn', 'chắc chắn', 'Nhầm tr/ch: viết đúng là "chắc chắn".'],
+        ['bút trì', 'bút chì', 'Nhầm tr/ch: viết đúng là "bút chì".'],
+        ['chình bày', 'trình bày', 'Nhầm tr/ch: viết đúng là "trình bày".'],
+        ['vẽ chanh', 'vẽ tranh', 'Nhầm tr/ch: viết đúng là "vẽ tranh".'],
         ['chồng cây', 'trồng cây', 'Nhầm tr/ch: viết đúng là "trồng cây".'],
         ['chồng hoa', 'trồng hoa', 'Nhầm tr/ch: viết đúng là "trồng hoa".'],
         ['chồng rau', 'trồng rau', 'Nhầm tr/ch: viết đúng là "trồng rau".'],
@@ -255,6 +265,11 @@
         ['quyển chuyện', 'quyển truyện', 'Nhầm tr/ch: viết đúng là "quyển truyện".'],
 
         // --- Nhầm d / gi / r ---
+        ['giang lạc', 'rang lạc', 'Nhầm gi/r: viết đúng là "rang lạc".'],
+        ['giang cơm', 'rang cơm', 'Nhầm gi/r: viết đúng là "rang cơm".'],
+        ['đồ rùng', 'đồ dùng', 'Nhầm d/r: viết đúng là "đồ dùng".'],
+        ['sử rụng', 'sử dụng', 'Nhầm d/r: viết đúng là "sử dụng".'],
+        ['bài dảng', 'bài giảng', 'Nhầm d/gi: viết đúng là "bài giảng".'],
         ['rúp mẹ', 'giúp mẹ', 'Nhầm d/gi/r: viết đúng là "giúp mẹ".'],
         ['dúp mẹ', 'giúp mẹ', 'Nhầm d/gi/r: viết đúng là "giúp mẹ".'],
         ['rúp đỡ', 'giúp đỡ', 'Nhầm d/gi/r: viết đúng là "giúp đỡ".'],
@@ -281,6 +296,7 @@
         ['rễ dàng', 'dễ dàng', 'Nhầm d/gi/r: viết đúng là "dễ dàng".'],
         ['rịu dàng', 'dịu dàng', 'Nhầm d/gi/r: viết đúng là "dịu dàng".'],
         ['dữ gìn', 'giữ gìn', 'Nhầm d/gi/r: viết đúng là "giữ gìn".'],
+        ['giữ rìn', 'giữ gìn', 'Nhầm d/gi/r: viết đúng là "giữ gìn".'],
         ['thời dan', 'thời gian', 'Nhầm d/gi/r: viết đúng là "thời gian".'],
         ['dấc mơ', 'giấc mơ', 'Nhầm d/gi/r: viết đúng là "giấc mơ".'],
         ['dực rỡ', 'rực rỡ', 'Nhầm d/gi/r: viết đúng là "rực rỡ".'],
@@ -289,6 +305,14 @@
         ['ròng sông', 'dòng sông', 'Nhầm d/gi/r: viết đúng là "dòng sông".'],
 
         // --- Nhầm thanh hỏi / ngã ---
+        ['thước kẽ', 'thước kẻ', 'Nhầm hỏi/ngã: viết đúng là "thước kẻ".'],
+        ['kẽ bài', 'kẻ bài', 'Nhầm hỏi/ngã: viết đúng là "kẻ bài".'],
+        ['kẽ vở', 'kẻ vở', 'Nhầm hỏi/ngã: viết đúng là "kẻ vở".'],
+        ['kẽ dòng', 'kẻ dòng', 'Nhầm hỏi/ngã: viết đúng là "kẻ dòng".'],
+        ['đường kẽ', 'đường kẻ', 'Nhầm hỏi/ngã: viết đúng là "đường kẻ".'],
+        ['cẫn thận', 'cẩn thận', 'Nhầm hỏi/ngã: viết đúng là "cẩn thận".'],
+        ['rộng rải', 'rộng rãi', 'Nhầm hỏi/ngã: viết đúng là "rộng rãi".'],
+        ['tỉ mĩ', 'tỉ mỉ', 'Nhầm hỏi/ngã: viết đúng là "tỉ mỉ".'],
         ['nghĩ ngơi', 'nghỉ ngơi', 'Nhầm hỏi/ngã: "nghỉ" (dấu hỏi) là dừng làm việc để thư giãn, còn "nghĩ" là suy nghĩ.'],
         ['nghĩ hè', 'nghỉ hè', 'Nhầm hỏi/ngã: viết đúng là "nghỉ hè".'],
         ['nghĩ học', 'nghỉ học', 'Nhầm hỏi/ngã: viết đúng là "nghỉ học".'],
@@ -311,7 +335,17 @@
         ['nhửng', 'những', 'Nhầm hỏi/ngã: viết đúng là "những".'],
         ['đẹp đẻ', 'đẹp đẽ', 'Nhầm hỏi/ngã: viết đúng là "đẹp đẽ".'],
 
-        // --- Nhầm âm cuối t/c, n/ng ---
+        // --- Nhầm âm cuối / vần ---
+        ['luộc trướng', 'luộc trứng', 'Sai vần ươ/ư: viết đúng là "luộc trứng".'],
+        ['rán trướng', 'rán trứng', 'Sai vần ươ/ư: viết đúng là "rán trứng".'],
+        ['quả trướng', 'quả trứng', 'Sai vần ươ/ư: viết đúng là "quả trứng".'],
+        ['gọn gàn', 'gọn gàng', 'Nhầm âm cuối n/ng: viết đúng là "gọn gàng".'],
+        ['ngay ngắng', 'ngay ngắn', 'Nhầm âm cuối n/ng: viết đúng là "ngay ngắn".'],
+        ['bảo quảng', 'bảo quản', 'Nhầm âm cuối n/ng: viết đúng là "bảo quản".'],
+        ['hộp búc', 'hộp bút', 'Nhầm âm cuối t/c: viết đúng là "hộp bút".'],
+        ['búc chì', 'bút chì', 'Nhầm âm cuối t/c: viết đúng là "bút chì".'],
+        ['búc mực', 'bút mực', 'Nhầm âm cuối t/c: viết đúng là "bút mực".'],
+        ['nổi bận', 'nổi bật', 'Nhầm âm cuối t/n: viết đúng là "nổi bật".'],
         ['nhặc rau', 'nhặt rau', 'Nhầm âm cuối t/c: viết đúng là "nhặt rau".'],
         ['quéc nhà', 'quét nhà', 'Nhầm âm cuối t/c: viết đúng là "quét nhà".'],
         ['giặc quần áo', 'giặt quần áo', 'Nhầm âm cuối t/c: "giặt" (t) mới là làm sạch quần áo.'],
@@ -373,7 +407,8 @@
                     reason: res.reason,
                     start: start,
                     end: end,
-                    layer: 1
+                    layer: 1,
+                    hardTypo: !!res.hardTypo
                 });
             }
         }
@@ -388,7 +423,6 @@
         const esc = escFn || (s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
         if (!errors || !errors.length) return esc(text);
 
-        // Nếu lỗi từ AI không có sẵn start/end -> tự dò vị trí trong văn bản
         const located = [];
         const low = text.toLowerCase();
         errors.forEach(err => {
@@ -418,7 +452,7 @@
         return out;
     }
 
-    // 3. Từ điển Từ loại cấp Tiểu học (Tầng 3 Offline cho trạm gạch dưới)
+    // 3. Từ điển Từ loại cấp Tiểu học (Tầng 3 Offline: hỗ trợ cả từ đơn & từ ghép)
     const FUNCTION_WORDS = new Set([
         'em','tôi','mình','tớ','chúng','ta','nó','họ','ấy','này','đó','kia','ai','gì','nào','đâu',
         'và','với','cùng','nhưng','mà','thì','là','của','ở','trong','ngoài','trên','dưới','trước','sau',
@@ -429,42 +463,128 @@
     ]);
 
     const CLEAR_NOUNS = new Set([
-        'sách','vở','bút','thước','cặp','bảng','phấn','trường','lớp','nhà','phòng','khách','bếp','sân','vườn',
-        'chợ','đường','phố','làng','quê','biển','sông','núi','rừng','đồng','ruộng','ao','hồ','trời','trăng',
-        'sao','mây','gió','nắng','mưa','bão','tuyết','sương','nước','lửa','đất','cát','đá','cây','hoa','lá',
-        'cành','quả','trái','rễ','cỏ','rau','cơm','canh','thịt','cá','trứng','bánh','kẹo','đồ','bàn','ghế',
-        'giường','tủ','cửa','tường','mái','chổi','rác','thùng','khăn','bát','chén','đĩa','đũa','thìa','nồi',
-        'chảo','bình','cốc','ly','tách','ấm','quần','áo','mũ','nón','giày','dép','túi','giỏ','làn','xe',
-        'tàu','thuyền','đò','ông','bà','bố','ba','cha','mẹ','má','anh','chị','bạn','thầy','cô','bác','chú',
-        'con','cái','chiếc','quyển','cuốn','bông','hạt','giọt','chó','cún','mèo','gà','vịt','chim','ong',
-        'bướm','kiến','sâu','vẹt','rùa','voi','hươu','trâu','bò','lợn','thỏ','chuột','hôm','qua','nay',
-        'mai','sáng','trưa','chiều','tối','đêm','ngày','tuần','tháng','chủ','nhật','thứ','mùa','xuân','hạ',
-        'thu','đông','việc','bài','chuyện','truyện','tranh','nhạc','phim','quà','tiền','hàng','món','bữa'
+        'sách','vở','bút','thước','cặp','bảng','phấn','tẩy','gôm','hộp','ngăn','nắp','vỏ','thân','ngòi','mực','chì',
+        'trường','lớp','nhà','phòng','khách','bếp','sân','vườn','chợ','đường','phố','làng','quê','biển','sông','núi',
+        'rừng','đồng','ruộng','ao','hồ','trời','trăng','sao','mây','gió','nắng','mưa','bão','tuyết','sương','nước',
+        'lửa','đất','cát','đá','cây','hoa','lá','cành','quả','trái','rễ','cỏ','rau','cơm','canh','thịt','cá','trứng',
+        'bánh','kẹo','đồ','bàn','ghế','giường','tủ','cửa','tường','mái','chổi','rác','thùng','khăn','bát','chén','đĩa',
+        'đũa','thìa','nồi','chảo','bình','cốc','ly','tách','ấm','quần','áo','mũ','nón','giày','dép','túi','giỏ','làn',
+        'xe','tàu','thuyền','đò','ông','bà','bố','ba','cha','mẹ','má','anh','chị','bạn','thầy','cô','bác','chú',
+        'con','cái','chiếc','quyển','cuốn','bông','hạt','giọt','chó','cún','mèo','gà','vịt','chim','ong','bướm','kiến',
+        'sâu','vẹt','rùa','voi','hươu','trâu','bò','lợn','thỏ','chuột','hôm','qua','nay','mai','sáng','trưa','chiều',
+        'tối','đêm','ngày','tuần','tháng','chủ','nhật','thứ','mùa','xuân','hạ','thu','đông','việc','bài','chuyện',
+        'truyện','tranh','nhạc','phim','quà','tiền','hàng','món','bữa','màu','hình'
     ]);
 
     const CLEAR_VERBS = new Set([
         'đi','chạy','nhảy','múa','hát','đọc','viết','học','làm','giúp','mua','bán','xách','quét','lau','dọn',
-        'rửa','nhặt','lặt','nấu','luộc','rán','chiên','xào','ăn','uống','ngủ','nghỉ','thức','dậy','về','ra',
-        'vào','lên','xuống','ngồi','đứng','nằm','chơi','cười','khóc','nói','kể','hỏi','đáp','gọi','nghe',
-        'nhìn','xem','ngắm','thấy','trồng','tưới','chăm','bón','hái','cắt','gấp','phơi','giặt','xếp','cất',
-        'mang','cầm','nắm','kéo','đẩy','mở','đóng','bật','tắt','vẽ','tô','nặn','dán','ghép','nối','tìm',
-        'kiếm','bắt','giữ','thả','bay','bơi','lội','bò','trèo','leo','trôi','chảy','thổi','rơi','tỏa','nở',
-        'mọc','yêu','thương','quý','mến','thích','nhớ','mong','ước','mơ','nghĩ','hiểu','biết','tin','sợ',
-        'khen','mắng','dặn','khuyên','chào','chia','sẻ','tặng','biếu','đưa','đón','chở','dắt','gửi','nhận',
-        'chuẩn','bị','tham','gia','tập','luyện','ôn','sửa','chữa','bảo','vệ','tạo','xây','dựng','trải'
+        'rửa','nhặt','lặt','nấu','luộc','rán','chiên','xào','rang','ăn','uống','ngủ','nghỉ','thức','dậy','về','ra',
+        'vào','lên','xuống','ngồi','đứng','nằm','chơi','cười','khóc','nói','kể','hỏi','đáp','gọi','nghe','nhìn',
+        'xem','ngắm','thấy','trồng','tưới','chăm','bón','hái','cắt','gấp','phơi','giặt','xếp','cất','đựng','kẻ',
+        'mang','cầm','nắm','kéo','đẩy','mở','đóng','bật','tắt','vẽ','tô','nặn','dán','ghép','nối','tìm','kiếm',
+        'bắt','giữ','thả','bay','bơi','lội','bò','trèo','leo','trôi','chảy','thổi','rơi','tỏa','nở','mọc','yêu',
+        'thương','quý','mến','thích','nhớ','mong','ước','mơ','nghĩ','hiểu','biết','tin','sợ','khen','mắng','dặn',
+        'khuyên','chào','chia','sẻ','tặng','biếu','đưa','đón','chở','dắt','gửi','nhận','dùng','sửa','chữa','đậy'
     ]);
 
     const CLEAR_ADJS = new Set([
         'đẹp','xinh','xấu','tốt','ngoan','hiền','dữ','ác','giỏi','thông','minh','chăm','chỉ','siêng','năng',
         'cần','cù','lười','biếng','dũng','cảm','nhút','nhát','lễ','phép','vui','buồn','hạnh','phúc','sướng',
-        'tự','hào','lo','lắng','to','lớn','nhỏ','bé','cao','thấp','dài','ngắn','rộng','hẹp','dày','mỏng',
-        'nặng','nhẹ','nhanh','chậm','khỏe','khoẻ','yếu','mạnh','mềm','cứng','nóng','lạnh','ấm','mát','khô',
-        'ướt','sạch','sẽ','bẩn','mới','cũ','sáng','tối','trong','đục','ngọt','chua','cay','đắng','mặn','thơm',
-        'đỏ','xanh','vàng','trắng','đen','tím','hồng','nâu','xám','rực','rỡ','lung','linh','mênh','mông',
-        'bao','la','dịu','dàng','nhẹ','nhàng','tươi','tắn','gọn','gàng','cẩn','thận','khéo','léo','ngon','hay'
+        'to','lớn','nhỏ','bé','cao','thấp','dài','ngắn','rộng','hẹp','dày','mỏng','nặng','nhẹ','nhanh','chậm',
+        'khỏe','khoẻ','yếu','mạnh','mềm','cứng','nóng','lạnh','ấm','mát','khô','ướt','sạch','sẽ','bẩn','mới','cũ',
+        'sáng','tối','trong','đục','ngọt','chua','cay','đắng','mặn','thơm','đỏ','xanh','vàng','trắng','đen','tím',
+        'hồng','nâu','xám','ngon','hay','bóng','tròn','vuông','thẳng','cong'
     ]);
 
-    // Kiểm tra các từ học sinh bấm gạch dưới có khớp từ loại yêu cầu không
+    const COMPOUND_NOUNS = new Set([
+        'hộp bút','thước kẻ','bút mực','bút chì','bút máy','bút bi','cục tẩy','cặp sách','sách vở','sách giáo khoa',
+        'đồ dùng','đồ dùng học tập','bàn học','ghế ngồi','ngòi bút','nắp bút','thân bút','vỏ ngoài','hình chữ nhật',
+        'năm học','học sinh','cô giáo','thầy giáo','bố mẹ','gia đình','nhà cửa','phòng khách','bàn ghế','bữa trưa',
+        'bữa cơm','bài học','bài viết','trang vở','quyển vở','quyển sách','chủ nhật','đầu năm'
+    ]);
+
+    const COMPOUND_VERBS = new Set([
+        'sắp xếp','giữ gìn','yêu quý','bảo quản','sử dụng','dọn dẹp','chăm sóc','giúp đỡ','luyện tập','học tập',
+        'nhặt rau','nấu cơm','quét nhà','lau nhà','lau bàn','xách đồ','rửa bát','vẽ tranh','viết bài','kẻ bài',
+        'trình bày','chia sẻ','lắng nghe','trò chuyện','chuẩn bị','tham gia','trang trí','nắp đậy'
+    ]);
+
+    const COMPOUND_ADJS = new Set([
+        'rộng rãi','gọn gàng','xinh xắn','xinh đẹp','nổi bật','cẩn thận','chắc chắn','ngay ngắn','sạch sẽ','sáng bóng',
+        'nhỏ nhắn','vuông vắn','chăm chỉ','dễ thương','tươi đẹp','rực rỡ','lung linh','mềm mại','cứng cáp','dịu dàng',
+        'nhẹ nhàng','xanh dương','xanh biếc','xanh lá','vàng óng','đỏ thắm','trắng muốt','thông minh','hiền lành',
+        'đáng yêu','thân thiết','gần gũi','nắn nót','tỉ mỉ'
+    ]);
+
+    const MIXED_COLOR_PHRASES = new Set([
+        'màu vàng','màu xanh','màu đỏ','màu trắng','màu đen','màu tím','màu hồng','màu nâu','màu xám','màu cam'
+    ]);
+
+    function classifyPhrase(rawPhrase, targetPos, wrongSpellWords) {
+        const clean = String(rawPhrase || '').normalize('NFC').trim().replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
+        const low = clean.toLowerCase().replace(/\s+/g, ' ');
+        if (!low) return null;
+
+        const parts = low.split(' ');
+
+        // Kiểm tra cụm dễ nhầm 2 từ loại đứng sát nhau ("màu vàng" = danh từ "màu" + tính từ "vàng")
+        if (MIXED_COLOR_PHRASES.has(low)) {
+            if (targetPos === 'adj') {
+                return 'cụm gồm danh từ "màu" và tính từ "' + parts[1] + '" (chỉ nên chọn "' + parts[1] + '")';
+            }
+            if (targetPos === 'verb') {
+                return 'không phải động từ';
+            }
+            return null;
+        }
+
+        // Từ ghép / từ láy nhiều tiếng
+        if (parts.length > 1) {
+            if (parts.every(p => FUNCTION_WORDS.has(p))) {
+                return 'là từ nối / đại từ / phó từ';
+            }
+            if (targetPos === 'noun') {
+                if (COMPOUND_NOUNS.has(low)) return null;
+                if (COMPOUND_VERBS.has(low)) return 'là động từ';
+                if (COMPOUND_ADJS.has(low)) return 'là tính từ';
+                return null;
+            }
+            if (targetPos === 'verb') {
+                if (COMPOUND_VERBS.has(low)) return null;
+                if (COMPOUND_NOUNS.has(low)) return 'là danh từ';
+                if (COMPOUND_ADJS.has(low)) return 'là tính từ';
+                return null;
+            }
+            if (targetPos === 'adj') {
+                if (COMPOUND_ADJS.has(low)) return null;
+                if (COMPOUND_NOUNS.has(low)) return 'là danh từ';
+                if (COMPOUND_VERBS.has(low)) return 'là động từ';
+                return null;
+            }
+            return null;
+        }
+
+        // Từ đơn 1 tiếng
+        const lw = parts[0];
+        if (FUNCTION_WORDS.has(lw)) {
+            return 'là từ nối / đại từ / phó từ';
+        }
+        const spellNote = wrongSpellWords.has(lw) ? ' (đang viết sai chính tả)' : '';
+
+        if (targetPos === 'verb') {
+            if (CLEAR_NOUNS.has(lw) && !CLEAR_VERBS.has(lw)) return 'là danh từ' + spellNote;
+            if (CLEAR_ADJS.has(lw) && !CLEAR_VERBS.has(lw)) return 'là tính từ' + spellNote;
+        } else if (targetPos === 'noun') {
+            if (CLEAR_VERBS.has(lw) && !CLEAR_NOUNS.has(lw)) return 'là động từ' + spellNote;
+            if (CLEAR_ADJS.has(lw) && !CLEAR_NOUNS.has(lw)) return 'là tính từ' + spellNote;
+        } else if (targetPos === 'adj') {
+            if (CLEAR_NOUNS.has(lw) && !CLEAR_ADJS.has(lw)) return 'là danh từ' + spellNote;
+            if (CLEAR_VERBS.has(lw) && !CLEAR_ADJS.has(lw)) return 'là động từ' + spellNote;
+        }
+        return null;
+    }
+
+    // Kiểm tra chế độ 1 từ loại (tương thích ngược)
     function checkPickedPos(pickedWords, posType, spellErrors) {
         const wrongSpellWords = new Set();
         (spellErrors || []).forEach(e => {
@@ -475,42 +595,54 @@
 
         const badDetails = [];
         (pickedWords || []).forEach(w => {
-            const lw = String(w || '').normalize('NFC').toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
-            if (!lw) return;
+            const why = classifyPhrase(w, posType || 'verb', wrongSpellWords);
+            if (why) badDetails.push({ word: w, why });
+        });
+        return badDetails;
+    }
 
-            if (FUNCTION_WORDS.has(lw)) {
-                badDetails.push({ word: w, why: 'là từ nối / đại từ / phó từ' });
-                return;
-            }
-            if (posType === 'verb') {
-                if (CLEAR_NOUNS.has(lw) && !CLEAR_VERBS.has(lw)) {
-                    const extra = wrongSpellWords.has(lw) ? ' (đang viết sai chính tả)' : '';
-                    badDetails.push({ word: w, why: 'là danh từ' + extra });
-                } else if (CLEAR_ADJS.has(lw) && !CLEAR_VERBS.has(lw)) {
-                    badDetails.push({ word: w, why: 'là tính từ' });
-                }
-            } else if (posType === 'noun') {
-                if (CLEAR_VERBS.has(lw) && !CLEAR_NOUNS.has(lw)) {
-                    badDetails.push({ word: w, why: 'là động từ' });
-                } else if (CLEAR_ADJS.has(lw) && !CLEAR_NOUNS.has(lw)) {
-                    badDetails.push({ word: w, why: 'là tính từ' });
-                }
-            } else if (posType === 'adj') {
-                if (CLEAR_NOUNS.has(lw) && !CLEAR_ADJS.has(lw)) {
-                    badDetails.push({ word: w, why: 'là danh từ' });
-                } else if (CLEAR_VERBS.has(lw) && !CLEAR_ADJS.has(lw)) {
-                    badDetails.push({ word: w, why: 'là động từ' });
-                }
-            }
+    // Kiểm tra chế độ đa giỏ từ loại ({ noun: [...], verb: [...], adj: [...] })
+    function checkPickedByPos(pickedByPos, spellErrors) {
+        const posLabels = { noun: 'Danh từ', verb: 'Động từ', adj: 'Tính từ' };
+        const wrongSpellWords = new Set();
+        (spellErrors || []).forEach(e => {
+            String(e.wrong || '').toLowerCase().split(/\s+/).forEach(tok => {
+                if (tok) wrongSpellWords.add(tok);
+            });
         });
 
-        return badDetails;
+        const missingPos = [];
+        const badDetails = [];
+        let totalPicked = 0;
+
+        Object.keys(pickedByPos || {}).forEach(posKey => {
+            const list = Array.isArray(pickedByPos[posKey]) ? pickedByPos[posKey].filter(Boolean) : [];
+            if (!list.length) {
+                missingPos.push(posLabels[posKey] || posKey);
+                return;
+            }
+            list.forEach(w => {
+                totalPicked++;
+                const why = classifyPhrase(w, posKey, wrongSpellWords);
+                if (why) {
+                    badDetails.push({ word: w, pos: posLabels[posKey] || posKey, why });
+                }
+            });
+        });
+
+        return {
+            totalPicked,
+            validCount: Math.max(0, totalPicked - badDetails.length),
+            missingPos,
+            badDetails
+        };
     }
 
     global.ViChecker = {
         validateSyllable,
         checkText,
         highlightErrorsHTML,
-        checkPickedPos
+        checkPickedPos,
+        checkPickedByPos
     };
 })(window);
