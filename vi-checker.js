@@ -431,11 +431,24 @@
                 return;
             }
             if (!err.wrong) return;
-            const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + escapeRegex(err.wrong.toLowerCase()) + ')(?=$|[^\\p{L}\\p{N}])', 'gu');
-            const m = re.exec(low);
-            if (m) {
-                const start = m.index + m[1].length;
-                located.push({ ...err, start, end: start + m[2].length });
+            const wrongStr = String(err.wrong).normalize('NFC').trim();
+            const suggestStr = String(err.suggest || '').normalize('NFC').trim();
+            const isCapOnly = suggestStr && wrongStr.toLowerCase() === suggestStr.toLowerCase() && wrongStr !== suggestStr;
+
+            if (isCapOnly) {
+                const reCap = new RegExp('(^|[.!?…\\n]\\s+)(' + escapeRegex(wrongStr) + ')(?=$|[^\\p{L}\\p{N}])', 'gu');
+                let mc;
+                while ((mc = reCap.exec(text)) !== null) {
+                    const start = mc.index + mc[1].length;
+                    located.push({ ...err, start, end: start + mc[2].length });
+                }
+            } else {
+                const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + escapeRegex(wrongStr.toLowerCase()) + ')(?=$|[^\\p{L}\\p{N}])', 'gu');
+                let m;
+                while ((m = re.exec(low)) !== null) {
+                    const start = m.index + m[1].length;
+                    located.push({ ...err, start, end: start + m[2].length });
+                }
             }
         });
 
