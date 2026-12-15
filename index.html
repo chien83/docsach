@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Học tiếng việt</title>
+    <title>Học Tiếng Việt</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     
@@ -1595,7 +1595,7 @@
 <header id="main-header">
     <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center;">
         <button id="btn-hdr-home" class="hdr-home-btn" title="Về màn hình chính chọn lại bài">🏠 Trang chủ</button>
-        <b id="brand-home" style="cursor:pointer;" title="Quay về Trang chủ chọn bài">📚 Học tiếng việt-văn mẫu</b>
+        <b id="brand-home" style="cursor:pointer;" title="Quay về Trang chủ chọn bài">📚 Học Tiếng Việt-Văn Mẫu</b>
         <span id="lesson-count-badge" class="hdr-badge" style="display:none;"></span>
     </div>
     <nav id="main-nav">
@@ -2252,7 +2252,7 @@ function printStudentPDF(rec) {
     window.print();
     
     setTimeout(() => { 
-        document.title = 'Trạm Đọc Thông Minh'; 
+        document.title = 'Học Tiếng Việt - Văn Mẫu'; 
         app.style.display = origAppDisplay;
         document.getElementById('main-header').style.display = origHeaderDisplay;
         printArea.style.display = 'none';
@@ -2304,7 +2304,7 @@ function printClassPDF(customList) {
     window.print();
 
     setTimeout(() => { 
-        document.title = 'Trạm Đọc Thông Minh'; 
+        document.title = 'Học Tiếng Việt - Văn Mẫu'; 
         app.style.display = origAppDisplay;
         document.getElementById('main-header').style.display = origHeaderDisplay;
         printArea.style.display = 'none';
@@ -5187,7 +5187,7 @@ function copyZaloReport(rec, btnEl) {
     const p = rec.tot ? Math.round(rec.ok / rec.tot * 100) : 0;
     const wordsText = (rec.words && rec.words.length) ? rec.words.join(', ') : 'Đã hoàn thành các trạm đọc hiểu';
     const lines = [
-        '📚 BÁO CÁO ĐỌC HIỂU – Trạm Đọc Thông Minh',
+        '📚 BÁO CÁO ĐỌC HIỂU – Học Tiếng Việt - Văn Mẫu',
         '• Học sinh: ' + rec.name,
         '• Bài đọc: ' + lname(rec.lid),
         '• Trạng thái: ' + (rec.status || 'Hoàn thành'),
