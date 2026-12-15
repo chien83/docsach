@@ -888,7 +888,118 @@
             background: rgba(255, 255, 255, 0.32);
         }
 
+        .hdr-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .grade-select-mobile {
+            display: none;
+            width: 100%;
+            margin: 0 !important;
+            padding: 8px 34px 8px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--pu);
+            background-color: #f4f1ff;
+            color: var(--pu);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b3fd6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 11px center;
+        }
+
         @media (max-width: 768px) {
+            /* Thu gọn Header còn 2 hàng cân đối trên di động */
+            header#main-header {
+                padding: 8px 10px !important;
+                gap: 8px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hdr-top {
+                width: 100%;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                gap: 8px;
+            }
+            #btn-hdr-home.hdr-home-btn {
+                width: 36px;
+                height: 36px;
+                padding: 0;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                flex-shrink: 0;
+            }
+            .hdr-home-txt {
+                display: none;
+            }
+            #brand-home {
+                font-size: 15px !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                flex: 1;
+                min-width: 0;
+                text-align: left;
+            }
+            #lesson-count-badge.hdr-badge {
+                font-size: 11px;
+                padding: 3px 8px;
+                flex-shrink: 0;
+            }
+            header#main-header nav#main-nav {
+                width: 100%;
+                margin-top: 0 !important;
+                display: flex;
+                justify-content: space-between;
+                gap: 6px;
+                flex-wrap: nowrap;
+            }
+            header#main-header nav#main-nav button {
+                flex: 1;
+                padding: 6px 8px !important;
+                font-size: 13px !important;
+                margin: 0 !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                border-radius: 999px;
+            }
+
+            /* Chuyển chọn lớp sang menu thả xuống 1 hàng gọn */
+            .grade-card-compact {
+                padding: 10px 14px !important;
+                margin-bottom: 10px !important;
+            }
+            .grade-bar {
+                flex-wrap: nowrap;
+                gap: 10px;
+            }
+            .grade-label {
+                font-size: 14.5px;
+            }
+            .grade-lbl-extra {
+                display: none;
+            }
+            .grade-pills {
+                display: none !important;
+            }
+            .grade-select-mobile {
+                display: block;
+                flex: 1;
+                min-width: 0;
+            }
+
             .lesson-grid { grid-template-columns: 1fr; }
             .next-banner { flex-direction: column; align-items: stretch; }
             .btn-next-go { width: 100%; text-align: center; }
@@ -1595,9 +1706,9 @@
 </head>
 <body>
 <header id="main-header">
-    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center;">
-        <button id="btn-hdr-home" class="hdr-home-btn" title="Về màn hình chính chọn lại bài">🏠 Trang chủ</button>
-        <b id="brand-home" style="cursor:pointer;" title="Quay về Trang chủ chọn bài">📚 Học Tiếng Việt-Văn Mẫu</b>
+    <div class="hdr-top">
+        <button id="btn-hdr-home" class="hdr-home-btn" title="Về màn hình chính chọn lại bài">🏠<span class="hdr-home-txt"> Trang chủ</span></button>
+        <b id="brand-home" style="cursor:pointer;" title="Quay về Trang chủ chọn bài">📚 Học Tiếng Việt - Văn Mẫu</b>
         <span id="lesson-count-badge" class="hdr-badge" style="display:none;"></span>
     </div>
     <nav id="main-nav">
@@ -2426,10 +2537,10 @@ function home() {
     const nextLesson = doingLesson || orderedLessons.find(x => !x.done);
     const shortBookName = b => b === 'sgk' ? 'SGK' : b === 'vm' ? 'Văn mẫu' : b === 'ot1' ? 'Ôn tập HK1' : (BOOKS[b] || 'Sách');
 
-    // Thanh chọn lớp gọn 1 hàng
+    // Thanh chọn lớp (máy tính: nút ngang | di động: menu thả xuống)
     const gradeBarHTML = '<div class="card grade-card-compact">' +
         '<div class="grade-bar">' +
-            '<span class="grade-label">🎓 Chọn lớp để học:</span>' +
+            '<span class="grade-label">🎓 Chọn lớp<span class="grade-lbl-extra"> để học</span>:</span>' +
             '<div class="grade-pills">' +
                 GRADES.map(g => {
                     const n = Object.values(window.LESSONS_DATA).filter(l => l.grade === g).length;
@@ -2438,6 +2549,14 @@ function home() {
                     '</button>';
                 }).join('') +
             '</div>' +
+            '<select id="grade-select-mobile" class="grade-select-mobile" aria-label="Chọn lớp học">' +
+                GRADES.map(g => {
+                    const n = Object.values(window.LESSONS_DATA).filter(l => l.grade === g).length;
+                    return '<option value="' + g + '" ' + (g === GR ? 'selected' : '') + ' ' + (n ? '' : 'disabled') + '>' +
+                        'Lớp ' + g + ' (' + (n ? n + ' bài' : 'Sắp có') + ')' +
+                    '</option>';
+                }).join('') +
+            '</select>' +
         '</div>' +
     '</div>';
 
@@ -2490,15 +2609,19 @@ function home() {
         (demo ? '<div class="card">' + demo + '</div>' : '');
 
     // Gắn sự kiện Chọn lớp & Học tiếp ngay
-    app.querySelectorAll('.grade-pill').forEach(b => b.onclick = () => {
-        GR = +b.dataset.g;
+    const selectGrade = gVal => {
+        GR = +gVal;
         SEARCH_QUERY = '';
         ACTIVE_FILTER = 'all';
         ACTIVE_CLUSTER = 0;
         LIST_EXPANDED = false;
         localStorage.setItem('hv_saved_grade', GR);
         home();
-    });
+    };
+    app.querySelectorAll('.grade-pill').forEach(b => b.onclick = () => selectGrade(b.dataset.g));
+    if ($('#grade-select-mobile')) {
+        $('#grade-select-mobile').onchange = e => selectGrade(e.target.value);
+    }
     if ($('#btn-go-next')) {
         $('#btn-go-next').onclick = () => begin($('#btn-go-next').dataset.k);
     }
