@@ -1187,6 +1187,69 @@
             opacity: 0.75;
         }
         .picked-chip-del:hover { opacity: 1; }
+        .pick-step-title {
+            font-size: 14px;
+            color: #1d2b53;
+            margin: 6px 0 4px;
+        }
+        .pick-guide.warn {
+            background: #fff3cd;
+            border: 1px dashed #f39c12;
+            color: #9c5700;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+        .write-pick-box.need-basket {
+            border-color: #bdc3c7;
+            background: #f8f9fa;
+            opacity: 0.78;
+        }
+        .write-pick-box.border-noun { border-color: #2980b9; background: #fbfdff; }
+        .write-pick-box.border-verb { border-color: #e67e22; background: #fffdf8; }
+        .write-pick-box.border-adj { border-color: #1fae6b; background: #f9fefb; }
+        .pos-baskets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .pos-basket-card {
+            background: #fff;
+            border: 2px dashed #d5dbdb;
+            border-radius: 12px;
+            padding: 9px 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .pos-basket-card.noun { border-color: #85c1e9; background: #f7fbff; }
+        .pos-basket-card.verb { border-color: #f8c471; background: #fffbf2; }
+        .pos-basket-card.adj { border-color: #82e0aa; background: #f5fcf8; }
+        .pos-basket-card.active {
+            border-style: solid;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transform: translateY(-1px);
+        }
+        .pos-basket-card.noun.active { border-color: #2980b9; }
+        .pos-basket-card.verb.active { border-color: #e67e22; }
+        .pos-basket-card.adj.active { border-color: #1fae6b; }
+        .pbc-head {
+            font-size: 13.5px;
+            font-weight: 900;
+            margin-bottom: 6px;
+            color: #2c3e50;
+        }
+        .pbc-body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 26px;
+            align-items: center;
+        }
+        .pbc-empty {
+            font-size: 12.5px;
+            color: #95a5a6;
+            font-style: italic;
+        }
         .write-sample {
             background: #e8f8f5;
             border: 2px solid #a3e4d7;
@@ -4095,7 +4158,8 @@ function station() {
 
             const multiPosCats = detectPosCategories();
             const isMultiPos = multiPosCats.length >= 2;
-            let activePos = isMultiPos ? multiPosCats[0] : 'single';
+            let activePos = isMultiPos ? null : 'single';
+            let warnedMissingPos = false;
             let pickingPhase = false;
             let pickedSpans = [];
             let spanSeq = 0;
@@ -4125,20 +4189,23 @@ function station() {
 
                 // Thanh chọn giỏ màu (chỉ hiện khi đề yêu cầu từ 2 từ loại trở lên)
                 const basketBarHTML = isMultiPos
-                    ? '<div class="pos-basket-bar">' +
+                    ? '<div class="pick-step-title">📌 <b>Bước 1:</b> Chọn giỏ từ loại phù hợp bên dưới, sau đó mới chọn từ trong đoạn văn:</div>' +
+                      '<div class="pos-basket-bar">' +
                         multiPosCats.map(p => {
                             const cnt = pickedSpans.filter(sp => sp.pos === p).length;
                             const m = POS_META[p];
                             return '<button type="button" class="pos-btn ' + p + (activePos === p ? ' active' : '') + '" data-pos="' + p + '">' +
-                                m.icon + ' ' + m.label + ' <span class="pb-cnt">' + cnt + '</span>' +
+                                m.icon + ' Giỏ ' + m.label + ' <span class="pb-cnt">' + cnt + '</span>' +
                             '</button>';
                         }).join('') +
                       '</div>'
                     : '';
 
-                const guideText = isMultiPos
-                    ? '💡 Đang chọn bút ' + POS_META[activePos].icon + ' ' + POS_META[activePos].label + ': chạm 1 tiếng hoặc nhấn kéo lướt qua nhiều tiếng liền nhau để chọn từ ghép (VD: thước kẻ, xinh xắn). Chạm lại để bỏ.'
-                    : '💡 Chạm để chọn từ đơn, hoặc nhấn giữ kéo lướt qua nhiều tiếng liền nhau để chọn từ ghép (VD: sắp xếp, chăm sóc). Chạm lại để bỏ.';
+                const guideHTML = isMultiPos
+                    ? (activePos
+                        ? '<div class="pick-guide">✍️ <b>Bước 2:</b> Đang nhặt vào <b>' + POS_META[activePos].icon + ' Giỏ ' + POS_META[activePos].label + '</b> — chạm 1 tiếng hoặc kéo lướt qua từ ghép (VD: thước kẻ, xinh xắn). Chạm lại để bỏ.</div>'
+                        : '<div class="pick-guide warn">👆 Em hãy bấm chọn 1 giỏ từ loại ở trên (Danh từ / Động từ / Tính từ) trước, rồi mới bấm chọn từ trong đoạn văn nhé!</div>')
+                    : '<div class="pick-guide">💡 Chạm để chọn từ đơn, hoặc nhấn giữ kéo lướt qua nhiều tiếng liền nhau để chọn từ ghép (VD: sắp xếp, chăm sóc). Chạm lại để bỏ.</div>';
 
                 // Dựng các tiếng thành cụm độc lập (không tự dính 2 từ đứng cạnh nhau)
                 let boxHTML = '';
@@ -4158,33 +4225,67 @@ function station() {
                     }
                 }
 
-                // Danh sách thẻ cụm từ đã chọn kèm nút × xóa nhanh
-                const chipsHTML = pickedSpans.length
-                    ? '<div class="picked-chips-bar">' +
-                        '<b style="color:#4a3a8a;">Đã chọn (' + pickedSpans.length + '):</b>' +
-                        pickedSpans.map(sp => {
-                            const prefix = isMultiPos ? (POS_META[sp.pos].icon + ' ') : '';
-                            return '<span class="picked-chip pos-' + sp.pos + '">' +
-                                prefix + esc(sp.text) +
-                                (locked ? '' : '<button type="button" class="picked-chip-del" data-del="' + sp.id + '" title="Bỏ chọn">×</button>') +
-                            '</span>';
+                const boxCls = isMultiPos
+                    ? (activePos ? ('write-pick-box border-' + activePos) : 'write-pick-box need-basket')
+                    : 'write-pick-box';
+
+                // Hiển thị 3 ô giỏ rõ ràng (khi đa từ loại) hoặc thanh thẻ gọn (khi 1 từ loại)
+                const chipsHTML = isMultiPos
+                    ? '<div class="pos-baskets-grid">' +
+                        multiPosCats.map(p => {
+                            const list = pickedSpans.filter(sp => sp.pos === p);
+                            const m = POS_META[p];
+                            return '<div class="pos-basket-card ' + p + (activePos === p ? ' active' : '') + '" data-pos="' + p + '">' +
+                                '<div class="pbc-head">' + m.icon + ' Giỏ ' + m.label + ' (' + list.length + ')</div>' +
+                                '<div class="pbc-body">' +
+                                    (list.length
+                                        ? list.map(sp =>
+                                            '<span class="picked-chip pos-' + sp.pos + '">' +
+                                                esc(sp.text) +
+                                                (locked ? '' : '<button type="button" class="picked-chip-del" data-del="' + sp.id + '" title="Bỏ chọn">×</button>') +
+                                            '</span>'
+                                        ).join('')
+                                        : '<span class="pbc-empty">Chưa chọn từ nào</span>') +
+                                '</div>' +
+                            '</div>';
                         }).join('') +
                       '</div>'
-                    : '';
+                    : (pickedSpans.length
+                        ? '<div class="picked-chips-bar">' +
+                            '<b style="color:#4a3a8a;">Đã chọn (' + pickedSpans.length + '):</b>' +
+                            pickedSpans.map(sp =>
+                                '<span class="picked-chip pos-' + sp.pos + '">' +
+                                    esc(sp.text) +
+                                    (locked ? '' : '<button type="button" class="picked-chip-del" data-del="' + sp.id + '" title="Bỏ chọn">×</button>') +
+                                '</span>'
+                            ).join('') +
+                          '</div>'
+                        : '');
 
                 pickWrap.innerHTML =
                     '<div style="font-weight:800;color:var(--pu);margin-bottom:4px;">🖍️ ' + esc(st.pickPrompt || 'Em hãy gạch dưới các từ theo yêu cầu trong đoạn văn em vừa viết:') + '</div>' +
                     basketBarHTML +
-                    '<div class="pick-guide">' + guideText + '</div>' +
-                    '<div class="write-pick-box" id="wr-pick-box">' + boxHTML + '</div>' +
+                    guideHTML +
+                    '<div class="' + boxCls + '" id="wr-pick-box">' + boxHTML + '</div>' +
                     chipsHTML;
 
                 if (locked) return;
 
-                // Sự kiện chuyển giỏ từ loại
+                // Sự kiện chuyển giỏ (bấm nút phía trên hoặc bấm thẳng vào ô giỏ bên dưới)
                 pickWrap.querySelectorAll('.pos-btn').forEach(btn => {
                     btn.onclick = () => {
                         activePos = btn.dataset.pos;
+                        warnedMissingPos = false;
+                        errEl.style.display = 'none';
+                        renderPickUI();
+                    };
+                });
+                pickWrap.querySelectorAll('.pos-basket-card').forEach(card => {
+                    card.onclick = e => {
+                        if (e.target.closest('.picked-chip-del')) return;
+                        activePos = card.dataset.pos;
+                        warnedMissingPos = false;
+                        errEl.style.display = 'none';
                         renderPickUI();
                     };
                 });
@@ -4194,11 +4295,12 @@ function station() {
                     btn.onclick = () => {
                         const delId = +btn.dataset.del;
                         pickedSpans = pickedSpans.filter(sp => sp.id !== delId);
+                        warnedMissingPos = false;
                         renderPickUI();
                     };
                 });
 
-                // Sự kiện nhấn – kéo lướt – nhả (chạy mượt cả chuột máy tính lẫn cảm ứng iPhone/Android)
+                // Sự kiện nhấn – kéo lướt – nhả (chuột máy tính & cảm ứng)
                 const pickBox = $('#wr-pick-box');
                 if (!pickBox) return;
                 let dragStart = -1, dragCurr = -1, isDragging = false;
@@ -4220,6 +4322,15 @@ function station() {
                     const wEl = e.target.closest('.write-word');
                     if (!wEl) return;
                     e.preventDefault();
+
+                    // Chặn bấm nhầm khi chưa chọn giỏ từ loại
+                    if (isMultiPos && !activePos) {
+                        errEl.textContent = '👆 Em hãy bấm chọn một giỏ từ loại ở trên (Danh từ / Động từ / Tính từ) trước khi bấm chọn từ nhé!';
+                        errEl.style.display = 'block';
+                        shake(pickWrap.querySelector('.pos-basket-bar'));
+                        playSound('error');
+                        return;
+                    }
 
                     dragStart = +wEl.dataset.i;
                     dragCurr = dragStart;
@@ -4249,6 +4360,7 @@ function station() {
                         const s = Math.min(dragStart, dragCurr);
                         const en = Math.max(dragStart, dragCurr);
                         errEl.style.display = 'none';
+                        warnedMissingPos = false;
 
                         if (s === en) {
                             const existing = pickedSpans.find(sp => s >= sp.start && s <= sp.end);
@@ -4259,7 +4371,6 @@ function station() {
                                 if (txt) pickedSpans.push({ id: ++spanSeq, start: s, end: en, pos: activePos, text: txt });
                             }
                         } else {
-                            // Loại bỏ các cụm cũ bị chồng lấn rồi chốt thành 1 cụm từ ghép độc lập
                             pickedSpans = pickedSpans.filter(sp => sp.end < s || sp.start > en);
                             const txt = cleanSpanText(currentTokens, s, en);
                             if (txt) pickedSpans.push({ id: ++spanSeq, start: s, end: en, pos: activePos, text: txt });
@@ -4353,7 +4464,8 @@ function station() {
                         if (mode === 'underline') {
                             pickingPhase = false;
                             pickedSpans = [];
-                            activePos = isMultiPos ? multiPosCats[0] : 'single';
+                            activePos = isMultiPos ? null : 'single';
+                            warnedMissingPos = false;
                             $('#wr-pick-wrap').style.display = 'none';
                             $('#wr-pick-wrap').innerHTML = '';
                         }
@@ -4441,7 +4553,8 @@ function station() {
                     ta.readOnly = true;
                     currentTokens = rawVal.split(/\s+/).filter(Boolean);
                     pickedSpans = [];
-                    activePos = isMultiPos ? multiPosCats[0] : 'single';
+                    activePos = isMultiPos ? null : 'single';
+                    warnedMissingPos = false;
                     $('#wr-pick-wrap').style.display = 'block';
                     renderPickUI();
                     $('#btn-wr-submit').textContent = '🎯 Chấm điểm bài viết (Thang điểm 10)';
@@ -4450,10 +4563,24 @@ function station() {
 
                 if (mode === 'underline' && pickingPhase) {
                     if (pickedSpans.length === 0) {
-                        errEl.textContent = '⚠️ Em hãy chạm hoặc kéo chọn ít nhất 1 từ cần gạch dưới trước khi chấm điểm nhé!';
+                        errEl.textContent = isMultiPos
+                            ? '⚠️ Em hãy bấm chọn từng giỏ từ loại (Danh từ / Động từ / Tính từ) rồi chọn từ trong đoạn văn nhé!'
+                            : '⚠️ Em hãy chạm hoặc kéo chọn ít nhất 1 từ cần gạch dưới trước khi chấm điểm nhé!';
                         errEl.style.display = 'block';
                         shake($('#wr-pick-wrap')); playSound('error');
                         return;
+                    }
+                    if (isMultiPos) {
+                        const missingCats = multiPosCats.filter(p => !pickedSpans.some(sp => sp.pos === p));
+                        if (missingCats.length && !warnedMissingPos) {
+                            warnedMissingPos = true;
+                            const names = missingCats.map(p => POS_META[p].icon + ' ' + POS_META[p].label).join(', ');
+                            errEl.textContent = '⚠️ Em chưa chọn từ nào cho: ' + names + '! Hãy bấm chọn giỏ còn trống ở trên để nhặt thêm từ (nếu vẫn muốn nộp ngay, bấm nút Chấm điểm thêm 1 lần nữa).';
+                            errEl.style.display = 'block';
+                            shake($('#wr-pick-wrap .pos-basket-bar'));
+                            playSound('error');
+                            return;
+                        }
                     }
                     renderScoreResult(rawVal, buildPickPayload());
                     return;
