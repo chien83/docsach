@@ -16,14 +16,14 @@
         'ê','êch','êm','ên','ênh','êp','êt','êu',
         'i','ia','ich','iêc','iêm','iên','iêng','iêp','iêt','iêu','im','in','inh','ip','it','iu',
         'o','oa','oac','oach','oai','oam','oan','oang','oanh','oao','oap','oat','oay',
-        'oăc','oăm','oăn','oăng','oăt',
-        'oc','oe','oec','oem','oen','oeo','oet','oi','om','on','ong','op','ot',
+        'oăc','oăm','oăn','oăng','oăp','oăt',
+        'oc','oe','oec','oem','oen','oeng','oeo','oet','oi','om','on','ong','op','ot',
         'ô','ôc','ôi','ôm','ôn','ông','ôp','ôt',
         'ơ','ơi','ơm','ơn','ơp','ơt',
         'u','ua','uân','uâng','uât','uây','uc','uê','uêch','uên','uênh','uêt','uêu',
-        'ui','um','un','ung','uôc','uôi','uôm','uôn','uông','uôt','up','ut',
+        'ui','um','un','ung','uôc','uôi','uôm','uôn','uông','uôt','uơ','up','ut',
         'uy','uya','uych','uyên','uyêt','uyn','uynh','uyp','uyt','uyu',
-        'ư','ưa','ưc','ươi','ươm','ươn','ương','ươp','ươt','ươu','ưi','ưm','ưn','ưng','ưp','ưt','ưu',
+        'ư','ưa','ưc','ươc','ươi','ươm','ươn','ương','ươp','ươt','ươu','ưi','ưm','ưn','ưng','ưp','ưt','ưu',
         'y','yêm','yên','yêt','yêu'
     ]);
 
@@ -104,8 +104,11 @@
 
         // Trường hợp phụ âm đầu đặc biệt: qu
         if (base.startsWith('qu')) {
-            const rest = base.slice(2);
-            if (rest && VALID_RHYMES.has(rest) && checkStopCodaTone(rest, tone)) return { ok: true };
+            const rest1 = base.slice(2); // "quả" -> "a", "quanh" -> "anh"
+            const rest2 = base.slice(1); // "quýt" -> "uyt", "quỳnh" -> "uynh", "quỵu" -> "uyu"
+            const ok1 = rest1 && VALID_RHYMES.has(rest1) && checkStopCodaTone(rest1, tone);
+            const ok2 = rest2 && VALID_RHYMES.has(rest2) && checkStopCodaTone(rest2, tone);
+            if (ok1 || ok2) return { ok: true };
             return { ok: false, reason: 'Tiếng viết sai cấu trúc vần sau "qu".' };
         }
         if (base.startsWith('q')) {
